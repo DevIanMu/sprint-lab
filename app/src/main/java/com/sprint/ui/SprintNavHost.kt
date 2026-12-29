@@ -43,6 +43,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
@@ -57,6 +58,7 @@ import com.sprint.camera.VideoSize
 import com.sprint.camera.assessStorage
 import com.sprint.camera.resolveCaptureConfig
 import com.sprint.core.measurement.FrameTime
+import com.sprint.core.measurement.ProtocolKey
 import com.sprint.core.measurement.TimingConfig
 import com.sprint.analysis.decodeVideoTimelineTimestamps
 import com.sprint.data.CaptureDraftStore
@@ -85,12 +87,12 @@ import com.sprint.ui.capture.CameraPermissionState
 import com.sprint.ui.capture.CaptureCompletion
 import com.sprint.ui.capture.CaptureScreen
 import com.sprint.ui.capture.CaptureViewModel
-import com.sprint.ui.components.ProtocolNoteBox
-import com.sprint.ui.components.SprintBadge
 import com.sprint.ui.components.SprintCardSurface
+import com.sprint.ui.components.SprintMeasureText
 import com.sprint.ui.components.SprintNumberField
 import com.sprint.ui.components.SprintPrimaryButton
 import com.sprint.ui.components.SprintSecondaryButton
+import com.sprint.ui.components.formatFriendlyDateTime
 import com.sprint.ui.components.formatTimingNumber
 import com.sprint.ui.analysis.AnalysisDestination
 import com.sprint.ui.analysis.DraftAnalysisSessionCache
@@ -443,16 +445,11 @@ fun SprintNavHost(
 
     when (val dest = current) {
         is SprintDestination.Home -> HomeScreen(
-            templates = templates,
             selectedTemplate = selectedTemplate,
             sprintRepo = sprintRepo,
-            capabilities = capabilities,
             onStartTest = { site -> navigate(SprintDestination.Confirm(site)) },
             onCreateSite = { navigate(SprintDestination.Setup()) },
-            onEditSite = { site -> navigate(SprintDestination.Setup(site.id)) },
-            onSelectSite = { site -> coroutineScope.launch { settingsRepo.setSelectedSiteId(site.id) } },
             onOpenSettings = { navigate(SprintDestination.Settings()) },
-            onOpenDiagnostics = { navigate(SprintDestination.Diagnostics()) },
             onTab = { tab -> switchTab(tab) },
             modifier = modifier,
         )
@@ -1246,17 +1243,12 @@ private fun CaptureDestinationContent(
 }
 
 @Composable
-private fun HomeScreen(
-    templates: List<SiteTemplate>,
+internal fun HomeScreen(
     selectedTemplate: SiteTemplate?,
     sprintRepo: SprintRepository,
-    capabilities: List<CameraCapability>,
     onStartTest: (SiteTemplate) -> Unit,
     onCreateSite: () -> Unit,
-    onEditSite: (SiteTemplate) -> Unit,
-    onSelectSite: (SiteTemplate) -> Unit,
     onOpenSettings: () -> Unit,
-    onOpenDiagnostics: () -> Unit,
     onTab: (SprintDestination) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -1266,21 +1258,15 @@ private fun HomeScreen(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text("SprintLab", color = SprintColors.Ink, style = SprintType.HeadingMd)
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                SprintSecondaryButton(text = "诊断", onClick = onOpenDiagnostics, tag = "homeDiagnosticsButton")
-                SprintSecondaryButton(text = "设置", onClick = onOpenSettings, tag = "homeSettingsButton")
-            }
+            Text("测速", color = SprintColors.Ink, style = SprintType.HeadingLg, modifier = Modifier.testTag("homeTitle"))
+            SprintSecondaryButton(text = "设置", onClick = onOpenSettings, tag = "homeSettingsButton")
         }
-
-        Text("测速首页", color = SprintColors.Ink, style = SprintType.HeadingLg, modifier = Modifier.testTag("homeTitle"))
-        Text("行进间分段测速 · 本地离线测量，证据可追溯", color = SprintColors.InkMuted, style = SprintType.Caption)
 
         if (selectedTemplate == null) {
             SprintCardSurface {
                 Text("还没有固定场地模板", color = SprintColors.Ink, style = SprintType.HeadingSm)
                 Text(
-                    "创建一次场地标定并保存参考构图与门线后，之后每次测速从首页到录像只需“开始测试”和“确认并开始准备”两步。",
+                    "创建一次场地标定并保存参考构图与门线后，之后每次测速可直接从首页开始。",
                     color = SprintColors.InkMuted,
                     style = SprintType.Body,
                 )
@@ -1292,97 +1278,106 @@ private fun HomeScreen(
             }
         } else {
             val protocol = selectedTemplate.protocolKey
-            val bestState by produceState<HomePbQueryState?>(initialValue = null, protocol, selectedTemplate.id) {
+            val bestState by produceState<HomePbQueryState?>(initialValue = null, protocol, selectedTemplate.id, sprintRepo) {
+                value = null
                 value = withContext(Dispatchers.IO) {
-                    val result = runCatching { sprintRepo.best(protocol) }
-                    HomePbQueryState(record = result.getOrNull(), failed = result.isFailure)
+                    try {
+                        HomePbQueryState(protocol = protocol, record = sprintRepo.best(protocol), failed = false)
+                    } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                        throw cancelled
+                    } catch (failure: Throwable) {
+                        HomePbQueryState(protocol = protocol, record = null, failed = true)
+                    }
                 }
             }
             SprintCardSurface {
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    SprintBadge(
-                        text = if (selectedTemplate.target.name == "MaxSpeed") "最高速度分段" else "普通行进间分段",
-                        background = SprintColors.TagSage,
-                        contentColor = SprintColors.TagSageInk,
-                    )
-                    Text("当前场地", color = SprintColors.InkMuted, style = SprintType.Caption)
-                }
-                Text(selectedTemplate.name, color = SprintColors.Ink, style = SprintType.HeadingSm)
+                Text("当前场地", color = SprintColors.InkMuted, style = SprintType.Caption)
                 Text(
-                    "助跑 ${formatTimingNumber(selectedTemplate.runUpMeters)} m · 分段 ${formatTimingNumber(selectedTemplate.distanceMeters)} m · 减速余量 ${formatTimingNumber(selectedTemplate.decelMeters)} m",
+                    "${selectedTemplate.name} · ${formatTimingNumber(selectedTemplate.distanceMeters)}m 分段",
+                    color = SprintColors.Ink,
+                    style = SprintType.HeadingSm,
+                )
+                Text(
+                    "助跑 ${formatTimingNumber(selectedTemplate.runUpMeters)}m · 减速 ${formatTimingNumber(selectedTemplate.decelMeters)}m",
                     color = SprintColors.Ink,
                     style = SprintType.DataNumber,
                 )
                 Text(
-                    "${selectedTemplate.effectiveLensLabel} · ${selectedTemplate.videoWidth}×${selectedTemplate.videoHeight} @ ${selectedTemplate.fps} fps · 准备 ${selectedTemplate.prepSeconds} s / 窗口 ${selectedTemplate.windowSeconds} s",
+                    "${selectedTemplate.fps}fps · 方向 ${if (selectedTemplate.direction == com.sprint.data.RunningDirection.LeftToRight) "左→右" else "右→左"}",
                     color = SprintColors.InkMuted,
                     style = SprintType.Caption,
                 )
-                val pbState = bestState
-                if (pbState == null) {
-                    Text("PB 读取中…", color = SprintColors.InkMuted, style = SprintType.Caption, modifier = Modifier.testTag("homePbSummary"))
-                } else if (pbState.failed) {
-                    Text("PB 查询异常，暂不可比较", color = SprintColors.AccentOrange, style = SprintType.Caption, modifier = Modifier.testTag("homePbSummary"))
-                } else if (pbState.record != null && pbState.record.speedMps != null) {
-                    val pb = pbState.record
-                    val timeSec = selectedTemplate.distanceMeters / pb.speedMps
-                    Text(
-                        "同协议 PB：${String.format(Locale.US, "%.3f", timeSec)} s · ${String.format(Locale.US, "%.2f", pb.speedMps)} m/s",
-                        color = SprintColors.TagSageInk,
-                        style = SprintType.Stat,
-                        modifier = Modifier.testTag("homePbSummary"),
-                    )
-                } else {
-                    Text(
-                        "最近成绩 / PB：暂无已确认正式成绩（跑后分析确认才写入）",
-                        color = SprintColors.InkMuted,
-                        style = SprintType.Caption,
-                        modifier = Modifier.testTag("homePbSummary"),
-                    )
-                }
                 SprintPrimaryButton(
                     text = "开始测试",
                     onClick = { onStartTest(selectedTemplate) },
                     modifier = Modifier.fillMaxWidth().testTag("homePrimaryCta"),
                 )
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    SprintSecondaryButton(
-                        text = "编辑/重新标定",
-                        onClick = { onEditSite(selectedTemplate) },
-                        tag = "homeEditSiteButton",
-                        modifier = Modifier.weight(1f),
-                    )
-                    SprintSecondaryButton(
-                        text = "新建场地",
-                        onClick = onCreateSite,
-                        tag = "homeNewSiteButton",
-                        modifier = Modifier.weight(1f),
-                    )
-                }
-            }
-            if (templates.size > 1) {
-                Text("切换其他已保存场地：", color = SprintColors.InkMuted, style = SprintType.Caption)
-                templates.filterNot { it.id == selectedTemplate.id }.forEach { other ->
-                    SprintSecondaryButton(
-                        text = "切换到「${other.name}」",
-                        onClick = { onSelectSite(other) },
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-                }
+
+                HomePbSection(
+                    state = bestState?.takeIf { it.protocol == protocol },
+                    distanceMeters = selectedTemplate.distanceMeters,
+                )
+
+                SprintSecondaryButton(
+                    text = "更换场地",
+                    onClick = { onTab(SprintDestination.Sites()) },
+                    modifier = Modifier.fillMaxWidth(),
+                    tag = "homeChangeSiteButton",
+                )
             }
         }
+    }
+}
 
-        ProtocolNoteBox(
-            text = "协议提示：髋部通过起点门为 T=0。最高速度分段默认 30 米助跑与 20 米减速余量，不同助跑距离的成绩分开比较。",
-        )
+@Composable
+internal fun HomePbSection(
+    state: HomePbQueryState?,
+    distanceMeters: Double,
+) {
+    if (state == null) {
+        Text("PB 读取中…", color = SprintColors.InkMuted, style = SprintType.Caption, modifier = Modifier.testTag("homePbSummary"))
+    } else if (state.failed) {
+        Text("PB 查询异常，暂不可比较", color = SprintColors.AccentOrange, style = SprintType.Caption, modifier = Modifier.testTag("homePbSummary"))
+    } else if (state.record != null && state.record.speedMps != null) {
+        val pb = state.record
+        val timeSec = if (pb.startUs != null && pb.finishUs != null && pb.finishUs > pb.startUs) {
+            (pb.finishUs - pb.startUs) / 1_000_000.0
+        } else {
+            distanceMeters / pb.speedMps
+        }
+        val details = buildString {
+            append("耗时 ${String.format(Locale.US, "%.2f", timeSec)}s")
+            if (pb.reviewed) append(" · 人工已确认")
+            append(" · ${formatFriendlyDateTime(pb.createdAtEpochMs)}")
+        }
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .semantics(mergeDescendants = true) {}
+                .testTag("homePbSummary"),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            Text("同条件最佳", color = SprintColors.InkMuted, style = SprintType.Caption)
+            SprintMeasureText(
+                value = String.format(Locale.US, "%.2f", pb.speedMps),
+                unit = "m/s",
+                color = SprintColors.TagSageInk,
+                style = SprintType.StatLg,
+                unitStyle = SprintType.DataNumber,
+            )
+            Text(
+                text = details,
+                color = SprintColors.InkMuted,
+                style = SprintType.Caption,
+                modifier = Modifier.testTag("homePbDetails"),
+            )
+        }
+    } else {
         Text(
-            if (capabilities.isEmpty()) {
-                "相机状态：尚未探测到可用 Camera2 镜头（模拟器/无设备环境或权限受限），可在诊断页查看。"
-            } else {
-                "已探测 ${capabilities.size} 个 Camera2 逻辑/物理镜头；实际可用帧率以配置锁定结果为准。"
-            },
+            "完成第一次有效测试后，在这里查看最佳成绩",
             color = SprintColors.InkMuted,
             style = SprintType.Caption,
+            modifier = Modifier.testTag("homePbSummary"),
         )
     }
 }
@@ -1401,25 +1396,21 @@ private fun HistoryDestinationContent(
     modifier: Modifier = Modifier,
 ) {
     var filter by remember { mutableStateOf(HistoryFilter()) }
-    var trendProtocol by remember { mutableStateOf<com.sprint.core.measurement.ProtocolKey?>(null) }
-    var trendMetric by remember { mutableStateOf(TrendMetric.TIME) }
+    var trendProtocol by remember { mutableStateOf<ProtocolKey?>(null) }
     var revision by remember { androidx.compose.runtime.mutableIntStateOf(0) }
 
     val listResult by produceState<HistoryListResult?>(null, filter, revision, service) {
         value = null
         value = service.loadList(filter)
     }
-    val protocols = listResult?.protocols.orEmpty()
-    LaunchedEffect(protocols, trendProtocol) {
-        val currentProtocol = trendProtocol
-        if (currentProtocol == null || protocols.none { it == currentProtocol }) {
-            trendProtocol = protocols.firstOrNull()
-        }
+    val availableProtocols = listResult?.protocols
+    LaunchedEffect(availableProtocols, trendProtocol) {
+        trendProtocol = resolveTrendProtocol(trendProtocol, availableProtocols)
     }
-    val trend by produceState<HistoryTrendResult?>(null, trendProtocol, trendMetric, revision, service) {
+    val trend by produceState<HistoryTrendResult?>(null, trendProtocol, revision, service) {
         value = null
         val protocol = trendProtocol
-        if (protocol != null) value = service.loadTrend(protocol, trendMetric)
+        if (protocol != null) value = service.loadTrend(protocol, TrendMetric.SPEED)
     }
 
     HistoryScreen(
@@ -1427,15 +1418,19 @@ private fun HistoryDestinationContent(
         filter = filter,
         trend = trend,
         trendProtocol = trendProtocol,
-        trendMetric = trendMetric,
+        trendMetric = TrendMetric.SPEED,
         onFilterChange = { filter = it },
         onTrendProtocolChange = { trendProtocol = it },
-        onTrendMetricChange = { trendMetric = it },
         onOpenDetail = onOpenDetail,
         onRetry = { revision++ },
         onTab = onTab,
         modifier = modifier,
     )
+}
+
+internal fun resolveTrendProtocol(current: ProtocolKey?, available: List<ProtocolKey>?): ProtocolKey? {
+    if (available == null) return current
+    return current?.takeIf { it in available } ?: available.firstOrNull()
 }
 
 private data class StorageDestinationLoad(
@@ -1733,4 +1728,8 @@ private fun LoadingScreen(text: String = "正在读取场地与时间配置…")
     }
 }
 
-private data class HomePbQueryState(val record: RecordEntity?, val failed: Boolean)
+internal data class HomePbQueryState(
+    val protocol: ProtocolKey,
+    val record: RecordEntity?,
+    val failed: Boolean,
+)

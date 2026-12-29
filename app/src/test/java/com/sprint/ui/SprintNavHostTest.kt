@@ -1,5 +1,7 @@
 package com.sprint.ui
 
+import com.sprint.core.measurement.ProtocolKey
+import com.sprint.core.measurement.TestTarget
 import com.sprint.data.DraftConfigSnapshot
 import com.sprint.data.DraftConfigSnapshotCodec
 import com.sprint.data.DraftMeasurementConfigStore
@@ -7,6 +9,7 @@ import com.sprint.data.RecordEntity
 import com.sprint.data.RecordStatus
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -85,6 +88,29 @@ class SprintNavHostTest {
         assertEquals("sidecar-site", destination.siteId)
         assertEquals(null, destination.recoveryDraftId)
         assertEquals(null, destination.errorMessage)
+    }
+
+    @Test
+    fun `resolveTrendProtocol keeps non-first selection while loading and refreshing`() {
+        val first = ProtocolKey(TestTarget.MaxSpeed, 3000, 10000)
+        val selected = ProtocolKey(TestTarget.MaxSpeed, 3000, 20000)
+        val available = listOf(first, selected)
+
+        assertEquals(selected, resolveTrendProtocol(selected, null))
+        assertEquals(selected, resolveTrendProtocol(selected, available))
+        assertEquals(first, resolveTrendProtocol(null, available))
+        assertNull(resolveTrendProtocol(null, null))
+    }
+
+    @Test
+    fun `resolveTrendProtocol falls back only when selected protocol disappears`() {
+        val first = ProtocolKey(TestTarget.MaxSpeed, 3000, 10000)
+        val second = ProtocolKey(TestTarget.MaxSpeed, 3000, 20000)
+        val removed = ProtocolKey(TestTarget.GeneralFlying, 3000, 10000)
+
+        assertEquals(first, resolveTrendProtocol(removed, listOf(first, second)))
+        assertNull(resolveTrendProtocol(removed, emptyList()))
+        assertEquals(removed, resolveTrendProtocol(removed, null))
     }
 
     @Test

@@ -7,6 +7,7 @@ import com.sprint.data.DraftConfigSnapshotCodec
 import com.sprint.data.RecordEntity
 import com.sprint.data.RecordStatus
 import com.sprint.data.SprintRepository
+import com.sprint.ui.components.formatTimingNumber
 import com.sprint.ui.review.ReviewPolicy
 import kotlinx.coroutines.CancellationException
 import java.io.File
@@ -63,6 +64,8 @@ data class HistoryDetailData(
 )
 
 object HistoryLogic {
+    const val MIN_TREND_POINTS = 3
+
     fun protocolOf(record: RecordEntity): ProtocolKey? {
         val target = runCatching { TestTarget.valueOf(record.target) }.getOrNull() ?: return null
         return runCatching { ProtocolKey(target, record.runUpCm, record.distanceMm) }.getOrNull()
@@ -88,6 +91,34 @@ object HistoryLogic {
                 (filter.runUpCm == null || record.runUpCm == filter.runUpCm) &&
                 (filter.distanceMm == null || record.distanceMm == filter.distanceMm)
         }.sortedWith(compareByDescending<RecordEntity> { it.createdAtEpochMs }.thenBy { it.id })
+
+    fun activeFilterSummary(filter: HistoryFilter): String {
+        val target = filter.target ?: filter.protocol?.target
+        val runUp = filter.runUpCm ?: filter.protocol?.runUpCm
+        val distance = filter.distanceMm ?: filter.protocol?.distanceMm
+        val parts = listOfNotNull(
+            target?.let(::targetLabel),
+            runUp?.let { "助跑 ${formatTimingNumber(it / 100.0)}m" },
+            distance?.let { "分段 ${formatTimingNumber(it / 1000.0)}m" },
+        )
+        return if (parts.isEmpty()) "全部协议" else parts.joinToString(" · ")
+    }
+
+    private fun isRecognitionIncompleteWarning(warning: String): Boolean =
+        warning.contains("未找到完整候选") ||
+            warning.contains("低置信度分流警告") ||
+            warning.contains("识别置信度偏低")
+
+    fun rowWarningText(reviewed: Boolean, warnings: List<String>): String? {
+        if (warnings.isEmpty()) return null
+        if (!reviewed) return "质量警告：${warnings.joinToString("；")}"
+        val hasIncomplete = warnings.any(::isRecognitionIncompleteWarning)
+        val factual = warnings.filterNot(::isRecognitionIncompleteWarning)
+        return listOfNotNull(
+            if (hasIncomplete) "自动识别不完整，结果经人工确认" else null,
+            if (factual.isNotEmpty()) "质量提示：${factual.joinToString("；")}" else null,
+        ).joinToString("\n")
+    }
 
     fun protocols(records: List<RecordEntity>, filter: HistoryFilter): List<ProtocolKey> =
         filter(records, filter).mapNotNull(::protocolOf).distinct().sortedWith(

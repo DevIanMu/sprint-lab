@@ -30,8 +30,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.withStyle
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -39,6 +43,9 @@ import com.sprint.ui.theme.SprintColors
 import com.sprint.ui.theme.SprintDimens
 import com.sprint.ui.theme.SprintShapes
 import com.sprint.ui.theme.SprintType
+import java.time.Instant
+import java.time.ZoneId
+import java.util.Locale
 
 @Composable
 fun SprintPrimaryButton(
@@ -274,3 +281,45 @@ fun formatClock(totalSeconds: Int): String {
 
 fun formatTimingNumber(value: Double): String =
     if (value % 1.0 == 0.0) value.toInt().toString() else "%.1f".format(java.util.Locale.US, value)
+
+@Composable
+fun SprintMeasureText(
+    value: String,
+    unit: String,
+    color: Color,
+    modifier: Modifier = Modifier,
+    style: TextStyle = SprintType.Stat,
+    unitStyle: TextStyle = SprintType.DataNumber,
+) {
+    val text = buildAnnotatedString {
+        withStyle(style.toSpanStyle()) { append(value) }
+        if (unit.isNotEmpty()) {
+            append("\u00A0")
+            withStyle(unitStyle.toSpanStyle()) { append(unit) }
+        }
+    }
+    Text(
+        text = text,
+        color = color,
+        style = style,
+        maxLines = 1,
+        softWrap = false,
+        modifier = modifier,
+    )
+}
+
+fun formatFriendlyDateTime(
+    epochMs: Long,
+    nowMs: Long = System.currentTimeMillis(),
+    zoneId: ZoneId = ZoneId.systemDefault(),
+): String {
+    val dateTime = Instant.ofEpochMilli(epochMs).atZone(zoneId)
+    val nowDate = Instant.ofEpochMilli(nowMs).atZone(zoneId).toLocalDate()
+    val date = dateTime.toLocalDate()
+    val time = String.format(Locale.US, "%02d:%02d", dateTime.hour, dateTime.minute)
+    return when {
+        date == nowDate -> "今天 $time"
+        date.year == nowDate.year -> "${date.monthValue}月${date.dayOfMonth}日 $time"
+        else -> "${date.year}年${date.monthValue}月${date.dayOfMonth}日"
+    }
+}

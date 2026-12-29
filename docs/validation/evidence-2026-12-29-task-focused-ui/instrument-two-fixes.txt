@@ -1,0 +1,63 @@
+===== com.sprint.ui.HomeScreenTest#failedPbQueryShowsFailureAndStartTestStillWorks exit=0 =====
+INSTRUMENTATION_STATUS: class=com.sprint.ui.HomeScreenTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.sprint.ui.HomeScreenTest:
+INSTRUMENTATION_STATUS: test=failedPbQueryShowsFailureAndStartTestStillWorks
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.ui.HomeScreenTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=failedPbQueryShowsFailureAndStartTestStillWorks
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 1.253
+
+OK (1 test)
+
+
+INSTRUMENTATION_CODE: -1
+===== com.sprint.ui.HistoryScreenTest#trendProtocolPillsDistinguishTargetsAndPassProtocolIdentity exit=0 =====
+INSTRUMENTATION_STATUS: class=com.sprint.ui.HistoryScreenTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.sprint.ui.HistoryScreenTest:
+INSTRUMENTATION_STATUS: test=trendProtocolPillsDistinguishTargetsAndPassProtocolIdentity
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.ui.HistoryScreenTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Assert failed: The component is not displayed!
+	at androidx.compose.ui.test.AssertionsKt.assertIsDisplayed(Assertions.kt:34)
+	at com.sprint.ui.HistoryScreenTest.trendProtocolPillsDistinguishTargetsAndPassProtocolIdentity(HistoryScreenTest.kt:310)
+
+INSTRUMENTATION_STATUS: stream=
+Error in trendProtocolPillsDistinguishTargetsAndPassProtocolIdentity(com.sprint.ui.HistoryScreenTest):
+java.lang.AssertionError: Assert failed: The component is not displayed!
+	at androidx.compose.ui.test.AssertionsKt.assertIsDisplayed(Assertions.kt:34)
+	at com.sprint.ui.HistoryScreenTest.trendProtocolPillsDistinguishTargetsAndPassProtocolIdentity(HistoryScreenTest.kt:310)
+
+INSTRUMENTATION_STATUS: test=trendProtocolPillsDistinguishTargetsAndPassProtocolIdentity
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 1.61
+There was 1 failure:
+1) trendProtocolPillsDistinguishTargetsAndPassProtocolIdentity(com.sprint.ui.HistoryScreenTest)
+java.lang.AssertionError: Assert failed: The component is not displayed!
+	at androidx.compose.ui.test.AssertionsKt.assertIsDisplayed(Assertions.kt:34)
+	at com.sprint.ui.HistoryScreenTest.trendProtocolPillsDistinguishTargetsAndPassProtocolIdentity(HistoryScreenTest.kt:310)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

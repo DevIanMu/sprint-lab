@@ -44,12 +44,13 @@ import com.sprint.core.measurement.ProtocolKey
 import com.sprint.core.measurement.TestTarget
 import com.sprint.data.DraftConfigSnapshotCodec
 import com.sprint.data.RecordEntity
-import com.sprint.data.RecordStatus
 import com.sprint.ui.InfoPageShell
 import com.sprint.ui.components.ClipPlaybackDialog
 import com.sprint.ui.components.SprintBadge
 import com.sprint.ui.components.SprintCardSurface
+import com.sprint.ui.components.SprintMeasureText
 import com.sprint.ui.components.SprintSecondaryButton
+import com.sprint.ui.components.formatFriendlyDateTime
 import com.sprint.ui.components.formatTimingNumber
 import com.sprint.ui.review.ReviewPolicy
 import com.sprint.ui.theme.SprintColors
@@ -70,105 +71,79 @@ fun HistoryScreen(
     trendMetric: TrendMetric,
     onFilterChange: (HistoryFilter) -> Unit,
     onTrendProtocolChange: (ProtocolKey) -> Unit,
-    onTrendMetricChange: (TrendMetric) -> Unit,
     onOpenDetail: (String) -> Unit,
     onRetry: () -> Unit,
     onTab: (com.sprint.ui.SprintDestination) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    var filtersExpanded by remember { mutableStateOf(false) }
     InfoPageShell(selectedTab = "history", onTab = onTab, modifier = modifier) {
-        Text("训练记录", color = SprintColors.Ink, style = SprintType.HeadingLg, modifier = Modifier.testTag("historyTitle"))
-        Text("只统计已确认正式成绩；不同目标、助跑或分段距离分开比较。", color = SprintColors.InkMuted, style = SprintType.Caption)
-
-        SprintCardSurface {
-            Text("筛选记录", color = SprintColors.Ink, style = SprintType.HeadingSm)
-            FilterRow(label = "测试目标") {
-                if (result != null) {
-                    result.availableTargets.forEach { target ->
-                        FilterPill(
-                            text = targetLabel(target),
-                            selected = filter.target == target,
-                            onClick = { onFilterChange(filter.copy(target = if (filter.target == target) null else target)) },
-                            tag = "historyFilterTarget_${target.name}",
-                        )
-                    }
-                }
-            }
-            FilterRow(label = "助跑距离") {
-                result?.availableRunUpsCm.orEmpty().forEach { cm ->
-                    FilterPill(
-                        text = "${cm / 100.0} m",
-                        selected = filter.runUpCm == cm,
-                        onClick = { onFilterChange(filter.copy(runUpCm = if (filter.runUpCm == cm) null else cm)) },
-                        tag = "historyFilterRunUp_$cm",
-                    )
-                }
-            }
-            FilterRow(label = "分段距离") {
-                result?.availableDistancesMm.orEmpty().forEach { mm ->
-                    FilterPill(
-                        text = "${mm / 1000.0} m",
-                        selected = filter.distanceMm == mm,
-                        onClick = { onFilterChange(filter.copy(distanceMm = if (filter.distanceMm == mm) null else mm)) },
-                        tag = "historyFilterDistance_$mm",
-                    )
-                }
-            }
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text("记录", color = SprintColors.Ink, style = SprintType.HeadingLg, modifier = Modifier.testTag("historyTitle"))
             SprintSecondaryButton(
-                text = "清除筛选",
-                onClick = { onFilterChange(HistoryFilter()) },
-                modifier = Modifier.testTag("historyFilterClear"),
+                text = if (filtersExpanded) "收起筛选" else "筛选",
+                onClick = { filtersExpanded = !filtersExpanded },
+                tag = "historyFilterToggle",
             )
         }
+        Text("只统计已确认正式成绩；不同目标、助跑或分段距离分开比较。", color = SprintColors.InkMuted, style = SprintType.Caption)
 
-        SprintCardSurface {
-            Text("同协议趋势", color = SprintColors.Ink, style = SprintType.HeadingSm)
-            Text(
-                if (trendProtocol != null) {
-                    "当前比较协议：${targetLabel(trendProtocol.target)} · 助跑 ${trendProtocol.runUpCm / 100.0} m · 分段 ${trendProtocol.distanceMm / 1000.0} m"
-                } else {
-                    "尚未选择比较协议"
-                },
-                color = SprintColors.TagSageInk,
-                style = SprintType.Caption,
-                modifier = Modifier.testTag("historyTrendProtocolLabel"),
-            )
-            if (!result?.protocols.isNullOrEmpty()) {
-                Row(modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    result.protocols.forEach { p ->
+        val filterSummary = HistoryLogic.activeFilterSummary(filter)
+        Text(
+            text = when {
+                result == null -> "$filterSummary · 正在读取记录数…"
+                result.failed -> "$filterSummary · 记录数不可用（查询异常）"
+                else -> "$filterSummary · 共 ${result.records.size} 条已确认记录"
+            },
+            color = if (filter == HistoryFilter()) SprintColors.InkMuted else SprintColors.TagSageInk,
+            style = SprintType.BodyMedium,
+            modifier = Modifier.testTag("historyFilterSummary"),
+        )
+
+        if (filtersExpanded) {
+            SprintCardSurface {
+                Text("筛选记录", color = SprintColors.Ink, style = SprintType.HeadingSm)
+                FilterRow(label = "测试目标") {
+                    if (result != null) {
+                        result.availableTargets.forEach { target ->
+                            FilterPill(
+                                text = targetLabel(target),
+                                selected = filter.target == target,
+                                onClick = { onFilterChange(filter.copy(target = if (filter.target == target) null else target)) },
+                                tag = "historyFilterTarget_${target.name}",
+                            )
+                        }
+                    }
+                }
+                FilterRow(label = "助跑距离") {
+                    result?.availableRunUpsCm.orEmpty().forEach { cm ->
                         FilterPill(
-                            text = "${p.runUpCm / 100.0}m助跑 / ${p.distanceMm / 1000.0}m段",
-                            selected = trendProtocol == p,
-                            onClick = { onTrendProtocolChange(p) },
-                            tag = "historyTrendProtocol_${p.target.name}_${p.runUpCm}_${p.distanceMm}",
+                            text = "${formatTimingNumber(cm / 100.0)}m",
+                            selected = filter.runUpCm == cm,
+                            onClick = { onFilterChange(filter.copy(runUpCm = if (filter.runUpCm == cm) null else cm)) },
+                            tag = "historyFilterRunUp_$cm",
                         )
                     }
                 }
-            }
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FilterPill("时间趋势", trendMetric == TrendMetric.TIME, { onTrendMetricChange(TrendMetric.TIME) }, "historyTrendTime")
-                FilterPill("速度趋势", trendMetric == TrendMetric.SPEED, { onTrendMetricChange(TrendMetric.SPEED) }, "historyTrendSpeed")
-            }
-            when {
-                trend == null || trendProtocol == null -> Text("趋势读取中…", color = SprintColors.InkMuted, style = SprintType.Body)
-                trend.failed -> Text(
-                    "趋势查询异常，当前协议成绩不可比较（不等于无记录）",
-                    color = SprintColors.AccentOrange,
-                    style = SprintType.BodyMedium,
-                    modifier = Modifier.testTag("historyTrendError"),
-                )
-                trend.points.isEmpty() -> Text("该协议暂无带有效时间戳的正式成绩", color = SprintColors.InkMuted, style = SprintType.Body)
-                else -> {
-                    TrendChart(trend.points, trendMetric)
-                    val unit = if (trendMetric == TrendMetric.TIME) "s" else "m/s"
-                    val values = trend.points.joinToString(" → ") { String.format(Locale.US, "%.3f", it.value).trimEnd('0').trimEnd('.') }
-                    Text(
-                        "共 ${trend.points.size} 条同协议记录 · $values $unit",
-                        color = SprintColors.Ink,
-                        style = SprintType.DataNumber,
-                        modifier = Modifier.testTag("historyTrendSummary"),
-                    )
+                FilterRow(label = "分段距离") {
+                    result?.availableDistancesMm.orEmpty().forEach { mm ->
+                        FilterPill(
+                            text = "${formatTimingNumber(mm / 1000.0)}m",
+                            selected = filter.distanceMm == mm,
+                            onClick = { onFilterChange(filter.copy(distanceMm = if (filter.distanceMm == mm) null else mm)) },
+                            tag = "historyFilterDistance_$mm",
+                        )
+                    }
                 }
+                SprintSecondaryButton(
+                    text = "清除筛选",
+                    onClick = { onFilterChange(HistoryFilter()) },
+                    modifier = Modifier.testTag("historyFilterClear"),
+                )
             }
         }
 
@@ -189,6 +164,78 @@ fun HistoryScreen(
                 val p = HistoryLogic.protocolOf(record)
                 val lookup = p?.let { result.pbByProtocol[it] }
                 HistoryRowCard(record = record, pbLookup = lookup, onClick = { onOpenDetail(record.id) })
+            }
+        }
+
+        SprintCardSurface {
+            Text("同协议趋势", color = SprintColors.Ink, style = SprintType.HeadingSm)
+            Text(
+                if (trendProtocol != null) {
+                    "当前比较协议：${targetLabel(trendProtocol.target)} · 助跑 ${formatTimingNumber(trendProtocol.runUpCm / 100.0)}m · 分段 ${formatTimingNumber(trendProtocol.distanceMm / 1000.0)}m"
+                } else {
+                    "尚未选择比较协议"
+                },
+                color = SprintColors.TagSageInk,
+                style = SprintType.Caption,
+                modifier = Modifier.testTag("historyTrendProtocolLabel"),
+            )
+            if (!result?.protocols.isNullOrEmpty()) {
+                Row(modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    result.protocols.forEach { p ->
+                        FilterPill(
+                            text = "${targetLabel(p.target)} · ${formatTimingNumber(p.runUpCm / 100.0)}m助跑 / ${formatTimingNumber(p.distanceMm / 1000.0)}m段",
+                            selected = trendProtocol == p,
+                            onClick = { onTrendProtocolChange(p) },
+                            tag = "historyTrendProtocol_${p.target.name}_${p.runUpCm}_${p.distanceMm}",
+                        )
+                    }
+                }
+            }
+            when {
+                result?.failed == true -> Text(
+                    "历史记录查询异常，趋势暂不可比较（不等于无记录）",
+                    color = SprintColors.AccentOrange,
+                    style = SprintType.BodyMedium,
+                    modifier = Modifier.testTag("historyTrendError"),
+                )
+                result != null && result.protocols.isEmpty() -> Text(
+                    "当前筛选条件下暂无可比较协议",
+                    color = SprintColors.InkMuted,
+                    style = SprintType.Body,
+                    modifier = Modifier.testTag("historyTrendNoProtocol"),
+                )
+                trend == null ||
+                    trendProtocol == null ||
+                    trend.protocol != trendProtocol ||
+                    trend.metric != trendMetric -> Text(
+                    "趋势读取中…",
+                    color = SprintColors.InkMuted,
+                    style = SprintType.Body,
+                    modifier = Modifier.testTag("historyTrendLoading"),
+                )
+                trend.failed -> Text(
+                    "趋势查询异常，当前协议成绩不可比较（不等于无记录）",
+                    color = SprintColors.AccentOrange,
+                    style = SprintType.BodyMedium,
+                    modifier = Modifier.testTag("historyTrendError"),
+                )
+                trend.points.size < HistoryLogic.MIN_TREND_POINTS -> Text(
+                    "再完成 ${HistoryLogic.MIN_TREND_POINTS - trend.points.size} 条同条件有效记录后显示趋势",
+                    color = SprintColors.InkMuted,
+                    style = SprintType.Body,
+                    modifier = Modifier.testTag("historyTrendNotice"),
+                )
+                else -> {
+                    TrendChart(trend.points, trendMetric)
+                    val unit = if (trendMetric == TrendMetric.TIME) "s" else "m/s"
+                    val values = trend.points.joinToString(" → ") { String.format(Locale.US, "%.3f", it.value).trimEnd('0').trimEnd('.') }
+                    Text(
+                        "共 ${trend.points.size} 条同协议记录 · $values $unit",
+                        color = SprintColors.Ink,
+                        style = SprintType.DataNumber,
+                        modifier = Modifier.testTag("historyTrendSummary"),
+                    )
+                }
             }
         }
     }
@@ -251,29 +298,44 @@ private fun TrendChart(points: List<TrendPoint>, metric: TrendMetric) {
 private fun HistoryRowCard(record: RecordEntity, pbLookup: PbLookup?, onClick: () -> Unit) {
     val snapshot = remember(record.configSnapshotJson) { DraftConfigSnapshotCodec.decode(record.configSnapshotJson) }
     val siteLabel = snapshot?.siteName?.takeIf { it.isNotBlank() } ?: snapshot?.siteId?.takeIf { it.isNotBlank() }?.let { "场地 $it" } ?: "未记录场地名称"
-    val dateText = remember(record.createdAtEpochMs) { formatDate(record.createdAtEpochMs) }
+    val friendlyDate = remember(record.createdAtEpochMs) { formatFriendlyDateTime(record.createdAtEpochMs) }
     val warnings = rowWarnings(record, snapshot?.qualityWarnings.orEmpty())
+    val warningText = HistoryLogic.rowWarningText(record.reviewed, warnings)
+    val seconds = HistoryLogic.segmentSeconds(record)
+    val speedValue = record.speedMps?.takeIf { it.isFinite() && it > 0.0 }?.let { String.format(Locale.US, "%.2f", it) } ?: "—"
 
     SprintCardSurface(modifier = Modifier.testTag("historyRow_${record.id}").clickable(onClick = onClick)) {
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
             HistoryThumbnail(record, Modifier.size(96.dp, 72.dp).testTag("historyThumb_${record.id}"))
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(
-                    buildString {
-                        val seconds = HistoryLogic.segmentSeconds(record)
-                        append(if (seconds != null) String.format(Locale.US, "%.3f s", seconds) else "时间不可用")
-                        record.speedMps?.let { append(String.format(Locale.US, " · %.2f m/s", it)) }
-                    },
+                SprintMeasureText(
+                    value = speedValue,
+                    unit = "m/s",
                     color = SprintColors.Ink,
+                    modifier = Modifier.testTag("historySpeed_${record.id}"),
                     style = SprintType.Stat,
                 )
-                Text("$siteLabel · ${formatDateOnly(record.createdAtEpochMs)}", color = SprintColors.InkMuted, style = SprintType.Caption, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Text(
+                    text = if (seconds != null) String.format(Locale.US, "耗时 %.2fs", seconds) else "耗时不可用",
+                    color = SprintColors.Ink,
+                    style = SprintType.DataNumber,
+                    modifier = Modifier.testTag("historyDuration_${record.id}"),
+                )
             }
         }
         Text(
-            "${targetLabelOrRaw(record.target)} · 助跑 ${record.runUpCm / 100.0} m · 分段 ${record.distanceMm / 1000.0} m · $dateText",
-            color = SprintColors.Ink,
-            style = SprintType.DataNumber,
+            "$siteLabel · $friendlyDate",
+            color = SprintColors.InkMuted,
+            style = SprintType.BodyMedium,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.testTag("historyMeta_${record.id}"),
+        )
+        Text(
+            "${targetLabelOrRaw(record.target)} · 助跑 ${formatTimingNumber(record.runUpCm / 100.0)}m · 分段 ${formatTimingNumber(record.distanceMm / 1000.0)}m",
+            color = SprintColors.InkMuted,
+            style = SprintType.Caption,
+            modifier = Modifier.testTag("historyProtocol_${record.id}"),
         )
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
             when {
@@ -281,16 +343,26 @@ private fun HistoryRowCard(record: RecordEntity, pbLookup: PbLookup?, onClick: (
                 pbLookup?.record?.id == record.id -> SprintBadge("PB", SprintColors.TagSage, SprintColors.TagSageInk, Modifier.semantics(mergeDescendants = true) {}.testTag("historyPb_${record.id}"))
             }
             if (record.reviewed) {
-                SprintBadge("人工复核", SprintColors.TintMint, SprintColors.TagSageInk, Modifier.semantics(mergeDescendants = true) {}.testTag("historyReviewed_${record.id}"))
+                SprintBadge("人工已确认", SprintColors.TintMint, SprintColors.TagSageInk, Modifier.semantics(mergeDescendants = true) {}.testTag("historyReviewed_${record.id}"))
             }
             if (record.videoDeleted) {
                 SprintBadge("视频已删除", SprintColors.TagOrange, SprintColors.AccentOrange, Modifier.testTag("historyVideoDeleted_${record.id}"))
             }
         }
-        if (warnings.isNotEmpty()) {
-            Text("质量警告：${warnings.joinToString("；")}", color = SprintColors.AccentOrange, style = SprintType.Caption, modifier = Modifier.testTag("historyWarning_${record.id}"))
+        if (warningText != null) {
+            Text(
+                warningText,
+                color = if (record.reviewed) SprintColors.TagSageInk else SprintColors.AccentOrange,
+                style = SprintType.Caption,
+                modifier = Modifier.testTag("historyWarning_${record.id}"),
+            )
         } else {
-            Text("未记录质量警告 · 候选 ${record.candidateCount} 个 · 点击查看详情与证据", color = SprintColors.InkMuted, style = SprintType.Caption)
+            Text(
+                "未记录质量警告 · 点击查看详情与证据",
+                color = SprintColors.InkMuted,
+                style = SprintType.Caption,
+                modifier = Modifier.testTag("historyNoWarning_${record.id}"),
+            )
         }
     }
 }
@@ -459,7 +531,7 @@ fun HistoryDetailScreen(
                         buildString {
                             append("起点：${formatUsLong(record.startUs)}（${rawUs(record.startUs)}）\n")
                             append("终点：${formatUsLong(record.finishUs)}（${rawUs(record.finishUs)}）\n")
-                            append("自动建议：起点 ${formatUsLong(detail.autoStartUs)}，终点 ${formatUsLong(detail.autoFinishUs)}")
+                            append("自动建议：起点 ${formatUsLong(detail.autoStartUs)}（${rawUs(detail.autoStartUs)}），终点 ${formatUsLong(detail.autoFinishUs)}（${rawUs(detail.autoFinishUs)}）")
                         },
                         color = SprintColors.Ink,
                         style = SprintType.DataNumber,
@@ -467,7 +539,7 @@ fun HistoryDetailScreen(
                     )
                     Text(
                         buildString {
-                            append(if (record.reviewed) "已人工复核" else "未经人工复核（自动确认或未复核标记）")
+                            append(if (record.reviewed) "人工已确认" else "未经人工复核（自动确认或未复核标记）")
                             append("\n起点相对建议偏移：${signedUs(detail.manualStartDeltaUs)}")
                             append("\n终点相对建议偏移：${signedUs(detail.manualFinishDeltaUs)}")
                         },
@@ -600,7 +672,6 @@ private fun formatUsLong(us: Long?): String = us?.let { String.format(Locale.US,
 private fun rawUs(us: Long?): String = us?.let { String.format(Locale.US, "%,d µs", it) } ?: "—"
 private fun signedUs(delta: Long?): String = delta?.let { String.format(Locale.US, "%+d µs（%+.1f ms）", it, it / 1000.0) } ?: "未记录自动建议，无法比较偏移"
 private fun formatDate(epochMs: Long): String = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault()).format(Date(epochMs))
-private fun formatDateOnly(epochMs: Long): String = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(Date(epochMs))
 
 internal fun targetLabel(target: TestTarget): String = when (target) {
     TestTarget.MaxSpeed -> "最高速度分段"

@@ -172,6 +172,68 @@ class HistoryFeatureTest {
     }
 
     @Test
+    fun `filter summary uses compact timing numbers`() {
+        assertEquals("全部协议", HistoryLogic.activeFilterSummary(HistoryFilter()))
+        assertEquals(
+            "最高速度分段 · 助跑 30m",
+            HistoryLogic.activeFilterSummary(HistoryFilter(target = TestTarget.MaxSpeed, runUpCm = 3000)),
+        )
+        assertEquals(
+            "分段 10m",
+            HistoryLogic.activeFilterSummary(HistoryFilter(distanceMm = 10000)),
+        )
+        assertEquals(
+            "最高速度分段 · 助跑 30m · 分段 10m",
+            HistoryLogic.activeFilterSummary(HistoryFilter(protocol = ProtocolKey(TestTarget.MaxSpeed, 3000, 10000))),
+        )
+        assertEquals(
+            "助跑 30.5m",
+            HistoryLogic.activeFilterSummary(HistoryFilter(runUpCm = 3050)),
+        )
+    }
+
+    @Test
+    fun `row warning text only maps recognition incomplete warnings for reviewed records`() {
+        assertNull(HistoryLogic.rowWarningText(reviewed = true, warnings = emptyList()))
+        assertEquals(
+            "自动识别不完整，结果经人工确认",
+            HistoryLogic.rowWarningText(reviewed = true, warnings = listOf("未找到完整候选")),
+        )
+        assertEquals(
+            "自动识别不完整，结果经人工确认",
+            HistoryLogic.rowWarningText(reviewed = true, warnings = listOf("低置信度分流警告")),
+        )
+        assertEquals(
+            "自动识别不完整，结果经人工确认",
+            HistoryLogic.rowWarningText(reviewed = true, warnings = listOf("识别置信度偏低（72%）")),
+        )
+        assertEquals(
+            "质量提示：光线偏暗",
+            HistoryLogic.rowWarningText(reviewed = true, warnings = listOf("光线偏暗")),
+        )
+        assertEquals(
+            "质量提示：末端有短时遮挡",
+            HistoryLogic.rowWarningText(reviewed = true, warnings = listOf("末端有短时遮挡")),
+        )
+        assertEquals(
+            "自动识别不完整，结果经人工确认\n质量提示：光线偏暗",
+            HistoryLogic.rowWarningText(reviewed = true, warnings = listOf("识别置信度偏低", "光线偏暗")),
+        )
+        assertEquals(
+            "质量提示：原视频已删除，无法复核原始画面",
+            HistoryLogic.rowWarningText(reviewed = true, warnings = listOf("原视频已删除，无法复核原始画面")),
+        )
+        assertEquals(
+            "质量警告：光线偏暗",
+            HistoryLogic.rowWarningText(reviewed = false, warnings = listOf("光线偏暗")),
+        )
+        assertEquals(
+            "质量警告：低置信度分流警告",
+            HistoryLogic.rowWarningText(reviewed = false, warnings = listOf("低置信度分流警告")),
+        )
+    }
+
+    @Test
     fun `detail uses frozen record evidence and survives site edits and deletion`() = runBlocking {
         val repo = SprintRepository(FakeRecordDao())
         val protocol = ProtocolKey(TestTarget.MaxSpeed, 3000, 10000)
