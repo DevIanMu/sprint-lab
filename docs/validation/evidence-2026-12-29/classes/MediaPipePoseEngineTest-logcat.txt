@@ -1,0 +1,409 @@
+--------- beginning of main
+12-29 09:59:25.533  1901  1906 I twitter.android: vart_dgc,  GetCoefficient 5
+12-29 09:59:25.844 15031 20779 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 09:59:25.852 15031 20779 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 09:59:25.853 15031 20779 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 09:59:25.853 15031 20779 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 09:59:25.853 15031 20781 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 09:59:25.882 15360 15360 I R_MusicController: 1700011300|R|I|getMusicInfo getPlaybackState().getState: 3
+12-29 09:59:25.883 15360 15360 I DEVMGR_SwitchLocalStorageUtil: 1700011300|R|I|getSwitchSettingFromDb switchKey = music_control_status
+12-29 09:59:25.884 15360 15360 I DEVMGR_SwitchLocalStorageUtil: 1700011300|R|I|getSwitchSettingFromDb switchSetting = t***
+12-29 09:59:25.884 15360 15360 I R_MusicControlManager: 1700011300|R|I|sendMusicInfo musicInfo:MusicInfo{mSingerName=MIRACLE - SPED UP — KIIXSHI, mSongName=Wanna keep my head up on the ground, mPlayState=3, mMaxVolume=150, mCurrentVolume=37}
+12-29 09:59:25.884 15360 15521 I DEVMGR_DevicesManagement: 1700011300|R|I|sendCommand command socketChannel: 0 serviceId: 37 commandId: 2
+12-29 09:59:25.885 15360 15360 I R_MusicController: 1700011300|R|I|onPlaybackStateChanged state :PlaybackState {state=PLAYING(3), position=63621, buffered position=0, speed=1.0, updated=1058703617, actions=822, custom actions=[], active item id=-1, error=null},last state :3
+12-29 09:59:25.885 15360 15360 I R_MusicController: 1700011300|R|I|lastState :3,stateCode :3
+12-29 09:59:25.958 15360 22968 I DEVMGR_PhoneService-LayerDataOrder: 1700011300|R|I|response sid: 37 cid: 2 deviceStateAidlCallback is empty: false
+12-29 09:59:26.067 15360 15388 I th:PhoneService: NativeAlloc concurrent copying GC freed 2645KB AllocSpace bytes, 35(692KB) LOS objects, 49% free, 8454KB(2156KB_736KB)/16MB, 4, itvl 311.343s, cpu 177.443ms, paused 61us,41us total 192.027ms
+12-29 09:59:26.858 15031 20719 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 09:59:26.866 15031 20719 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 09:59:26.866 15031 20719 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 09:59:26.866 15031 20719 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 09:59:26.866 15031 20718 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 09:59:27.862 15031 20795 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 09:59:27.870 15031 20795 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 09:59:27.870 15031 20795 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 09:59:27.870 15031 20795 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 09:59:27.870 15031 20779 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 09:59:28.592  6181  6754 E u4native: [InfoLevelMessage] [INFO:not_a_file.cc(0)] NetworkServiceThread heartbeat, pid/tid: 6181/6754, interval/index: 30s/90
+12-29 09:59:28.601  6181  6744 E u4native: [InfoLevelMessage] [INFO:not_a_file.cc(0)] BrowserIOThread heartbeat, pid/tid: 6181/6744, interval/index: 30s/90, ucCoreSoImplVersion: 5.6.0.9_231120200144
+12-29 09:59:28.864 15031 20781 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 09:59:28.871 15031 20781 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 09:59:28.872 15031 20781 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 09:59:28.872 15031 20781 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 09:59:28.872 15031 20781 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 09:59:29.607  6761  7134 E u4native: [InfoLevelMessage] [INFO:not_a_file.cc(0)] GpuMainThread heartbeat, pid/tid: 6761/7134, interval/index: 30s/90, ucCoreSoImplVersion: 5.6.0.9_231120200144
+12-29 09:59:29.869 15031 20718 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 09:59:29.882 15031 20718 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 09:59:29.883 15031 20718 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 09:59:29.883 15031 20718 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 09:59:29.884 15031 20795 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 09:59:30.212 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (1142): 1 [CONTEXT service_id=168 ]
+12-29 09:59:30.856 15031 20779 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 09:59:30.861 15031 20779 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 09:59:30.861 15031 20779 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 09:59:30.861 15031 20779 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 09:59:30.861 15031 20719 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 09:59:31.862 15031 20781 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 09:59:31.868 15031 20781 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 09:59:31.869 15031 20781 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 09:59:31.869 15031 20781 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 09:59:31.869 15031 20781 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 09:59:32.542 15360 15360 I R_MusicController: 1700011300|R|I|getMusicInfo getPlaybackState().getState: 3
+12-29 09:59:32.543 15360 15360 I DEVMGR_SwitchLocalStorageUtil: 1700011300|R|I|getSwitchSettingFromDb switchKey = music_control_status
+12-29 09:59:32.543 15360 15360 I DEVMGR_SwitchLocalStorageUtil: 1700011300|R|I|getSwitchSettingFromDb switchSetting = t***
+12-29 09:59:32.543 15360 15360 I R_MusicControlManager: 1700011300|R|I|sendMusicInfo musicInfo:MusicInfo{mSingerName=MIRACLE - SPED UP — KIIXSHI, mSongName=My head up on the sheets, mPlayState=3, mMaxVolume=150, mCurrentVolume=37}
+12-29 09:59:32.543 15360 15521 I DEVMGR_DevicesManagement: 1700011300|R|I|sendCommand command socketChannel: 0 serviceId: 37 commandId: 2
+12-29 09:59:32.543 15360 15360 I R_MusicController: 1700011300|R|I|onPlaybackStateChanged state :PlaybackState {state=PLAYING(3), position=70270, buffered position=0, speed=1.0, updated=1058710261, actions=822, custom actions=[], active item id=-1, error=null},last state :3
+12-29 09:59:32.543 15360 15360 I R_MusicController: 1700011300|R|I|lastState :3,stateCode :3
+12-29 09:59:32.656 10733 22845 I AOSP-MdnsDiscoveryManag: (REDACTED) %s
+12-29 09:59:32.657 10733 22845 I AOSP-MdnsDiscoveryManag: (REDACTED) %s
+12-29 09:59:32.657 10733 14848 I AOSP-MdnsDiscoveryManag: (REDACTED) %s
+12-29 09:59:32.658 10733 22843 I AOSP-MdnsDiscoveryManag: (REDACTED) %s
+12-29 09:59:32.658 10733 22843 I System.out: DatagramSocket p = java.net.DatagramPacket@48bd0e ipAddress = /224.0.0.251
+12-29 09:59:32.660 10733 22843 I AOSP-MdnsDiscoveryManag: (REDACTED) %s
+12-29 09:59:32.660 10733 22843 I System.out: DatagramSocket p = java.net.DatagramPacket@f66f32f ipAddress = /ff02::fb
+12-29 09:59:32.660 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (1143): 1 [CONTEXT service_id=168 ]
+12-29 09:59:32.661 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (1144): 1 [CONTEXT service_id=168 ]
+12-29 09:59:32.662 10733 22849 I AOSP-MdnsDiscoveryManag: (REDACTED) %s
+12-29 09:59:32.662 10733 22849 I AOSP-MdnsDiscoveryManag: (REDACTED) %s
+12-29 09:59:32.663 10733 22843 I AOSP-MdnsDiscoveryManag: (REDACTED) %s
+12-29 09:59:32.663 10733 22843 I System.out: DatagramSocket p = java.net.DatagramPacket@2480d3c ipAddress = /224.0.0.251
+12-29 09:59:32.663 10733 14848 I AOSP-MdnsDiscoveryManag: (REDACTED) %s
+12-29 09:59:32.665 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (1145): 1 [CONTEXT service_id=168 ]
+12-29 09:59:32.666 10733 22843 I AOSP-MdnsDiscoveryManag: (REDACTED) %s
+12-29 09:59:32.666 10733 22843 I System.out: DatagramSocket p = java.net.DatagramPacket@51e1ac5 ipAddress = /ff02::fb
+12-29 09:59:32.667 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (1146): 1 [CONTEXT service_id=168 ]
+12-29 09:59:32.815 15360 22966 I DEVMGR_PhoneService-LayerDataOrder: 1700011300|R|I|response sid: 37 cid: 2 deviceStateAidlCallback is empty: false
+12-29 09:59:32.856 15031 20795 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 09:59:32.863 15031 20795 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 09:59:32.864 15031 20795 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 09:59:32.864 15031 20795 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 09:59:32.864 15031 20779 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 09:59:33.387 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (1147): 1 [CONTEXT service_id=168 ]
+12-29 09:59:33.387 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (1148): 1 [CONTEXT service_id=168 ]
+12-29 09:59:33.869 15031 20719 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 09:59:33.880 15031 20719 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 09:59:33.880 15031 20719 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 09:59:33.880 15031 20718 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 09:59:33.881 15031 20719 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 09:59:33.981 15360 15360 I DEVMGR_PeriodScanService: 1700011300|R|I|onStartCommand, type: 1
+12-29 09:59:33.989 15360 15360 I DEVMGR_PeriodScanService: 1700011300|R|I|onStartCommand. need subscript next reconnect.
+12-29 09:59:33.989 15360 15360 I DEVMGR_BleReconnectManager: 1700011300|R|I|Enter nextBleReconnect
+12-29 09:59:33.990 15360 15360 I DEVMGR_BleReconnectManager: 1700011300|R|I|sendPendingIntentTask type: 2, delay: 64000
+12-29 09:59:33.991 15360 23001 I Dfx_LogAppEventUtil: 1700011300|R|I|createAppEventLogFile enter
+12-29 09:59:33.991 15360 23001 I Dfx_LogAppEventUtil: 1700011300|R|I|isCreateAppEventLog enter
+12-29 09:59:33.992 15360 23001 I Dfx_LogAppEventUtil: 1700011300|R|I|dealEventLogFile has this device id appEvent log
+12-29 09:59:33.992 15360 23001 I Dfx_LogAppEventUtil: 1700011300|R|I|dealEventLogFile file size less 2M
+12-29 09:59:33.992 15360 23001 W Dfx_LogAppEventUtil: 1700011300|R|W|addAppEventLog not contains WEARABLE_BETA_APP_EVENT_LOG
+12-29 09:59:34.879 15031 20781 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 09:59:34.887 15031 20781 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 09:59:34.887 15031 20781 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 09:59:34.887 15031 20781 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 09:59:34.888 15031 20795 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 09:59:35.343 15360 15360 I R_MusicController: 1700011300|R|I|getMusicInfo getPlaybackState().getState: 3
+12-29 09:59:35.345 15360 15360 I DEVMGR_SwitchLocalStorageUtil: 1700011300|R|I|getSwitchSettingFromDb switchKey = music_control_status
+12-29 09:59:35.346 15360 15360 I DEVMGR_SwitchLocalStorageUtil: 1700011300|R|I|getSwitchSettingFromDb switchSetting = t***
+12-29 09:59:35.346 15360 15360 I R_MusicControlManager: 1700011300|R|I|sendMusicInfo musicInfo:MusicInfo{mSingerName=MIRACLE - SPED UP — KIIXSHI, mSongName=Homie if you wanna be, mPlayState=3, mMaxVolume=150, mCurrentVolume=37}
+12-29 09:59:35.346 15360 15360 I R_MusicController: 1700011300|R|I|onPlaybackStateChanged state :PlaybackState {state=PLAYING(3), position=73053, buffered position=0, speed=1.0, updated=1058713064, actions=822, custom actions=[], active item id=-1, error=null},last state :3
+12-29 09:59:35.346 15360 15360 I R_MusicController: 1700011300|R|I|lastState :3,stateCode :3
+12-29 09:59:35.346 15360 15521 I DEVMGR_DevicesManagement: 1700011300|R|I|sendCommand command socketChannel: 0 serviceId: 37 commandId: 2
+12-29 09:59:35.407 15360 22968 I DEVMGR_PhoneService-LayerDataOrder: 1700011300|R|I|response sid: 37 cid: 2 deviceStateAidlCallback is empty: false
+12-29 09:59:35.855 15031 20779 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 09:59:35.864 15031 20779 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 09:59:35.864 15031 20779 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 09:59:35.864 15031 20779 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 09:59:35.866 15031 20719 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 09:59:36.865 15031 20718 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 09:59:36.872 15031 20718 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 09:59:36.872 15031 20718 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 09:59:36.873 15031 20718 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 09:59:36.873 15031 20781 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 09:59:37.020 15360 15360 I R_MusicController: 1700011300|R|I|getMusicInfo getPlaybackState().getState: 3
+12-29 09:59:37.021 15360 15360 I DEVMGR_SwitchLocalStorageUtil: 1700011300|R|I|getSwitchSettingFromDb switchKey = music_control_status
+12-29 09:59:37.021 15360 15360 I DEVMGR_SwitchLocalStorageUtil: 1700011300|R|I|getSwitchSettingFromDb switchSetting = t***
+12-29 09:59:37.021 15360 15360 I R_MusicControlManager: 1700011300|R|I|sendMusicInfo musicInfo:MusicInfo{mSingerName=MIRACLE - SPED UP — KIIXSHI, mSongName=Only keep a ** like you can dance in my back pocket, mPlayState=3, mMaxVolume=150, mCurrentVolume=37}
+12-29 09:59:37.022 15360 15360 I R_MusicController: 1700011300|R|I|onPlaybackStateChanged state :PlaybackState {state=PLAYING(3), position=74750, buffered position=0, speed=1.0, updated=1058714750, actions=822, custom actions=[], active item id=-1, error=null},last state :3
+12-29 09:59:37.022 15360 15521 I DEVMGR_DevicesManagement: 1700011300|R|I|sendCommand command socketChannel: 0 serviceId: 37 commandId: 2
+12-29 09:59:37.023 15360 15360 I R_MusicController: 1700011300|R|I|lastState :3,stateCode :3
+12-29 09:59:37.090 15360 23006 I DEVMGR_PhoneService-LayerDataOrder: 1700011300|R|I|response sid: 37 cid: 2 deviceStateAidlCallback is empty: false
+12-29 09:59:37.870 15031 20795 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 09:59:37.876 15031 20795 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 09:59:37.876 15031 20795 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 09:59:37.876 15031 20795 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 09:59:37.877 15031 20779 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 09:59:38.876 15031 20719 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 09:59:38.886 15031 20719 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 09:59:38.887 15031 20719 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 09:59:38.888 15031 20719 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 09:59:38.888 15031 20719 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 09:59:38.893 15031 23009 E FormalHASDK: DeviceUtil==> invokeStaticFun fail
+12-29 09:59:38.894 15031 23009 E FormalHASDK: DeviceUtil==> invokeStaticFun fail
+12-29 09:59:38.894 15031 23009 E FormalHASDK: DeviceUtil==> invokeStaticFun fail
+12-29 09:59:38.894 15031 23009 E FormalHASDK: DeviceUtil==> invokeStaticFun fail
+12-29 09:59:38.894 15031 23009 W FormalHASDK: HADM==> tag: ha_default_collection not found
+12-29 09:59:38.894 15031 23009 E FormalHASDK: DeviceUtil==> invokeStaticFun fail
+12-29 09:59:38.903 15031 23009 I NK_PolicyService: HASDK-OnReport-266|httpclient.excutor.ProcessPolicyNetworkService|65342|options = {"metric_policy":1}
+12-29 09:59:38.904 15031 23009 I NK_RealHttpClient: HASDK-OnReport-266|embedded.a1|65328|request: ConnectTimeout:, ConcurrentConnectDelay:，request firstIpv6ClientConcurrentConnectDelay：httpclient: ConnectTimeout:15000, ConcurrentConnectDelay:，httpclient firstIpv6ClientConcurrentConnectDelay：
+12-29 09:59:38.905 15031 23009 I NK_OkReqTsk: HASDK-OnReport-266|embedded.j3|65345|the request has used the okhttp! 
+12-29 09:59:38.973 15031 15041 I h:DaemonService: Background young concurrent copying GC freed 5891KB AllocSpace bytes, 20(560KB) LOS objects, 43% free, 7361KB(2068KB_48KB)/12MB, 4, itvl 20.048s, cpu 71.413ms, paused 174us,31us total 74.912ms
+12-29 09:59:38.986 15031 20821 I NK_Netdiag: HASDK-OnReport-266 ->NK_netdiag_14|netdiag.tools.NetDetectAndPolicy|65348|the time count will reset!
+12-29 09:59:38.987 15031 23009 I NK_InterceptorExecutor: HASDK-OnReport-266|embedded.p2|65347|response code:200
+12-29 09:59:38.988 15031 23009 I FormalHASDK: SendTask==> send event type: maint, tag: _default_config_tag, resultCode: 200, reqID: adb2e65ddfa0f0ba7c766a7b29b1e858
+12-29 09:59:39.635 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (1149): 1 [CONTEXT service_id=168 ]
+12-29 09:59:39.636 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (1150): 1 [CONTEXT service_id=168 ]
+12-29 09:59:39.875 15031 20781 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 09:59:39.888 15031 20781 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 09:59:39.888 15031 20781 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 09:59:39.888 15031 20795 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 09:59:39.889 15031 20781 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 09:59:40.024 23013 23013 E cmd     : BBinder_init Processname  cmd  
+12-29 09:59:40.024 23013 23013 E cmd     : BBinder_init hasGetProcessName  cmd
+12-29 09:59:40.243 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (1151): 1 [CONTEXT service_id=168 ]
+12-29 09:59:40.837 15360 15360 I R_MusicController: 1700011300|R|I|getMusicInfo getPlaybackState().getState: 3
+12-29 09:59:40.838 15360 15360 I DEVMGR_SwitchLocalStorageUtil: 1700011300|R|I|getSwitchSettingFromDb switchKey = music_control_status
+12-29 09:59:40.838 15360 15360 I DEVMGR_SwitchLocalStorageUtil: 1700011300|R|I|getSwitchSettingFromDb switchSetting = t***
+12-29 09:59:40.838 15360 15360 I R_MusicControlManager: 1700011300|R|I|sendMusicInfo musicInfo:MusicInfo{mSingerName=MIRACLE - SPED UP — KIIXSHI, mSongName=I got a plan ** on the killer ** ** the, mPlayState=3, mMaxVolume=150, mCurrentVolume=37}
+12-29 09:59:40.839 15360 15521 I DEVMGR_DevicesManagement: 1700011300|R|I|sendCommand command socketChannel: 0 serviceId: 37 commandId: 2
+12-29 09:59:40.839 15360 15360 I R_MusicController: 1700011300|R|I|onPlaybackStateChanged state :PlaybackState {state=PLAYING(3), position=78568, buffered position=0, speed=1.0, updated=1058718573, actions=822, custom actions=[], active item id=-1, error=null},last state :3
+12-29 09:59:40.839 15360 15360 I R_MusicController: 1700011300|R|I|lastState :3,stateCode :3
+12-29 09:59:40.848  9076  9084 I .musicwidgetmix: NativeAlloc concurrent copying GC freed 649KB AllocSpace bytes, 0(0B) LOS objects, 66% free, 3050KB(1864KB_12KB)/9194KB, 2, itvl 18.687s, cpu 17.977ms, paused 24us,14us total 18.299ms
+12-29 09:59:40.858 15031 20779 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 09:59:40.863 15031 20779 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 09:59:40.863 15031 20779 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 09:59:40.864 15031 20779 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 09:59:40.864 15031 20718 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 09:59:41.066 15360 22967 I DEVMGR_PhoneService-LayerDataOrder: 1700011300|R|I|response sid: 37 cid: 2 deviceStateAidlCallback is empty: false
+12-29 09:59:41.114 23071 23071 W libprocessgroup: JoinCgroup: controller schedtune is not found
+12-29 09:59:41.114 23071 23071 W libprocessgroup: JoinCgroup: controller schedtune is not found
+12-29 09:59:41.114 23071 23071 W libprocessgroup: JoinCgroup: controller schedtune is not found
+12-29 09:59:41.114 23071 23071 W libprocessgroup: JoinCgroup: controller schedtune is not found
+12-29 09:59:41.114 23071 23071 W libprocessgroup: SetCgroup::ExecuteForTask: failed to open /dev/cpuctl/top-app/tasks: Permission denied
+12-29 09:59:41.114 23071 23071 W libprocessgroup: SetCgroup::ExecuteForTask: failed to open /dev/cpuctl/top-app/tasks: Permission denied
+12-29 09:59:41.115 23071 23071 W libprocessgroup: SetCgroup::ExecuteForTask: failed to open /dev/blkio/top/tasks: Permission denied
+12-29 09:59:41.115 23071 23071 E libprocessgroup: set_timerslack_ns write failed: Operation not permitted
+12-29 09:59:41.178 23068 23068 E app_process: BBinder_init Processname  app_process  
+12-29 09:59:41.178 23068 23068 E app_process: BBinder_init hasGetProcessName  app_process
+12-29 09:59:41.184 23068 23068 E appproc : checkAndSetEnv get_baksize open file /data/dalvik-cache/classpath failed , error(No such file or directory)
+12-29 09:59:41.184 23068 23068 E appproc : checkAndSetEnv write_classpathbak open file failed:Permission denied
+12-29 09:59:41.184 23068 23068 E appproc : checkAndSetEnv get_baksize open file /data/dalvik-cache/classpath2 failed , error(No such file or directory)
+12-29 09:59:41.184 23068 23068 E appproc : checkAndSetEnv write_classpathbak open file failed:Permission denied
+12-29 09:59:41.184 23068 23068 E appproc : checkAndSetEnv get_baksize open file /data/dalvik-cache/classpath3 failed , error(No such file or directory)
+12-29 09:59:41.184 23068 23068 E appproc : checkAndSetEnv write_classpathbak open file failed:Permission denied
+12-29 09:59:41.184 23068 23068 E appproc : checkAndSetEnv get_baksize open file /data/dalvik-cache/classpath4 failed , error(No such file or directory)
+12-29 09:59:41.184 23068 23068 E appproc : checkAndSetEnv write_classpathbak open file failed:Permission denied
+12-29 09:59:41.184 23068 23068 W app_process: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: vivo_common_service
+12-29 09:59:41.187 23068 23068 I AndroidRuntime: Using default boot image
+12-29 09:59:41.187 23068 23068 I AndroidRuntime: Leaving lock profiling enabled
+12-29 09:59:41.189 23068 23068 I app_process: Using CollectorTypeCC GC.
+12-29 09:59:41.256 23068 23068 E app_process: No implementation found for boolean android.os.Trace.nativeIsTagEnabled(long) (tried Java_android_os_Trace_nativeIsTagEnabled and Java_android_os_Trace_nativeIsTagEnabled__J) - is the library loaded, e.g. System.loadLibrary?
+12-29 09:59:41.257 23068 23068 E app_process: No implementation found for boolean android.os.Trace.nativeIsTagEnabled(long) (tried Java_android_os_Trace_nativeIsTagEnabled and Java_android_os_Trace_nativeIsTagEnabled__J) - is the library loaded, e.g. System.loadLibrary?
+12-29 09:59:41.257 23068 23068 E System  : openDexFile load detect error
+12-29 09:59:41.257 23068 23068 E System  : java.lang.reflect.InvocationTargetException
+12-29 09:59:41.257 23068 23068 E System  : 	at java.lang.reflect.Method.invoke(Native Method)
+12-29 09:59:41.257 23068 23068 E System  : 	at dalvik.system.DexFile.openDexFile(DexFile.java:422)
+12-29 09:59:41.257 23068 23068 E System  : 	at dalvik.system.DexFile.<init>(DexFile.java:133)
+12-29 09:59:41.257 23068 23068 E System  : 	at dalvik.system.DexFile.<init>(DexFile.java:106)
+12-29 09:59:41.257 23068 23068 E System  : 	at dalvik.system.DexPathList.loadDexFile(DexPathList.java:438)
+12-29 09:59:41.257 23068 23068 E System  : 	at dalvik.system.DexPathList.makeDexElements(DexPathList.java:397)
+12-29 09:59:41.257 23068 23068 E System  : 	at dalvik.system.DexPathList.<init>(DexPathList.java:166)
+12-29 09:59:41.257 23068 23068 E System  : 	at dalvik.system.BaseDexClassLoader.<init>(BaseDexClassLoader.java:160)
+12-29 09:59:41.257 23068 23068 E System  : 	at dalvik.system.BaseDexClassLoader.<init>(BaseDexClassLoader.java:105)
+12-29 09:59:41.257 23068 23068 E System  : 	at dalvik.system.PathClassLoader.<init>(PathClassLoader.java:71)
+12-29 09:59:41.257 23068 23068 E System  : 	at java.lang.ClassLoader.createSystemClassLoader(ClassLoader.java:267)
+12-29 09:59:41.257 23068 23068 E System  : 	at java.lang.ClassLoader.-$$Nest$smcreateSystemClassLoader(Unknown Source:0)
+12-29 09:59:41.257 23068 23068 E System  : 	at java.lang.ClassLoader$SystemClassLoader.<clinit>(ClassLoader.java:217)
+12-29 09:59:41.257 23068 23068 E System  : 	at java.lang.ClassLoader.getSystemClassLoader(ClassLoader.java:1907)
+12-29 09:59:41.257 23068 23068 E System  : Caused by: java.lang.UnsatisfiedLinkError: No implementation found for boolean android.os.Trace.nativeIsTagEnabled(long) (tried Java_android_os_Trace_nativeIsTagEnabled and Java_android_os_Trace_nativeIsTagEnabled__J) - is the library loaded, e.g. System.loadLibrary?
+12-29 09:59:41.257 23068 23068 E System  : 	at android.os.Trace.nativeIsTagEnabled(Native Method)
+12-29 09:59:41.257 23068 23068 E System  : 	at android.os.Trace.isTagEnabled(Trace.java:182)
+12-29 09:59:41.257 23068 23068 E System  : 	at android.os.Trace.endSection(Trace.java:483)
+12-29 09:59:41.257 23068 23068 E System  : 	at com.vivo.framework.securitydetect.DynamicLoadDetectManager.reportDexLoaded(DynamicLoadDetectManager.java:156)
+12-29 09:59:41.257 23068 23068 E System  : 	... 14 more
+12-29 09:59:41.261 23068 23068 W libc    : Access denied finding property "ro.vendor.mtk.hbt_binfmt_misc_support"
+12-29 09:59:41.261 23068 23068 W libc    : Access denied finding property "ro.vendor.mtk.app32_boost_support"
+12-29 09:59:41.261 23068 23068 W libc    : Access denied finding property "ro.vendor.mtk.hbt_dyn_type"
+12-29 09:59:41.261 23068 23068 W libc    : Access denied finding property "persist.vendor.mtk.hbt_dyn_type"
+12-29 09:59:41.261 23068 23068 E VivoConfigStore: it is Zygote,don't need init
+12-29 09:59:41.261 23068 23068 E VivoConfigStore: the feature vivo.software.commonradius is used in zygote, but you did't add attribute is_support_zygote=1 in vivo_config.ini ,please play attention to check your vivo_config.ini for the feature!!!
+12-29 09:59:41.261 23068 23068 I VivoSystemFrameworkFactory: Instance implClass com.vivo.VivoSystemFrameworkFactoryImpl
+12-29 09:59:41.268 23068 23068 W libc    : Access denied finding property "ro.vendor.mtk.hbt_binfmt_misc_support"
+12-29 09:59:41.268 23068 23068 E VivoConfigStore: it is Zygote,don't need init
+12-29 09:59:41.275 23068 23068 I AconfigPackage: android.app.admin.flags is mapped to system
+12-29 09:59:41.275 23068 23068 I AconfigPackage: android.database.sqlite is mapped to system
+12-29 09:59:41.275 23068 23068 I AconfigPackage: com.android.server.power.feature.flags is mapped to system
+12-29 09:59:41.275 23068 23068 I AconfigPackage: com.android.media.performance.flags is mapped to system
+12-29 09:59:41.275 23068 23068 I AconfigPackage: android.app.contextualsearch.flags is mapped to system
+12-29 09:59:41.275 23068 23068 I AconfigPackage: android.app.ondeviceintelligence.flags is mapped to system
+12-29 09:59:41.275 23068 23068 I AconfigPackage: com.android.media.projection.flags is mapped to system
+12-29 09:59:41.275 23068 23068 I AconfigPackage: android.companion is mapped to system
+12-29 09:59:41.275 23068 23068 I AconfigPackage: android.service.controls.flags is mapped to system
+12-29 09:59:41.275 23068 23068 I AconfigPackage: com.android.text.flags is mapped to system
+12-29 09:59:41.275 23068 23068 I AconfigPackage: android.companion.virtualdevice.flags is mapped to system
+12-29 09:59:41.275 23068 23068 I AconfigPackage: android.uprobestats.flags is mapped to system
+12-29 09:59:41.275 23068 23068 I AconfigPackage: com.android.net.thread.platform.flags is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: android.view.contentprotection.flags is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.server.dreams is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.graphics.surfaceflinger.flags is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.hardware.input is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: android.sdk is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.input.flags is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: android.tracing is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.server.biometrics is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: android.view.contentcapture.flags is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: android.app.job is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: android.content.res is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: android.net.platform.flags is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.aconfig.flags is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.graphics.flags is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: android.server.app is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: android.speech.flags is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.server.stats is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: android.hardware.biometrics is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: android.car.feature is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: android.adpf is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: android.location.flags is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.settingslib.flags is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.managedprovisioning.flags is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: android.app.assist.flags is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.server.net is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.settingslib.widget.flags is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.internal.camera.flags is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.hardware.libsensor.flags is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.internal.jank is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.providers.settings is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: android.multiuser is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.server.power.optimization is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.media.flags is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.server.flags is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.graphics.libvulkan.flags is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: android.app.appfunctions.flags is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: android.app.smartspace.flags is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.shell.flags is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.media.aaudio is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: android.hardware.radio is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: suspend_service.flags is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: android.media.midi is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.libcore.readonly is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.settingslib.widget.selectorwithwidgetpreference.flags is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: android.service.notification is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.systemui.shared is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: android.app.jank is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: android.app.wearable is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.media.audio is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: android.service.chooser is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.server.compat is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.server.alarm is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.apex.flags is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: android.service.quickaccesswallet is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: android.app.usage is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.server.accessibility is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: android.app.supervision.flags is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.server.utils is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: android.chre.flags is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: android.content.flags is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: android.media.codec is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.internal.os is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: android.app is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: android.security.keystore2 is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: android.crashrecovery.flags is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.tradeinmode.flags is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: android.hardware.flags is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.server.telecom.flags is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.settingslib.media.flags is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.server.policy is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: android.media.audiopolicy is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.egg.flags is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.internal.compat.flags is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: android.security is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: android.service.autofill is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.example.android.aconfig.demo.flags is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: android.view.flags is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: android.companion.virtual.flags is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.aconfig_new_storage is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.server.feature.flags is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.systemui is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.server.power.batterysaver is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: android.widget.flags is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.media.editing.flags is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.media.codec.flags is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.server.powerstats is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.graphics.egl.flags is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.media.audioserver is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.server.deviceidle is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: android.nfc is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: android.permission.flags is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: android.service.voice.flags is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: android.content.pm is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.server.power.hint is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: android.os is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: android.service.dreams is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.graphics.libgui.flags is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: android.hardware.usb.flags is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: android.provider is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.server.job is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.internal.foldables.flags is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.internal.telephony.flags is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: android.webkit is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: android.credentials.flags is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.server.display.feature.flags is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.server.notification is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: android.appwidget.flags is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.frameworks.sensorservice.flags is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.window.flags is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: android.adaptiveauth is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: android.net.wifi.flags is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: android.media.tv.flags is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.server.usb.flags is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: android.os.vibrator is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: android.hardware.devicestate.feature.flags is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.server.usage is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: android.server is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.wm.shell is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: android.view.inputmethod is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.graphics.hwui.flags is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.server.backup is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.internal.pm.pkg.component.flags is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: android.view.accessibility is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: android.media.audio is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.server.am is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.media.playback.flags is mapped to system
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.settings.flags is mapped to system_ext
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.launcher3 is mapped to system_ext
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.systemui.accessibility.accessibilitymenu is mapped to system_ext
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.wifi.flags is mapped to com.android.wifi
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.adservices.ondevicepersonalization.flags is mapped to com.android.ondevicepersonalization
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.os.statsd.flags is mapped to com.android.os.statsd
+12-29 09:59:41.276 23068 23068 I AconfigPackage: android.graphics.pdf.flags is mapped to com.android.mediaprovider
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.providers.media.flags is mapped to com.android.mediaprovider
+12-29 09:59:41.276 23068 23068 I AconfigPackage: android.graphics.pdf.flags.readonly is mapped to com.android.mediaprovider
+12-29 09:59:41.276 23068 23068 I AconfigPackage: android.media.swcodec.flags is mapped to com.android.media.swcodec
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.ipsec.flags is mapped to com.android.ipsec
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.devicelock.flags is mapped to com.android.devicelock
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.uwb.flags is mapped to com.android.uwb
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.ranging.flags is mapped to com.android.uwb
+12-29 09:59:41.276 23068 23068 I AconfigPackage: android.uprobestats.mainline.flags is mapped to com.android.uprobestats
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.bluetooth.flags is mapped to com.android.bt
+12-29 09:59:41.276 23068 23068 I AconfigPackage: android.provider.flags is mapped to com.android.configinfrastructure
+12-29 09:59:41.276 23068 23068 I AconfigPackage: com.android.server.deviceconfig is mapped to com.android.configinfrastructure
+12-29 09:59:41.277 23068 23068 I AconfigPackage: com.android.adservices.flags is mapped to com.android.adservices
+12-29 09:59:41.277 23068 23068 I AconfigPackage: com.android.sdksandbox.flags is mapped to com.android.adservices
+12-29 09:59:41.277 23068 23068 I AconfigPackage: com.android.org.conscrypt.flags is mapped to com.android.conscrypt
+12-29 09:59:41.277 23068 23068 I AconfigPackage: com.android.system.virtualmachine.flags is mapped to com.android.virt
+12-29 09:59:41.277 23068 23068 I AconfigPackage: com.android.media.extractor.flags is mapped to com.android.media
+12-29 09:59:41.277 23068 23068 I AconfigPackage: com.android.media.mainline.flags is mapped to com.android.media
+12-29 09:59:41.277 23068 23068 I AconfigPackage: com.android.icu is mapped to com.android.i18n
+12-29 09:59:41.277 23068 23068 I AconfigPackage: com.android.net.ct.flags is mapped to com.android.tethering
+12-29 09:59:41.277 23068 23068 I AconfigPackage: com.android.net.flags is mapped to com.android.tethering
+12-29 09:59:41.277 23068 23068 I AconfigPackage: android.net.vcn is mapped to com.android.tethering
+12-29 09:59:41.277 23068 23068 I AconfigPackage: com.android.nearby.flags is mapped to com.android.tethering
+12-29 09:59:41.277 23068 23068 I AconfigPackage: android.net.http is mapped to com.android.tethering
+12-29 09:59:41.277 23068 23068 I AconfigPackage: com.android.net.thread.flags is mapped to com.android.tethering
+12-29 09:59:41.277 23068 23068 I AconfigPackage: com.android.art.flags is mapped to com.android.art
+12-29 09:59:41.277 23068 23068 I AconfigPackage: com.android.libcore is mapped to com.android.art
+12-29 09:59:41.277 23068 23068 I AconfigPackage: com.android.permission.flags is mapped to com.android.permission
+12-29 09:59:41.277 23068 23068 I AconfigPackage: android.os.profiling is mapped to com.android.profiling
+12-29 09:59:41.277 23068 23068 I AconfigPackage: com.android.appsearch.flags is mapped to com.android.appsearch
+12-29 09:59:41.277 23068 23068 I AconfigPackage: com.android.healthfitness.flags is mapped to com.android.healthfitness
+12-29 09:59:41.277 23068 23068 E FeatureFlagsImplExport: android.os.flagging.AconfigStorageReadException: ERROR_PACKAGE_NOT_FOUND: package android.xr cannot be found on the device
+12-29 09:59:41.455 23068 23068 I app_process: System.exit called, status: 0
+12-29 09:59:41.456 23068 23068 I AndroidRuntime: VM exiting with result code 0.

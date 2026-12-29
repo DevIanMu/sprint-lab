@@ -1,0 +1,36 @@
+$ settings get global stay_on_while_plugged_in
+0
+
+$ settings get system screen_off_timeout
+60000
+
+$ settings get global hidden_api_policy
+null
+
+$ settings get secure enable_bg_activity_feature
+1
+
+$ appops get com.sprint SYSTEM_EXEMPT_FROM_ACTIVITY_BG_START_RESTRICTION
+SYSTEM_EXEMPT_FROM_ACTIVITY_BG_START_RESTRICTION: default
+
+$ appops get com.sprint SYSTEM_ALERT_WINDOW
+SYSTEM_ALERT_WINDOW: default; time=+49m49s992ms ago; rejectTime=+1m28s162ms ago
+
+$ device_config get activity_manager default_background_activity_starts_enabled
+null
+
+$ getprop persist.sys.log.ctrl
+no
+
+$ content query --uri content://com.vivo.permissionmanager.provider.permission/start_bg_activity
+Row: 125 setbyuser=1, pkguid=10400, pkgname=com.sprint, _id=317, hasnotified=0, currentstate=0
+Row: 126 setbyuser=0, pkguid=10405, pkgname=com.sprint.test, _id=318, hasnotified=0, currentstate=1
+
+$ ps -A
+u0_a405       5547  1156   15613356 135488 0                   0 S com.sprint.test
+
+StackProbeTest.kt exists: False
+
+build/tmp-services exists: False
+
+build/tmp-test-classes exists: False

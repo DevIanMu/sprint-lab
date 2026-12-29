@@ -1,0 +1,45 @@
+TOTAL classes=14 methods=46 pass=40 fail=3 skip=3 other=0
+  AnalysisScreenTest: {'pass': 4, 'fail': 2, 'skip': 0}
+  Camera2ProbeTest: {'pass': 1, 'fail': 0, 'skip': 0}
+  CaptureScreenTest: {'pass': 3, 'fail': 0, 'skip': 0}
+  CodecVideoFrameDecoderTest: {'pass': 0, 'fail': 0, 'skip': 1}
+  GateCalibrationWorkspaceTest: {'pass': 3, 'fail': 0, 'skip': 0}
+  HistoryScreenTest: {'pass': 4, 'fail': 1, 'skip': 0}
+  MediaPipePoseEngineTest: {'pass': 0, 'fail': 0, 'skip': 1}
+  ResultScreenTest: {'pass': 5, 'fail': 0, 'skip': 0}
+  ReviewScreenTest: {'pass': 4, 'fail': 0, 'skip': 0}
+  SiteSetupScreenTest: {'pass': 3, 'fail': 0, 'skip': 0}
+  SprintAnalyzerTest: {'pass': 0, 'fail': 0, 'skip': 1}
+  SprintCameraControllerTest: {'pass': 5, 'fail': 0, 'skip': 0}
+  SprintDatabaseMigrationTest: {'pass': 1, 'fail': 0, 'skip': 0}
+  SprintRepositoryTest: {'pass': 7, 'fail': 0, 'skip': 0}
+FAILURES:
+com.sprint.ui.AnalysisScreenTest#candidateCardShowsMetricsThumbnailSlotAndClipPlaybackAndOnlyReverseSummary: java.lang.AssertionError: Action performScrollTo() failed.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'candidateThumbnail-7')
+However, the unmerged tree contains '1' node that matches. Are you missing `useUnmergedNode = true` in your finder?
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:76)
+	at com.sprint.ui.AnalysisScreenTest.candidateCardShowsMetricsThumbnailSlotAndClipPlaybackAndOnlyReverseSummary(AnalysisScreenTest.kt:148)
+com.sprint.ui.AnalysisScreenTest#noneOfTheAboveGoesManualReviewAndLowConfidenceSingleIsSuggestedWithBadge: java.lang.AssertionError: Action performScrollTo() failed.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'candidateLowConfidence-5')
+However, the unmerged tree contains '1' node that matches. Are you missing `useUnmergedNode = true` in your finder?
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:76)
+	at com.sprint.ui.AnalysisScreenTest.noneOfTheAboveGoesManualReviewAndLowConfidenceSingleIsSuggestedWithBadge(AnalysisScreenTest.kt:175)
+com.sprint.ui.HistoryScreenTest#historyShowsPbReviewWarningsAndOnlySameProtocolTrend: java.lang.AssertionError: Failed to assert the following: (Text + EditableText contains '光线偏暗' (ignoreCase: false) as substring)
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'historyWarning_r-old')
+However, the unmerged tree contains '1' node that matches. Are you missing `useUnmergedNode = true` in your finder?
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.AssertionsKt.assert(Assertions.kt:263)
+	at androidx.compose.ui.test.AssertionsKt.assert$default(Assertions.kt:255)
+	at androidx.compose.ui.test.AssertionsKt.assertTextContains(Assertio
+Time: 56.027

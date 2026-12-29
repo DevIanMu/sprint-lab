@@ -1,0 +1,26 @@
+INSTRUMENTATION_STATUS: class=com.sprint.ui.ResultScreenTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.sprint.ui.ResultScreenTest:
+INSTRUMENTATION_STATUS: test=showsRealSegmentTimeSpeedProtocolRecentDeltaAndEvidenceActions
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.ui.ResultScreenTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=showsRealSegmentTimeSpeedProtocolRecentDeltaAndEvidenceActions
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 7.58
+
+OK (1 test)
+
+
+INSTRUMENTATION_CODE: -1
+
+HOST_EXIT=0
+ELAPSED=8.15s

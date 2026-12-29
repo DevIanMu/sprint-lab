@@ -1,0 +1,28 @@
+Total unique tests with status: 46
+Passed (final 0): 43
+Failed: 0
+Skipped (final -4): 3
+Other/no-end: 0
+Failed detail: []
+Other detail: []
+Time lines: ['Time: 40.752', 'OK (46 tests)']
+Skipped tests:
+  com.sprint.analysis.CodecVideoFrameDecoderTest#realSampleDecodesEveryExtractorFrameInPresentationOrder
+  com.sprint.analysis.MediaPipePoseEngineTest#realSampleProducesVisibleHipAndResourcesCloseIdempotently
+  com.sprint.analysis.SprintAnalyzerTest#realSampleReturnsTwoForwardCandidatesAndNoReverseCandidates
+Tail lines:
+
+Time: 40.752
+
+
+
+OK (46 tests)
+
+
+
+
+
+INSTRUMENTATION_CODE: -1
+
+
+[stderr]

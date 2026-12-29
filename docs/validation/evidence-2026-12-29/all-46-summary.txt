@@ -1,0 +1,27 @@
+TOTAL tests=46 PASS=36 FAIL=7 SKIP=3
+com.sprint.analysis.CodecVideoFrameDecoderTest: PASS=0, FAIL=0, SKIP=1
+com.sprint.analysis.MediaPipePoseEngineTest: PASS=0, FAIL=0, SKIP=1
+com.sprint.analysis.SprintAnalyzerTest: PASS=0, FAIL=0, SKIP=1
+com.sprint.camera.Camera2ProbeTest: PASS=1, FAIL=0, SKIP=0
+com.sprint.camera.SprintCameraControllerTest: PASS=5, FAIL=0, SKIP=0
+com.sprint.data.SprintDatabaseMigrationTest: PASS=1, FAIL=0, SKIP=0
+com.sprint.data.SprintRepositoryTest: PASS=7, FAIL=0, SKIP=0
+com.sprint.ui.AnalysisScreenTest: PASS=4, FAIL=2, SKIP=0
+com.sprint.ui.CaptureScreenTest: PASS=3, FAIL=0, SKIP=0
+com.sprint.ui.GateCalibrationWorkspaceTest: PASS=3, FAIL=0, SKIP=0
+com.sprint.ui.HistoryScreenTest: PASS=2, FAIL=3, SKIP=0
+com.sprint.ui.ResultScreenTest: PASS=4, FAIL=1, SKIP=0
+com.sprint.ui.ReviewScreenTest: PASS=3, FAIL=1, SKIP=0
+com.sprint.ui.SiteSetupScreenTest: PASS=3, FAIL=0, SKIP=0
+
+NON-PASS DETAILS
+SKIP com.sprint.analysis.CodecVideoFrameDecoderTest#realSampleDecodesEveryExtractorFrameInPresentationOrder codes=[1, -4]
+SKIP com.sprint.analysis.MediaPipePoseEngineTest#realSampleProducesVisibleHipAndResourcesCloseIdempotently codes=[1, -4]
+SKIP com.sprint.analysis.SprintAnalyzerTest#realSampleReturnsTwoForwardCandidatesAndNoReverseCandidates codes=[1, -4]
+FAIL com.sprint.ui.AnalysisScreenTest#noneOfTheAboveGoesManualReviewAndLowConfidenceSingleIsSuggestedWithBadge codes=[1, -2]
+FAIL com.sprint.ui.AnalysisScreenTest#candidateCardShowsMetricsThumbnailSlotAndClipPlaybackAndOnlyReverseSummary codes=[1, -2]
+FAIL com.sprint.ui.HistoryScreenTest#sitesShowLastUsedAndConfirmCopyAndDelete codes=[1, -2]
+FAIL com.sprint.ui.HistoryScreenTest#queryFailuresShowIncomparableNotEmptyHistory codes=[1, -2]
+FAIL com.sprint.ui.HistoryScreenTest#historyShowsPbReviewWarningsAndOnlySameProtocolTrend codes=[1, -2]
+FAIL com.sprint.ui.ResultScreenTest#pbAndRecentQueryFailureShowNotComparableInsteadOfNoHistoryOrPbClaim codes=[1, -2]
+FAIL com.sprint.ui.ReviewScreenTest#setStartFinishDisabledWhenDisplayedFrameNotBoundAndUsesBoundFrameTimestamp codes=[1, -2]

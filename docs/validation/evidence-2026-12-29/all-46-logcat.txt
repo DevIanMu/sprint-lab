@@ -1,0 +1,1084 @@
+--------- beginning of main
+12-29 11:00:35.925  6761  7134 E u4native: [InfoLevelMessage] [INFO:not_a_file.cc(0)] GpuMainThread heartbeat, pid/tid: 6761/7134, interval/index: 30s/212, ucCoreSoImplVersion: 5.6.0.9_231120200144
+12-29 11:00:35.976  6181  6744 E u4native: [InfoLevelMessage] [INFO:not_a_file.cc(0)] BrowserIOThread heartbeat, pid/tid: 6181/6744, interval/index: 30s/212, ucCoreSoImplVersion: 5.6.0.9_231120200144
+12-29 11:00:36.155  4525  4525 W libprocessgroup: JoinCgroup: controller schedtune is not found
+12-29 11:00:36.155  4525  4525 W libprocessgroup: JoinCgroup: controller schedtune is not found
+12-29 11:00:36.155  4525  4525 W libprocessgroup: JoinCgroup: controller schedtune is not found
+12-29 11:00:36.155  4525  4525 W libprocessgroup: JoinCgroup: controller schedtune is not found
+12-29 11:00:36.155  4525  4525 W libprocessgroup: SetCgroup::ExecuteForTask: failed to open /dev/cpuctl/top-app/tasks: Permission denied
+12-29 11:00:36.156  4525  4525 W libprocessgroup: SetCgroup::ExecuteForTask: failed to open /dev/cpuctl/top-app/tasks: Permission denied
+12-29 11:00:36.156  4525  4525 W libprocessgroup: SetCgroup::ExecuteForTask: failed to open /dev/blkio/top/tasks: Permission denied
+12-29 11:00:36.156  4525  4525 E libprocessgroup: set_timerslack_ns write failed: Operation not permitted
+12-29 11:00:36.206  4521  4521 E app_process: BBinder_init Processname  app_process  
+12-29 11:00:36.206  4521  4521 E app_process: BBinder_init hasGetProcessName  app_process
+12-29 11:00:36.212  4521  4521 E appproc : checkAndSetEnv get_baksize open file /data/dalvik-cache/classpath failed , error(No such file or directory)
+12-29 11:00:36.212  4521  4521 E appproc : checkAndSetEnv write_classpathbak open file failed:Permission denied
+12-29 11:00:36.212  4521  4521 E appproc : checkAndSetEnv get_baksize open file /data/dalvik-cache/classpath2 failed , error(No such file or directory)
+12-29 11:00:36.212  4521  4521 E appproc : checkAndSetEnv write_classpathbak open file failed:Permission denied
+12-29 11:00:36.212  4521  4521 E appproc : checkAndSetEnv get_baksize open file /data/dalvik-cache/classpath3 failed , error(No such file or directory)
+12-29 11:00:36.212  4521  4521 E appproc : checkAndSetEnv write_classpathbak open file failed:Permission denied
+12-29 11:00:36.212  4521  4521 E appproc : checkAndSetEnv get_baksize open file /data/dalvik-cache/classpath4 failed , error(No such file or directory)
+12-29 11:00:36.212  4521  4521 E appproc : checkAndSetEnv write_classpathbak open file failed:Permission denied
+12-29 11:00:36.212  4521  4521 W app_process: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: vivo_common_service
+12-29 11:00:36.215  4521  4521 I AndroidRuntime: Using default boot image
+12-29 11:00:36.215  4521  4521 I AndroidRuntime: Leaving lock profiling enabled
+12-29 11:00:36.217  4521  4521 I app_process: Using CollectorTypeCC GC.
+12-29 11:00:36.224  6181  6266 W Settings: Setting adb_enabled has moved from android.provider.Settings.Secure to android.provider.Settings.Global.
+12-29 11:00:36.282  4521  4521 E app_process: No implementation found for boolean android.os.Trace.nativeIsTagEnabled(long) (tried Java_android_os_Trace_nativeIsTagEnabled and Java_android_os_Trace_nativeIsTagEnabled__J) - is the library loaded, e.g. System.loadLibrary?
+12-29 11:00:36.282  4521  4521 E app_process: No implementation found for boolean android.os.Trace.nativeIsTagEnabled(long) (tried Java_android_os_Trace_nativeIsTagEnabled and Java_android_os_Trace_nativeIsTagEnabled__J) - is the library loaded, e.g. System.loadLibrary?
+12-29 11:00:36.282  4521  4521 E System  : openDexFile load detect error
+12-29 11:00:36.282  4521  4521 E System  : java.lang.reflect.InvocationTargetException
+12-29 11:00:36.282  4521  4521 E System  : 	at java.lang.reflect.Method.invoke(Native Method)
+12-29 11:00:36.282  4521  4521 E System  : 	at dalvik.system.DexFile.openDexFile(DexFile.java:422)
+12-29 11:00:36.282  4521  4521 E System  : 	at dalvik.system.DexFile.<init>(DexFile.java:133)
+12-29 11:00:36.282  4521  4521 E System  : 	at dalvik.system.DexFile.<init>(DexFile.java:106)
+12-29 11:00:36.282  4521  4521 E System  : 	at dalvik.system.DexPathList.loadDexFile(DexPathList.java:438)
+12-29 11:00:36.282  4521  4521 E System  : 	at dalvik.system.DexPathList.makeDexElements(DexPathList.java:397)
+12-29 11:00:36.282  4521  4521 E System  : 	at dalvik.system.DexPathList.<init>(DexPathList.java:166)
+12-29 11:00:36.282  4521  4521 E System  : 	at dalvik.system.BaseDexClassLoader.<init>(BaseDexClassLoader.java:160)
+12-29 11:00:36.282  4521  4521 E System  : 	at dalvik.system.BaseDexClassLoader.<init>(BaseDexClassLoader.java:105)
+12-29 11:00:36.282  4521  4521 E System  : 	at dalvik.system.PathClassLoader.<init>(PathClassLoader.java:71)
+12-29 11:00:36.282  4521  4521 E System  : 	at java.lang.ClassLoader.createSystemClassLoader(ClassLoader.java:267)
+12-29 11:00:36.282  4521  4521 E System  : 	at java.lang.ClassLoader.-$$Nest$smcreateSystemClassLoader(Unknown Source:0)
+12-29 11:00:36.282  4521  4521 E System  : 	at java.lang.ClassLoader$SystemClassLoader.<clinit>(ClassLoader.java:217)
+12-29 11:00:36.282  4521  4521 E System  : 	at java.lang.ClassLoader.getSystemClassLoader(ClassLoader.java:1907)
+12-29 11:00:36.282  4521  4521 E System  : Caused by: java.lang.UnsatisfiedLinkError: No implementation found for boolean android.os.Trace.nativeIsTagEnabled(long) (tried Java_android_os_Trace_nativeIsTagEnabled and Java_android_os_Trace_nativeIsTagEnabled__J) - is the library loaded, e.g. System.loadLibrary?
+12-29 11:00:36.282  4521  4521 E System  : 	at android.os.Trace.nativeIsTagEnabled(Native Method)
+12-29 11:00:36.282  4521  4521 E System  : 	at android.os.Trace.isTagEnabled(Trace.java:182)
+12-29 11:00:36.282  4521  4521 E System  : 	at android.os.Trace.endSection(Trace.java:483)
+12-29 11:00:36.282  4521  4521 E System  : 	at com.vivo.framework.securitydetect.DynamicLoadDetectManager.reportDexLoaded(DynamicLoadDetectManager.java:156)
+12-29 11:00:36.282  4521  4521 E System  : 	... 14 more
+12-29 11:00:36.285  4521  4521 W libc    : Access denied finding property "ro.vendor.mtk.hbt_binfmt_misc_support"
+12-29 11:00:36.285  4521  4521 W libc    : Access denied finding property "ro.vendor.mtk.app32_boost_support"
+12-29 11:00:36.285  4521  4521 W libc    : Access denied finding property "ro.vendor.mtk.hbt_dyn_type"
+12-29 11:00:36.285  4521  4521 W libc    : Access denied finding property "persist.vendor.mtk.hbt_dyn_type"
+12-29 11:00:36.285  4521  4521 E VivoConfigStore: it is Zygote,don't need init
+12-29 11:00:36.285  4521  4521 E VivoConfigStore: the feature vivo.software.commonradius is used in zygote, but you did't add attribute is_support_zygote=1 in vivo_config.ini ,please play attention to check your vivo_config.ini for the feature!!!
+12-29 11:00:36.285  4521  4521 I VivoSystemFrameworkFactory: Instance implClass com.vivo.VivoSystemFrameworkFactoryImpl
+12-29 11:00:36.292  4521  4521 W libc    : Access denied finding property "ro.vendor.mtk.hbt_binfmt_misc_support"
+12-29 11:00:36.292  4521  4521 E VivoConfigStore: it is Zygote,don't need init
+12-29 11:00:36.298  4521  4521 I AconfigPackage: android.app.admin.flags is mapped to system
+12-29 11:00:36.298  4521  4521 I AconfigPackage: android.database.sqlite is mapped to system
+12-29 11:00:36.298  4521  4521 I AconfigPackage: com.android.server.power.feature.flags is mapped to system
+12-29 11:00:36.298  4521  4521 I AconfigPackage: com.android.media.performance.flags is mapped to system
+12-29 11:00:36.298  4521  4521 I AconfigPackage: android.app.contextualsearch.flags is mapped to system
+12-29 11:00:36.298  4521  4521 I AconfigPackage: android.app.ondeviceintelligence.flags is mapped to system
+12-29 11:00:36.298  4521  4521 I AconfigPackage: com.android.media.projection.flags is mapped to system
+12-29 11:00:36.298  4521  4521 I AconfigPackage: android.companion is mapped to system
+12-29 11:00:36.298  4521  4521 I AconfigPackage: android.service.controls.flags is mapped to system
+12-29 11:00:36.298  4521  4521 I AconfigPackage: com.android.text.flags is mapped to system
+12-29 11:00:36.298  4521  4521 I AconfigPackage: android.companion.virtualdevice.flags is mapped to system
+12-29 11:00:36.298  4521  4521 I AconfigPackage: android.uprobestats.flags is mapped to system
+12-29 11:00:36.298  4521  4521 I AconfigPackage: com.android.net.thread.platform.flags is mapped to system
+12-29 11:00:36.298  4521  4521 I AconfigPackage: android.view.contentprotection.flags is mapped to system
+12-29 11:00:36.298  4521  4521 I AconfigPackage: com.android.server.dreams is mapped to system
+12-29 11:00:36.298  4521  4521 I AconfigPackage: com.android.graphics.surfaceflinger.flags is mapped to system
+12-29 11:00:36.298  4521  4521 I AconfigPackage: com.android.hardware.input is mapped to system
+12-29 11:00:36.298  4521  4521 I AconfigPackage: android.sdk is mapped to system
+12-29 11:00:36.298  4521  4521 I AconfigPackage: com.android.input.flags is mapped to system
+12-29 11:00:36.298  4521  4521 I AconfigPackage: android.tracing is mapped to system
+12-29 11:00:36.298  4521  4521 I AconfigPackage: com.android.server.biometrics is mapped to system
+12-29 11:00:36.298  4521  4521 I AconfigPackage: android.view.contentcapture.flags is mapped to system
+12-29 11:00:36.298  4521  4521 I AconfigPackage: android.app.job is mapped to system
+12-29 11:00:36.298  4521  4521 I AconfigPackage: android.content.res is mapped to system
+12-29 11:00:36.298  4521  4521 I AconfigPackage: android.net.platform.flags is mapped to system
+12-29 11:00:36.298  4521  4521 I AconfigPackage: com.android.aconfig.flags is mapped to system
+12-29 11:00:36.298  4521  4521 I AconfigPackage: com.android.graphics.flags is mapped to system
+12-29 11:00:36.298  4521  4521 I AconfigPackage: android.server.app is mapped to system
+12-29 11:00:36.298  4521  4521 I AconfigPackage: android.speech.flags is mapped to system
+12-29 11:00:36.298  4521  4521 I AconfigPackage: com.android.server.stats is mapped to system
+12-29 11:00:36.298  4521  4521 I AconfigPackage: android.hardware.biometrics is mapped to system
+12-29 11:00:36.298  4521  4521 I AconfigPackage: android.car.feature is mapped to system
+12-29 11:00:36.298  4521  4521 I AconfigPackage: android.adpf is mapped to system
+12-29 11:00:36.298  4521  4521 I AconfigPackage: android.location.flags is mapped to system
+12-29 11:00:36.298  4521  4521 I AconfigPackage: com.android.settingslib.flags is mapped to system
+12-29 11:00:36.298  4521  4521 I AconfigPackage: com.android.managedprovisioning.flags is mapped to system
+12-29 11:00:36.298  4521  4521 I AconfigPackage: android.app.assist.flags is mapped to system
+12-29 11:00:36.298  4521  4521 I AconfigPackage: com.android.server.net is mapped to system
+12-29 11:00:36.298  4521  4521 I AconfigPackage: com.android.settingslib.widget.flags is mapped to system
+12-29 11:00:36.298  4521  4521 I AconfigPackage: com.android.internal.camera.flags is mapped to system
+12-29 11:00:36.298  4521  4521 I AconfigPackage: com.android.hardware.libsensor.flags is mapped to system
+12-29 11:00:36.298  4521  4521 I AconfigPackage: com.android.internal.jank is mapped to system
+12-29 11:00:36.298  4521  4521 I AconfigPackage: com.android.providers.settings is mapped to system
+12-29 11:00:36.298  4521  4521 I AconfigPackage: android.multiuser is mapped to system
+12-29 11:00:36.298  4521  4521 I AconfigPackage: com.android.server.power.optimization is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: com.android.media.flags is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: com.android.server.flags is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: com.android.graphics.libvulkan.flags is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: android.app.appfunctions.flags is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: android.app.smartspace.flags is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: com.android.shell.flags is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: com.android.media.aaudio is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: android.hardware.radio is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: suspend_service.flags is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: android.media.midi is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: com.android.libcore.readonly is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: com.android.settingslib.widget.selectorwithwidgetpreference.flags is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: android.service.notification is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: com.android.systemui.shared is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: android.app.jank is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: android.app.wearable is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: com.android.media.audio is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: android.service.chooser is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: com.android.server.compat is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: com.android.server.alarm is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: com.android.apex.flags is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: android.service.quickaccesswallet is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: android.app.usage is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: com.android.server.accessibility is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: android.app.supervision.flags is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: com.android.server.utils is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: android.chre.flags is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: android.content.flags is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: android.media.codec is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: com.android.internal.os is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: android.app is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: android.security.keystore2 is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: android.crashrecovery.flags is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: com.android.tradeinmode.flags is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: android.hardware.flags is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: com.android.server.telecom.flags is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: com.android.settingslib.media.flags is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: com.android.server.policy is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: android.media.audiopolicy is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: com.android.egg.flags is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: com.android.internal.compat.flags is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: android.security is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: android.service.autofill is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: com.example.android.aconfig.demo.flags is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: android.view.flags is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: android.companion.virtual.flags is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: com.android.aconfig_new_storage is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: com.android.server.feature.flags is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: com.android.systemui is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: com.android.server.power.batterysaver is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: android.widget.flags is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: com.android.media.editing.flags is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: com.android.media.codec.flags is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: com.android.server.powerstats is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: com.android.graphics.egl.flags is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: com.android.media.audioserver is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: com.android.server.deviceidle is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: android.nfc is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: android.permission.flags is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: android.service.voice.flags is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: android.content.pm is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: com.android.server.power.hint is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: android.os is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: android.service.dreams is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: com.android.graphics.libgui.flags is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: android.hardware.usb.flags is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: android.provider is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: com.android.server.job is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: com.android.internal.foldables.flags is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: com.android.internal.telephony.flags is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: android.webkit is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: android.credentials.flags is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: com.android.server.display.feature.flags is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: com.android.server.notification is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: android.appwidget.flags is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: com.android.frameworks.sensorservice.flags is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: com.android.window.flags is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: android.adaptiveauth is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: android.net.wifi.flags is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: android.media.tv.flags is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: com.android.server.usb.flags is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: android.os.vibrator is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: android.hardware.devicestate.feature.flags is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: com.android.server.usage is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: android.server is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: com.android.wm.shell is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: android.view.inputmethod is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: com.android.graphics.hwui.flags is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: com.android.server.backup is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: com.android.internal.pm.pkg.component.flags is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: android.view.accessibility is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: android.media.audio is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: com.android.server.am is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: com.android.media.playback.flags is mapped to system
+12-29 11:00:36.299  4521  4521 I AconfigPackage: com.android.settings.flags is mapped to system_ext
+12-29 11:00:36.299  4521  4521 I AconfigPackage: com.android.launcher3 is mapped to system_ext
+12-29 11:00:36.299  4521  4521 I AconfigPackage: com.android.systemui.accessibility.accessibilitymenu is mapped to system_ext
+12-29 11:00:36.299  4521  4521 I AconfigPackage: com.android.wifi.flags is mapped to com.android.wifi
+12-29 11:00:36.299  4521  4521 I AconfigPackage: com.android.adservices.ondevicepersonalization.flags is mapped to com.android.ondevicepersonalization
+12-29 11:00:36.299  4521  4521 I AconfigPackage: com.android.os.statsd.flags is mapped to com.android.os.statsd
+12-29 11:00:36.299  4521  4521 I AconfigPackage: android.graphics.pdf.flags is mapped to com.android.mediaprovider
+12-29 11:00:36.299  4521  4521 I AconfigPackage: com.android.providers.media.flags is mapped to com.android.mediaprovider
+12-29 11:00:36.299  4521  4521 I AconfigPackage: android.graphics.pdf.flags.readonly is mapped to com.android.mediaprovider
+12-29 11:00:36.299  4521  4521 I AconfigPackage: android.media.swcodec.flags is mapped to com.android.media.swcodec
+12-29 11:00:36.299  4521  4521 I AconfigPackage: com.android.ipsec.flags is mapped to com.android.ipsec
+12-29 11:00:36.299  4521  4521 I AconfigPackage: com.android.devicelock.flags is mapped to com.android.devicelock
+12-29 11:00:36.299  4521  4521 I AconfigPackage: com.android.uwb.flags is mapped to com.android.uwb
+12-29 11:00:36.299  4521  4521 I AconfigPackage: com.android.ranging.flags is mapped to com.android.uwb
+12-29 11:00:36.299  4521  4521 I AconfigPackage: android.uprobestats.mainline.flags is mapped to com.android.uprobestats
+12-29 11:00:36.299  4521  4521 I AconfigPackage: com.android.bluetooth.flags is mapped to com.android.bt
+12-29 11:00:36.299  4521  4521 I AconfigPackage: android.provider.flags is mapped to com.android.configinfrastructure
+12-29 11:00:36.299  4521  4521 I AconfigPackage: com.android.server.deviceconfig is mapped to com.android.configinfrastructure
+12-29 11:00:36.299  4521  4521 I AconfigPackage: com.android.adservices.flags is mapped to com.android.adservices
+12-29 11:00:36.299  4521  4521 I AconfigPackage: com.android.sdksandbox.flags is mapped to com.android.adservices
+12-29 11:00:36.300  4521  4521 I AconfigPackage: com.android.org.conscrypt.flags is mapped to com.android.conscrypt
+12-29 11:00:36.300  4521  4521 I AconfigPackage: com.android.system.virtualmachine.flags is mapped to com.android.virt
+12-29 11:00:36.300  4521  4521 I AconfigPackage: com.android.media.extractor.flags is mapped to com.android.media
+12-29 11:00:36.300  4521  4521 I AconfigPackage: com.android.media.mainline.flags is mapped to com.android.media
+12-29 11:00:36.300  4521  4521 I AconfigPackage: com.android.icu is mapped to com.android.i18n
+12-29 11:00:36.300  4521  4521 I AconfigPackage: com.android.net.ct.flags is mapped to com.android.tethering
+12-29 11:00:36.300  4521  4521 I AconfigPackage: com.android.net.flags is mapped to com.android.tethering
+12-29 11:00:36.300  4521  4521 I AconfigPackage: android.net.vcn is mapped to com.android.tethering
+12-29 11:00:36.300  4521  4521 I AconfigPackage: com.android.nearby.flags is mapped to com.android.tethering
+12-29 11:00:36.300  4521  4521 I AconfigPackage: android.net.http is mapped to com.android.tethering
+12-29 11:00:36.300  4521  4521 I AconfigPackage: com.android.net.thread.flags is mapped to com.android.tethering
+12-29 11:00:36.300  4521  4521 I AconfigPackage: com.android.art.flags is mapped to com.android.art
+12-29 11:00:36.300  4521  4521 I AconfigPackage: com.android.libcore is mapped to com.android.art
+12-29 11:00:36.300  4521  4521 I AconfigPackage: com.android.permission.flags is mapped to com.android.permission
+12-29 11:00:36.300  4521  4521 I AconfigPackage: android.os.profiling is mapped to com.android.profiling
+12-29 11:00:36.300  4521  4521 I AconfigPackage: com.android.appsearch.flags is mapped to com.android.appsearch
+12-29 11:00:36.300  4521  4521 I AconfigPackage: com.android.healthfitness.flags is mapped to com.android.healthfitness
+12-29 11:00:36.300  4521  4521 E FeatureFlagsImplExport: android.os.flagging.AconfigStorageReadException: ERROR_PACKAGE_NOT_FOUND: package android.xr cannot be found on the device
+12-29 11:00:36.517 15031 20718 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 11:00:36.521 15031 20718 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 11:00:36.521 15031 20718 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 11:00:36.521 15031 20718 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 11:00:36.522 15031 20779 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 11:00:36.645  6181  6754 E u4native: [InfoLevelMessage] [INFO:not_a_file.cc(0)] NetworkServiceThread heartbeat, pid/tid: 6181/6754, interval/index: 30s/212
+12-29 11:00:37.105 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6605): 1 [CONTEXT service_id=168 ]
+12-29 11:00:37.192 16457 15631 W CameraManagerGlobal: ignore the torch status update of camera: 2
+12-29 11:00:37.199  6181  6191 W CameraManagerGlobal: ignore the torch status update of camera: 2
+12-29 11:00:37.200 16457 15631 W CameraManagerGlobal: ignore the torch status update of camera: 3
+12-29 11:00:37.202 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6606): 1 [CONTEXT service_id=168 ]
+12-29 11:00:37.203 30255 31526 W CameraManagerGlobal: ignore the torch status update of camera: 2
+12-29 11:00:37.205 16457 15631 W CameraManagerGlobal: ignore the torch status update of camera: 4
+12-29 11:00:37.206  6181  6191 W CameraManagerGlobal: ignore the torch status update of camera: 3
+12-29 11:00:37.207 16457 15631 W CameraManagerGlobal: ignore the torch status update of camera: 5
+12-29 11:00:37.208  6181  6191 W CameraManagerGlobal: ignore the torch status update of camera: 4
+12-29 11:00:37.208  6181  6191 W CameraManagerGlobal: ignore the torch status update of camera: 5
+12-29 11:00:37.209 30255 31526 W CameraManagerGlobal: ignore the torch status update of camera: 3
+12-29 11:00:37.210 30255 31526 W CameraManagerGlobal: ignore the torch status update of camera: 4
+12-29 11:00:37.210 30255 31526 W CameraManagerGlobal: ignore the torch status update of camera: 5
+12-29 11:00:37.380 15360 19277 I DEVMGR_BleReconnectManager: 1700011300|R|I|onStartScan
+12-29 11:00:37.382 15360 19277 I DEVMGR_BleReconnectManager: 1700011300|R|I|Enter startScanDiscovery
+12-29 11:00:37.397 15360 19277 I DEVMGR_BleReconnectManager: 1700011300|R|I|isNeedReconnect deviceUuid:25:**********A:67
+12-29 11:00:37.397 15360 19277 I DEVMGR_BleReconnectManager: 1700011300|R|I|isNeedReconnect deviceUuid:A4:**********3:D3
+12-29 11:00:37.397 15360 19277 I DEVMGR_BleReconnectManager: 1700011300|R|I|Enter startBleScan
+12-29 11:00:37.398 15360 19277 I DEVMGR_BleReconnectManager: 1700011300|R|I|getReconnectDevice. size:1
+12-29 11:00:37.398 15360 19277 I DEVMGR_BleReconnectManager: 1700011300|R|I|startBleScan isEmui110: false
+12-29 11:00:37.402 15360 19277 I DEVMGR_BleReconnectManager: 1700011300|R|I|final scanMode: 2
+12-29 11:00:37.406 15360 19277 I DEVMGR_BleReconnectManager: 1700011300|R|I|scan device default logic.
+12-29 11:00:37.413 15360 19277 I DEVMGR_BleReconnectManager: 1700011300|R|I|sendPendingIntentTask type: 1, delay: 15000
+12-29 11:00:37.416 15360  4888 I Dfx_LogAppEventUtil: 1700011300|R|I|createAppEventLogFile enter
+12-29 11:00:37.416 15360  4888 I Dfx_LogAppEventUtil: 1700011300|R|I|isCreateAppEventLog enter
+12-29 11:00:37.416 15360  4888 I Dfx_LogAppEventUtil: 1700011300|R|I|dealEventLogFile has this device id appEvent log
+12-29 11:00:37.416 15360  4888 I Dfx_LogAppEventUtil: 1700011300|R|I|dealEventLogFile file size less 2M
+12-29 11:00:37.417 15360  4888 W Dfx_LogAppEventUtil: 1700011300|R|W|addAppEventLog not contains WEARABLE_BETA_APP_EVENT_LOG
+12-29 11:00:37.418 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6608): 1 [CONTEXT service_id=168 ]
+12-29 11:00:37.419 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6609): 1 [CONTEXT service_id=168 ]
+12-29 11:00:37.490 15031 26418 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 11:00:37.496 15031 26418 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 11:00:37.496 15031 26418 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 11:00:37.496 15031 26418 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 11:00:37.496 15031 26414 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 11:00:38.357 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6610): 1 [CONTEXT service_id=168 ]
+12-29 11:00:38.450 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6611): 1 [CONTEXT service_id=168 ]
+12-29 11:00:38.451 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6612): 1 [CONTEXT service_id=168 ]
+12-29 11:00:38.451 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6613): 1 [CONTEXT service_id=168 ]
+12-29 11:00:38.482 15360 15426 I TimeEat_PoolMonitor: 1700011300|R|I|haf-def-1-main, state{[20, 5, 12], poolSize=1, activeCount=0, runNum=0, waitNum=(0, 0, 0)}, stage{interval=123082, cmpNum=3, avgRunTime=2, maxRunTime=3}, total{taskCmpNum=742, avgRunTime=32, maxRunTime=3014}
+12-29 11:00:38.557 15031 20795 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 11:00:38.570 15031 20795 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 11:00:38.570 15031 20795 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 11:00:38.570 15031 20795 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 11:00:38.572 15031 26415 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 11:00:39.153 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6616): 1 [CONTEXT service_id=168 ]
+12-29 11:00:39.450 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6617): 1 [CONTEXT service_id=168 ]
+12-29 11:00:39.450 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6618): 1 [CONTEXT service_id=168 ]
+12-29 11:00:39.477 16457 15631 W CameraManagerGlobal: ignore the torch status update of camera: 2
+12-29 11:00:39.478 30255 31526 W CameraManagerGlobal: ignore the torch status update of camera: 2
+12-29 11:00:39.479  6181  6191 W CameraManagerGlobal: ignore the torch status update of camera: 2
+12-29 11:00:39.480 16457 15631 W CameraManagerGlobal: ignore the torch status update of camera: 3
+12-29 11:00:39.481 30255 31526 W CameraManagerGlobal: ignore the torch status update of camera: 3
+12-29 11:00:39.487  6181  6191 W CameraManagerGlobal: ignore the torch status update of camera: 3
+12-29 11:00:39.488 16457 15631 W CameraManagerGlobal: ignore the torch status update of camera: 4
+12-29 11:00:39.489  6181  6191 W CameraManagerGlobal: ignore the torch status update of camera: 4
+12-29 11:00:39.489 16457 15631 W CameraManagerGlobal: ignore the torch status update of camera: 5
+12-29 11:00:39.488 30255 31526 W CameraManagerGlobal: ignore the torch status update of camera: 4
+12-29 11:00:39.489  6181  6191 W CameraManagerGlobal: ignore the torch status update of camera: 5
+12-29 11:00:39.490 30255 31526 W CameraManagerGlobal: ignore the torch status update of camera: 5
+12-29 11:00:39.491 15031 26417 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 11:00:39.497 15031 26417 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 11:00:39.498 15031 26417 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 11:00:39.498 15031 26417 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 11:00:39.499 15031 20719 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 11:00:39.857  1842  2050 I ActivityTaskManager: Displayed com.sprint/androidx.activity.ComponentActivity for user 0: +98ms
+12-29 11:00:40.316 10733 24963 I FontLog : (REDACTED) Received query %s, URI %s
+12-29 11:00:40.317 10733 24963 I FontLog : (REDACTED) Query [%s] resolved to %s
+12-29 11:00:40.317 10733 24963 I FontLog : (REDACTED) Fetch %s end status %s
+12-29 11:00:40.319 10733 24963 I FontLog : (REDACTED) Pulling font file for id = %d, cache size = %d
+12-29 11:00:40.321 10733 24963 I FontLog : (REDACTED) Pulling font file for id = %d, cache size = %d
+12-29 11:00:40.486 15031 20781 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 11:00:40.489 15031 20781 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 11:00:40.489 15031 20781 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 11:00:40.490 15031 20781 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 11:00:40.490 15031 26416 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 11:00:40.606  5547  5547 I com.sprint.test: Late-enabling -Xcheck:jni
+12-29 11:00:40.622  5547  5547 I com.sprint.test: Using CollectorTypeCC GC.
+12-29 11:00:40.628  5547  5547 E com.sprint.test: BBinder_init Processname  com.sprint.test  
+12-29 11:00:40.628  5547  5547 E com.sprint.test: BBinder_init hasGetProcessName  com.sprint.test
+12-29 11:00:40.652  5547  5560 I com.sprint.test: vart_impl, update 109051904, state=109051904
+12-29 11:00:40.664  5547  5547 I com.sprint.test: AssetManager2(0xb400007b4d010638) locale list changing from [] to [zh-CN]
+12-29 11:00:40.667  5547  5547 W VSPA    : Unable to open /proc/vivo_rsc/frame_set_priority: Permission denied
+12-29 11:00:40.667  5547  5547 W VSPA    : Unable to open /proc/vivo_rsc/frame_set_priority: Permission denied
+--------- beginning of system
+12-29 11:00:40.688  5547  5576 I DisplayManager: Choreographer implicitly registered for the refresh rate.
+12-29 11:00:40.689  5547  5576 I GameManager: __progname=com.sprint.test
+12-29 11:00:40.689  5547  5547 I com.sprint.test: AssetManager2(0xb400007b4d008618) locale list changing from [] to [zh-CN]
+12-29 11:00:40.700  5547  5547 W VSPA    : Unable to open /proc/vivo_rsc/frame_set_priority: Permission denied
+12-29 11:00:40.701  5547  5547 W VSPA    : Unable to open /proc/vivo_rsc/frame_set_priority: Permission denied
+12-29 11:00:40.701  5547  5547 W VSPA    : Unable to open /proc/vivo_rsc/frame_set_priority: Permission denied
+12-29 11:00:40.701  5547  5547 W VSPA    : Unable to open /proc/vivo_rsc/frame_set_priority: Permission denied
+12-29 11:00:40.706  5547  5547 W VSPA    : Unable to open /proc/vivo_rsc/frame_set_priority: Permission denied
+12-29 11:00:40.707  5547  5547 W VSPA    : Unable to open /proc/vivo_rsc/frame_set_priority: Permission denied
+12-29 11:00:40.726  5547  5547 W libc    : Access denied finding property "persist.vivo.ltw.enabled"
+12-29 11:00:40.727  5547  5602 W ServiceManagerCppClient: Failed to get isDeclared for mapper/mediatek: Status(-1, EX_SECURITY): 'SELinux denied for service.'
+12-29 11:00:40.727  5547  5602 E Gralloc5: Failed to load mapper.mediatek.so
+12-29 11:00:40.734  5547  5547 W VSPA    : Unable to open /proc/vivo_rsc/frame_set_priority: Permission denied
+12-29 11:00:40.734  5547  5547 W VSPA    : Unable to open /proc/vivo_rsc/frame_set_priority: Permission denied
+12-29 11:00:40.742  5547  5547 E com.sprint.test: [perfctl] 5547 5547 FPSGO ver:7
+12-29 11:00:40.742  5547  5547 E com.sprint.test: [perfctl] 1 1 1 0
+12-29 11:00:40.744  5547  5576 W BLASTBufferQueue: Unable to open /proc/vivo_rsc/frame_set_priority: Permission denied
+12-29 11:00:40.744  5547  5576 I BLASTBufferQueue: QoSAllocBuff Successful. Ret 0 
+12-29 11:00:40.745  5547  5547 W VSPA    : Unable to open /proc/vivo_rsc/frame_set_priority: Permission denied
+12-29 11:00:40.745  5547  5547 W VSPA    : Unable to open /proc/vivo_rsc/frame_set_priority: Permission denied
+12-29 11:00:40.751  5547  5576 I GrallocExtra: gralloc_extra_query:is_SW3D 0
+12-29 11:00:40.751  5547  5576 E MEMCWrapper: MEMC_POST_PROCESSING_ENABLE_PROPERTY false.
+12-29 11:00:40.764  1842  2050 I ActivityTaskManager: Displayed com.sprint.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity for user 0: +181ms
+12-29 11:00:40.998  1842  2050 I ActivityTaskManager: Displayed com.sprint/androidx.activity.ComponentActivity for user 0: +73ms
+12-29 11:00:41.188 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6619): 1 [CONTEXT service_id=168 ]
+12-29 11:00:41.316  5547  5554 I com.sprint.test: Compiler allocated 7216KB to compile void android.view.ViewRootImpl.performTraversals()
+12-29 11:00:41.532 15031 26413 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 11:00:41.537  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:00:41.539 15031 26413 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 11:00:41.539 15031 26413 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 11:00:41.539 15031 26413 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 11:00:41.539 15031 26420 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 11:00:41.552  5547  5576 I HWUI    : [setStopped] CanvasContext will be destroyed.
+12-29 11:00:41.557  5547  5547 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda13@6bea722
+12-29 11:00:41.562  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:00:41.597  5547  5565 I com.sprint.test: vart_impl, update 67108864, state=75497472
+12-29 11:00:42.215 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6620): 1 [CONTEXT service_id=168 ]
+12-29 11:00:42.228 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6621): 1 [CONTEXT service_id=168 ]
+12-29 11:00:42.312  5547  5565 I com.sprint.test: vart_impl, update 109051904, state=109051904
+12-29 11:00:42.322  5547  5576 W BLASTBufferQueue: Unable to open /proc/vivo_rsc/frame_set_priority: Permission denied
+12-29 11:00:42.322  5547  5576 I BLASTBufferQueue: QoSAllocBuff Successful. Ret 0 
+12-29 11:00:42.333  1842  2050 I ActivityTaskManager: Displayed com.sprint.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity for user 0: +78ms
+12-29 11:00:42.541 15031 26419 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 11:00:42.549 15031 26419 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 11:00:42.549 15031 26419 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 11:00:42.549 15031 26419 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 11:00:42.549 15031 26419 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 11:00:42.574  1842  2050 I ActivityTaskManager: Displayed com.sprint/androidx.activity.ComponentActivity for user 0: +94ms
+12-29 11:00:43.131  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:00:43.143  5547  5576 I HWUI    : [setStopped] CanvasContext will be destroyed.
+12-29 11:00:43.151 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6622): 1 [CONTEXT service_id=168 ]
+12-29 11:00:43.156  5547  5547 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda13@441e0ce
+12-29 11:00:43.157  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:00:43.187  5547  5561 I com.sprint.test: vart_impl, update 67108864, state=75497472
+12-29 11:00:43.499 15031 20779 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 11:00:43.504 15031 20779 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 11:00:43.504 15031 20779 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 11:00:43.505 15031 20779 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 11:00:43.505 15031 26418 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 11:00:43.812  5547  5561 I com.sprint.test: vart_impl, update 109051904, state=109051904
+12-29 11:00:43.830  5547  5576 W BLASTBufferQueue: Unable to open /proc/vivo_rsc/frame_set_priority: Permission denied
+12-29 11:00:43.830  5547  5576 I BLASTBufferQueue: QoSAllocBuff Successful. Ret 0 
+12-29 11:00:43.840  1842  2050 I ActivityTaskManager: Displayed com.sprint.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity for user 0: +64ms
+12-29 11:00:43.912 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6624): 1 [CONTEXT service_id=168 ]
+12-29 11:00:43.912 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6625): 1 [CONTEXT service_id=168 ]
+12-29 11:00:44.082  1842  2050 I ActivityTaskManager: Displayed com.sprint/androidx.activity.ComponentActivity for user 0: +90ms
+12-29 11:00:44.549 15031 26414 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 11:00:44.556 15031 26414 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 11:00:44.556 15031 26414 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 11:00:44.556 15031 26414 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 11:00:44.581 15031 26414 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 11:00:44.627  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:00:44.646  5547  5576 I HWUI    : [setStopped] CanvasContext will be destroyed.
+12-29 11:00:44.653  5547  5547 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda13@9c1af3a
+12-29 11:00:44.653  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:00:44.689  5547  5701 I com.sprint.test: vart_impl, update 67108864, state=75497472
+12-29 11:00:45.298  5547  5701 I com.sprint.test: vart_impl, update 109051904, state=109051904
+12-29 11:00:45.332  5547  5576 W BLASTBufferQueue: Unable to open /proc/vivo_rsc/frame_set_priority: Permission denied
+12-29 11:00:45.332  5547  5576 I BLASTBufferQueue: QoSAllocBuff Successful. Ret 0 
+12-29 11:00:45.341  1842  2050 I ActivityTaskManager: Displayed com.sprint.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity for user 0: +81ms
+12-29 11:00:45.570 15031 26415 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 11:00:45.605  1842  2050 I ActivityTaskManager: Displayed com.sprint/androidx.activity.ComponentActivity for user 0: +89ms
+12-29 11:00:45.621 15031 26415 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 11:00:45.621 15031 26415 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 11:00:45.622 15031 26415 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 11:00:45.622 15031 26415 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 11:00:46.155  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:00:46.191  5547  5576 I HWUI    : [setStopped] CanvasContext will be destroyed.
+12-29 11:00:46.193  5547  5547 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda13@f6b9ba8
+12-29 11:00:46.194  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:00:46.218  5547  5701 I com.sprint.test: vart_impl, update 67108864, state=75497472
+12-29 11:00:46.310 15031 15041 I h:DaemonService: Background concurrent copying GC freed 5267KB AllocSpace bytes, 19(712KB) LOS objects, 49% free, 6486KB(2048KB_48KB)/12MB, 4, itvl 16.111s, cpu 171.552ms, paused 173us,40us total 668.919ms
+12-29 11:00:46.500 15031 20719 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 11:00:46.506 15031 20719 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 11:00:46.506 15031 20719 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 11:00:46.506 15031 20719 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 11:00:46.506 15031 20781 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 11:00:46.793 15031 15132 E HAF_ProcessKillRecord: 1700011300|R|E|cleanExpired: 604800000
+12-29 11:00:46.925  5547  5701 I com.sprint.test: vart_impl, update 109051904, state=109051904
+12-29 11:00:46.942  5547  5576 W BLASTBufferQueue: Unable to open /proc/vivo_rsc/frame_set_priority: Permission denied
+12-29 11:00:46.942  5547  5576 I BLASTBufferQueue: QoSAllocBuff Successful. Ret 0 
+12-29 11:00:46.956  1842  2050 I ActivityTaskManager: Displayed com.sprint.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity for user 0: +67ms
+12-29 11:00:47.251  1842  2050 I ActivityTaskManager: Displayed com.sprint/androidx.activity.ComponentActivity for user 0: +98ms
+12-29 11:00:47.525 15031 26416 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 11:00:47.530 15031 26416 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 11:00:47.530 15031 26416 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 11:00:47.530 15031 26416 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 11:00:47.530 15031 26416 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 11:00:47.627 15360 15426 E HAF_ProcessKillRecord: 1700011300|R|E|cleanExpired: 604800000
+12-29 11:00:47.823  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:00:47.833  5547  5576 I HWUI    : [setStopped] CanvasContext will be destroyed.
+12-29 11:00:47.837  5547  5547 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda13@1be0e08
+12-29 11:00:47.838  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:00:47.856  5547  5701 I com.sprint.test: vart_impl, update 67108864, state=75497472
+12-29 11:00:48.471  5547  5561 I com.sprint.test: vart_impl, update 109051904, state=109051904
+12-29 11:00:48.480 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6626): 1 [CONTEXT service_id=168 ]
+12-29 11:00:48.480 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6627): 1 [CONTEXT service_id=168 ]
+12-29 11:00:48.492  5547  5576 W BLASTBufferQueue: Unable to open /proc/vivo_rsc/frame_set_priority: Permission denied
+12-29 11:00:48.492  5547  5576 I BLASTBufferQueue: QoSAllocBuff Successful. Ret 0 
+12-29 11:00:48.506  1842  2050 I ActivityTaskManager: Displayed com.sprint.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity for user 0: +76ms
+12-29 11:00:48.508 15031 26420 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 11:00:48.517 15031 26420 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 11:00:48.517 15031 26420 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 11:00:48.517 15031 26420 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 11:00:48.517 15031 26420 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 11:00:48.763  1842  2050 I ActivityTaskManager: Displayed com.sprint/androidx.activity.ComponentActivity for user 0: +99ms
+12-29 11:00:49.305  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:00:49.332  5547  5576 I HWUI    : [setStopped] CanvasContext will be destroyed.
+12-29 11:00:49.334  5547  5547 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda13@b793068
+12-29 11:00:49.335  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:00:49.354  5547  5561 I com.sprint.test: vart_impl, update 67108864, state=75497472
+12-29 11:00:49.508 15031 20718 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 11:00:49.514 15031 20718 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 11:00:49.514 15031 20718 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 11:00:49.514 15031 20718 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 11:00:49.515 15031 20718 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 11:00:49.913 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6628): 1 [CONTEXT service_id=168 ]
+12-29 11:00:49.914 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6629): 1 [CONTEXT service_id=168 ]
+12-29 11:00:50.002 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6630): 1 [CONTEXT service_id=168 ]
+12-29 11:00:50.214  5547  5565 I com.sprint.test: vart_impl, update 109051904, state=109051904
+12-29 11:00:50.222  5547  5576 W BLASTBufferQueue: Unable to open /proc/vivo_rsc/frame_set_priority: Permission denied
+12-29 11:00:50.222  5547  5576 I BLASTBufferQueue: QoSAllocBuff Successful. Ret 0 
+12-29 11:00:50.240  1842  2050 I ActivityTaskManager: Displayed com.sprint.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity for user 0: +73ms
+12-29 11:00:50.328 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6631): 1 [CONTEXT service_id=168 ]
+12-29 11:00:50.328 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6632): 1 [CONTEXT service_id=168 ]
+12-29 11:00:50.534  1842  2050 I ActivityTaskManager: Displayed com.sprint/androidx.activity.ComponentActivity for user 0: +128ms
+12-29 11:00:50.597 15031 26418 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 11:00:50.604 15031 26418 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 11:00:50.605 15031 26418 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 11:00:50.605 15031 26418 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 11:00:50.605 15031 20795 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 11:00:51.039  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:00:51.061  5547  5576 I HWUI    : [setStopped] CanvasContext will be destroyed.
+12-29 11:00:51.064  5547  5547 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda13@eb502c8
+12-29 11:00:51.064  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:00:51.093  5547  5561 I com.sprint.test: vart_impl, update 67108864, state=75497472
+12-29 11:00:51.237 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6635): 1 [CONTEXT service_id=168 ]
+12-29 11:00:51.241 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6636): 1 [CONTEXT service_id=168 ]
+12-29 11:00:51.437 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6639): 1 [CONTEXT service_id=168 ]
+12-29 11:00:51.441 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6640): 1 [CONTEXT service_id=168 ]
+12-29 11:00:51.506 15031 26414 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 11:00:51.512 15031 26414 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 11:00:51.512 15031 26414 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 11:00:51.512 15031 26414 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 11:00:51.513 15031 26415 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 11:00:51.557 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6641): 1 [CONTEXT service_id=168 ]
+12-29 11:00:51.557 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6642): 1 [CONTEXT service_id=168 ]
+12-29 11:00:51.954 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6645): 1 [CONTEXT service_id=168 ]
+12-29 11:00:51.956 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6646): 1 [CONTEXT service_id=168 ]
+12-29 11:00:51.956 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6647): 1 [CONTEXT service_id=168 ]
+12-29 11:00:52.051 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6648): 1 [CONTEXT service_id=168 ]
+12-29 11:00:52.076  5547  5561 I com.sprint.test: vart_impl, update 109051904, state=109051904
+12-29 11:00:52.106  5547  5576 W BLASTBufferQueue: Unable to open /proc/vivo_rsc/frame_set_priority: Permission denied
+12-29 11:00:52.106  5547  5576 I BLASTBufferQueue: QoSAllocBuff Successful. Ret 0 
+12-29 11:00:52.117  5547  5576 I HWUI    : [trimMemory] TrimMemory will destroy render context, mode: 40.
+12-29 11:00:52.124  1842  2050 I ActivityTaskManager: Displayed com.sprint.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity for user 0: +80ms
+12-29 11:00:52.153 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6649): 1 [CONTEXT service_id=168 ]
+12-29 11:00:52.154 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6650): 1 [CONTEXT service_id=168 ]
+12-29 11:00:52.355 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6653): 1 [CONTEXT service_id=168 ]
+12-29 11:00:52.359  1842  2050 I ActivityTaskManager: Displayed com.sprint/androidx.activity.ComponentActivity for user 0: +89ms
+12-29 11:00:52.365 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6655): 1 [CONTEXT service_id=168 ]
+12-29 11:00:52.439 15360 15360 I DEVMGR_PeriodScanService: 1700011300|R|I|onStartCommand, type: 1
+12-29 11:00:52.446 15360 15360 I DEVMGR_PeriodScanService: 1700011300|R|I|onStartCommand. need subscript next reconnect.
+12-29 11:00:52.446 15360 15360 I DEVMGR_BleReconnectManager: 1700011300|R|I|Enter nextBleReconnect
+12-29 11:00:52.447 15360 15360 I DEVMGR_BleReconnectManager: 1700011300|R|I|sendPendingIntentTask type: 2, delay: 64000
+12-29 11:00:52.448 15360  6007 I Dfx_LogAppEventUtil: 1700011300|R|I|createAppEventLogFile enter
+12-29 11:00:52.448 15360  6007 I Dfx_LogAppEventUtil: 1700011300|R|I|isCreateAppEventLog enter
+12-29 11:00:52.449 15360  6007 I Dfx_LogAppEventUtil: 1700011300|R|I|dealEventLogFile has this device id appEvent log
+12-29 11:00:52.449 15360  6007 I Dfx_LogAppEventUtil: 1700011300|R|I|dealEventLogFile file size less 2M
+12-29 11:00:52.449 15360  6007 W Dfx_LogAppEventUtil: 1700011300|R|W|addAppEventLog not contains WEARABLE_BETA_APP_EVENT_LOG
+12-29 11:00:52.561 15031 26417 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 11:00:52.573 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6657): 1 [CONTEXT service_id=168 ]
+12-29 11:00:52.573 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6658): 1 [CONTEXT service_id=168 ]
+12-29 11:00:52.591 15031 26417 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 11:00:52.591 15031 26417 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 11:00:52.592 15031 26417 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 11:00:52.593 15031 26417 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 11:00:52.904  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:00:52.913  5547  5576 I HWUI    : [setStopped] CanvasContext will be destroyed.
+12-29 11:00:52.916  5547  5547 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda13@aadc3e6
+12-29 11:00:52.920  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:00:52.971  5547  5561 I com.sprint.test: vart_impl, update 67108864, state=75497472
+12-29 11:00:53.505 15031 20781 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 11:00:53.511 15031 20781 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 11:00:53.511 15031 20781 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 11:00:53.511 15031 20781 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 11:00:53.512 15031 26416 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 11:00:53.575  5547  5561 I com.sprint.test: vart_impl, update 109051904, state=109051904
+12-29 11:00:53.592  5547  5576 W BLASTBufferQueue: Unable to open /proc/vivo_rsc/frame_set_priority: Permission denied
+12-29 11:00:53.592  5547  5576 I BLASTBufferQueue: QoSAllocBuff Successful. Ret 0 
+12-29 11:00:53.594 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6661): 1 [CONTEXT service_id=168 ]
+12-29 11:00:53.594 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6662): 1 [CONTEXT service_id=168 ]
+12-29 11:00:53.606  1842  2050 I ActivityTaskManager: Displayed com.sprint.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity for user 0: +70ms
+12-29 11:00:53.901  1842  2050 I ActivityTaskManager: Displayed com.sprint/androidx.activity.ComponentActivity for user 0: +112ms
+12-29 11:00:53.903 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6669): 1 [CONTEXT service_id=168 ]
+12-29 11:00:53.904 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6670): 1 [CONTEXT service_id=168 ]
+12-29 11:00:54.459  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:00:54.467  5547  5576 I HWUI    : [setStopped] CanvasContext will be destroyed.
+12-29 11:00:54.470  5547  5547 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda13@79bc434
+12-29 11:00:54.472  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:00:54.501 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6671): 1 [CONTEXT service_id=168 ]
+12-29 11:00:54.501 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6672): 1 [CONTEXT service_id=168 ]
+12-29 11:00:54.506 15031 26413 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 11:00:54.509  5547  5560 I com.sprint.test: vart_impl, update 67108864, state=75497472
+12-29 11:00:54.511 15031 26413 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 11:00:54.511 15031 26413 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 11:00:54.511 15031 26413 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 11:00:54.512 15031 26413 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 11:00:55.080  5547  5560 I com.sprint.test: vart_impl, update 109051904, state=109051904
+12-29 11:00:55.118  5547  5576 W BLASTBufferQueue: Unable to open /proc/vivo_rsc/frame_set_priority: Permission denied
+12-29 11:00:55.118  5547  5576 I BLASTBufferQueue: QoSAllocBuff Successful. Ret 0 
+12-29 11:00:55.130  1842  2050 I ActivityTaskManager: Displayed com.sprint.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity for user 0: +84ms
+12-29 11:00:55.352  1842  2050 I ActivityTaskManager: Displayed com.sprint/androidx.activity.ComponentActivity for user 0: +85ms
+12-29 11:00:55.409 10733 22849 I AOSP-MdnsDiscoveryManag: (REDACTED) %s
+12-29 11:00:55.409 10733 22849 I AOSP-MdnsDiscoveryManag: (REDACTED) %s
+12-29 11:00:55.409 10733 22843 I AOSP-MdnsDiscoveryManag: (REDACTED) %s
+12-29 11:00:55.410 10733 22843 I System.out: DatagramSocket p = java.net.DatagramPacket@22eadb0 ipAddress = /224.0.0.251
+12-29 11:00:55.410 10733 14848 I AOSP-MdnsDiscoveryManag: (REDACTED) %s
+12-29 11:00:55.410 10733 22845 I AOSP-MdnsDiscoveryManag: (REDACTED) %s
+12-29 11:00:55.411 10733 22845 I AOSP-MdnsDiscoveryManag: (REDACTED) %s
+12-29 11:00:55.411 10733 22843 I AOSP-MdnsDiscoveryManag: (REDACTED) %s
+12-29 11:00:55.411 10733 22843 I System.out: DatagramSocket p = java.net.DatagramPacket@cebc429 ipAddress = /ff02::fb
+12-29 11:00:55.412 10733 14848 I AOSP-MdnsDiscoveryManag: (REDACTED) %s
+12-29 11:00:55.412 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6673): 1 [CONTEXT service_id=168 ]
+12-29 11:00:55.412 10733 22843 I AOSP-MdnsDiscoveryManag: (REDACTED) %s
+12-29 11:00:55.412 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6674): 1 [CONTEXT service_id=168 ]
+12-29 11:00:55.413 10733 22843 I System.out: DatagramSocket p = java.net.DatagramPacket@6dd33ae ipAddress = /224.0.0.251
+12-29 11:00:55.414 10733 22843 I AOSP-MdnsDiscoveryManag: (REDACTED) %s
+12-29 11:00:55.414 10733 22843 I System.out: DatagramSocket p = java.net.DatagramPacket@882354f ipAddress = /ff02::fb
+12-29 11:00:55.414 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6675): 1 [CONTEXT service_id=168 ]
+12-29 11:00:55.415 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6676): 1 [CONTEXT service_id=168 ]
+12-29 11:00:55.559 15031 26419 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 11:00:55.591 15031 26419 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 11:00:55.592 15031 26419 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 11:00:55.592 15031 26419 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 11:00:55.592 15031 26419 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 11:00:55.917  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:00:55.935  5547  5576 I HWUI    : [setStopped] CanvasContext will be destroyed.
+12-29 11:00:55.938  5547  5547 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda13@9dea732
+12-29 11:00:55.939  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:00:55.972  5547  5560 I com.sprint.test: vart_impl, update 67108864, state=75497472
+12-29 11:00:56.522  5547  5561 I com.sprint.test: vart_impl, update 109051904, state=109051904
+12-29 11:00:56.527 15031 20718 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 11:00:56.552 15031 20718 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 11:00:56.552 15031 20718 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 11:00:56.552 15031 20718 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 11:00:56.553 15031 20718 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 11:00:56.557  5547  5576 W BLASTBufferQueue: Unable to open /proc/vivo_rsc/frame_set_priority: Permission denied
+12-29 11:00:56.557  5547  5576 I BLASTBufferQueue: QoSAllocBuff Successful. Ret 0 
+12-29 11:00:56.573  1842  2050 I ActivityTaskManager: Displayed com.sprint.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity for user 0: +87ms
+12-29 11:00:56.853  1842  2050 I ActivityTaskManager: Displayed com.sprint/androidx.activity.ComponentActivity for user 0: +110ms
+12-29 11:00:57.400  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:00:57.422  5547  5576 I HWUI    : [setStopped] CanvasContext will be destroyed.
+12-29 11:00:57.425  5547  5547 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda13@4c93c60
+12-29 11:00:57.425  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:00:57.462  5547  5561 I com.sprint.test: vart_impl, update 67108864, state=75497472
+12-29 11:00:57.511 15031 20795 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 11:00:57.518 15031 20795 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 11:00:57.518 15031 20795 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 11:00:57.518 15031 20795 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 11:00:57.519 15031 20795 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 11:00:58.034  5547  5561 I com.sprint.test: vart_impl, update 109051904, state=109051904
+12-29 11:00:58.055  5547  5576 W BLASTBufferQueue: Unable to open /proc/vivo_rsc/frame_set_priority: Permission denied
+12-29 11:00:58.055  5547  5576 I BLASTBufferQueue: QoSAllocBuff Successful. Ret 0 
+12-29 11:00:58.072  1842  2050 I ActivityTaskManager: Displayed com.sprint.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity for user 0: +77ms
+12-29 11:00:58.293  1842  2050 I ActivityTaskManager: Displayed com.sprint/androidx.activity.ComponentActivity for user 0: +83ms
+12-29 11:00:58.580 15031 26415 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 11:00:58.607 15031 26415 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 11:00:58.608 15031 26415 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 11:00:58.608 15031 26415 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 11:00:58.608 15031 26415 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 11:00:58.845  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:00:58.858  5547  5576 I HWUI    : [setStopped] CanvasContext will be destroyed.
+12-29 11:00:58.859  5547  5547 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda13@5595f3e
+12-29 11:00:58.860  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:00:58.888  5547  5561 I com.sprint.test: vart_impl, update 67108864, state=75497472
+12-29 11:00:59.505 15031 20719 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 11:00:59.510 15031 20719 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 11:00:59.510 15031 20719 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 11:00:59.510 15031 20719 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 11:00:59.510 15031 20781 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 11:00:59.673  5547  5560 I com.sprint.test: vart_impl, update 109051904, state=109051904
+12-29 11:00:59.710  5547  5576 W BLASTBufferQueue: Unable to open /proc/vivo_rsc/frame_set_priority: Permission denied
+12-29 11:00:59.710  5547  5576 I BLASTBufferQueue: QoSAllocBuff Successful. Ret 0 
+12-29 11:00:59.730  1842  2050 I ActivityTaskManager: Displayed com.sprint.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity for user 0: +83ms
+12-29 11:00:59.844 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6679): 1 [CONTEXT service_id=168 ]
+12-29 11:00:59.845 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6680): 1 [CONTEXT service_id=168 ]
+12-29 11:00:59.993  1842  2050 I ActivityTaskManager: Displayed com.sprint/androidx.activity.ComponentActivity for user 0: +84ms
+12-29 11:01:00.525 15031 15140 I Step_LSC: 1700011300|R|I|ACTION_TIME_TICK
+12-29 11:01:00.545  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:01:00.557 15031 26416 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 11:01:00.566  5547  5576 I HWUI    : [setStopped] CanvasContext will be destroyed.
+12-29 11:01:00.575  5547  5547 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda13@352d74c
+12-29 11:01:00.575  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:01:00.583 15031 26416 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 11:01:00.583 15031 26416 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 11:01:00.583 15031 26416 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 11:01:00.584 15031 26416 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 11:01:00.592 15031  6437 E FormalHASDK: DeviceUtil==> invokeStaticFun fail
+12-29 11:01:00.592 15031  6437 E FormalHASDK: DeviceUtil==> invokeStaticFun fail
+12-29 11:01:00.592 15031  6437 E FormalHASDK: DeviceUtil==> invokeStaticFun fail
+12-29 11:01:00.592 15031  6437 E FormalHASDK: DeviceUtil==> invokeStaticFun fail
+12-29 11:01:00.592 15031  6437 W FormalHASDK: HADM==> tag: ha_default_collection not found
+12-29 11:01:00.592 15031  6437 E FormalHASDK: DeviceUtil==> invokeStaticFun fail
+12-29 11:01:00.601  5547  5561 I com.sprint.test: vart_impl, update 67108864, state=75497472
+12-29 11:01:00.613 15031  6437 I NK_PolicyService: HASDK-OnReport-2188|httpclient.excutor.ProcessPolicyNetworkService|65342|options = {"metric_policy":1}
+12-29 11:01:00.614 15031  6437 I NK_RealHttpClient: HASDK-OnReport-2188|embedded.a1|65328|request: ConnectTimeout:, ConcurrentConnectDelay:，request firstIpv6ClientConcurrentConnectDelay：httpclient: ConnectTimeout:15000, ConcurrentConnectDelay:，httpclient firstIpv6ClientConcurrentConnectDelay：
+12-29 11:01:00.615 15031  6437 I NK_OkReqTsk: HASDK-OnReport-2188|embedded.j3|65345|the request has used the okhttp! 
+12-29 11:01:00.626 15360 15360 I HAF_MemoryUtils: 1700011300|R|I|total-pss=79505, java-heap=3460, native-heap=2932, code=7568, system=54053, threads=99, importance=(125, 0), dex-mmap=(19878, 6692, 0, 0), ver=17.0.11.300
+12-29 11:01:00.626 15360 15360 I TimeEat_BlockMonitor: 1700011300|R|I|Suspected block msg:123, >>>>> Dispatching to Handler (android.app.ActivityThread$H) {f835f64} android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0@790049: 0
+12-29 11:01:00.698 15031 15041 I h:DaemonService: Background young concurrent copying GC freed 5595KB AllocSpace bytes, 16(620KB) LOS objects, 44% free, 7155KB(2152KB_48KB)/12MB, 4, itvl 14.966s, cpu 75.999ms, paused 62us,41us total 91.064ms
+12-29 11:01:00.863 15031 26413 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.huawei.health user=UserHandle{0} id=10010 tag=null key=0|com.huawei.health|10010|null|10436 : Notification(channel=channel_common_id shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|NO_CLEAR|FOREGROUND_SERVICE color=0x00000000 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 11:01:00.890 15031 26413 I Notify_NotificPush: 1700011300|R|I|com.huawei.health onNotificationPosted isMeetPushConditions?(false=filtered): true
+12-29 11:01:00.895 15031 26413 I Notify_NotificPush: 1700011300|R|I|onNotificationPosted packageMessage: com.huawei.health push msg when: 1798513260629,postTime: 1798513260632
+12-29 11:01:00.895 15031 26413 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because FLAG_NO_CLEAR,pkg=com.huawei.health
+12-29 11:01:00.895 15031 26413 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 11:01:01.185  5547  5561 I com.sprint.test: vart_impl, update 109051904, state=109051904
+12-29 11:01:01.210  5547  5576 W BLASTBufferQueue: Unable to open /proc/vivo_rsc/frame_set_priority: Permission denied
+12-29 11:01:01.210  5547  5576 I BLASTBufferQueue: QoSAllocBuff Successful. Ret 0 
+12-29 11:01:01.220  1842  2050 I ActivityTaskManager: Displayed com.sprint.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity for user 0: +81ms
+12-29 11:01:01.441  1842  2050 I ActivityTaskManager: Displayed com.sprint/androidx.activity.ComponentActivity for user 0: +85ms
+12-29 11:01:01.575 15031 20779 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 11:01:01.581 15031 20779 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 11:01:01.582 15031 20779 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 11:01:01.583 15031 20779 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 11:01:01.605 15031 20779 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 11:01:01.997  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:01:02.017  5547  5576 I HWUI    : [setStopped] CanvasContext will be destroyed.
+12-29 11:01:02.019  5547  5547 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda13@875380a
+12-29 11:01:02.020  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:01:02.041  5547  5561 I com.sprint.test: vart_impl, update 67108864, state=75497472
+12-29 11:01:02.508 15031 26418 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 11:01:02.513 15031 26418 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 11:01:02.513 15031 26418 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 11:01:02.514 15031 26418 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 11:01:02.514 15031 20795 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 11:01:02.925 10733  6517 I Nearby  : (REDACTED) is blocked device type %s, isAuto=%s, isIot=%s, isLatchsky=%s, isChinaWearable=%s, isTv=%s, isWearable=%s (supportWearOs=%s), isChromeOsDevice=%s (supportChromeOs=%s)
+12-29 11:01:02.928 10733  6518 I Nearby  : (REDACTED) is blocked device type %s, isAuto=%s, isIot=%s, isLatchsky=%s, isChinaWearable=%s, isTv=%s, isWearable=%s (supportWearOs=%s), isChromeOsDevice=%s (supportChromeOs=%s)
+12-29 11:01:03.020  5547  5576 I HWUI    : [trimMemory] TrimMemory will destroy render context, mode: 40.
+12-29 11:01:03.118  5547  5561 I com.sprint.test: vart_impl, update 109051904, state=109051904
+12-29 11:01:03.150  5547  5555 I com.sprint.test: vart_dgc, 8192KB,32MB,0.5
+12-29 11:01:03.150  5547  5555 I com.sprint.test: Background concurrent copying GC freed 4379KB AllocSpace bytes, 0(0B) LOS objects, 87% free, 3373KB(1652KB_292KB)/27MB, 2Fd, itvl 22.506s, cpu 17.034ms, paused 32us,11us total 20.954ms
+12-29 11:01:03.150  5547  5555 I com.sprint.test: vart_bigdata, last_report_time=1798513263150
+12-29 11:01:03.150  5547  5576 W BLASTBufferQueue: Unable to open /proc/vivo_rsc/frame_set_priority: Permission denied
+12-29 11:01:03.150  5547  5576 I BLASTBufferQueue: QoSAllocBuff Successful. Ret 0 
+12-29 11:01:03.151  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:01:03.156  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:01:03.156  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:01:03.156  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:01:03.156  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:01:03.156  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:01:03.156  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:01:03.156  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:01:03.157  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:01:03.157  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:01:03.157  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:01:03.157  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:01:03.157  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:01:03.157  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:01:03.206  1842  2050 I ActivityTaskManager: Displayed com.sprint.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity for user 0: +106ms
+12-29 11:01:03.361 15031  6437 I NK_InterceptorExecutor: HASDK-OnReport-2188|embedded.p2|65347|response code:200
+12-29 11:01:03.362 15031  6437 I FormalHASDK: SendTask==> send event type: maint, tag: _default_config_tag, resultCode: 200, reqID: 33abe8db3237112b9a3e02237aa28b6c
+12-29 11:01:03.385 15031 20821 I NK_Netdiag: HASDK-OnReport-2188 ->NK_netdiag_14|netdiag.tools.NetDetectAndPolicy|65348|the time count will reset!
+12-29 11:01:03.458  1842  2050 I ActivityTaskManager: Displayed com.sprint/androidx.activity.ComponentActivity for user 0: +85ms
+12-29 11:01:03.565 15031 26414 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 11:01:03.572 15031 26414 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 11:01:03.572 15031 26414 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 11:01:03.593 15031 26414 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 11:01:03.593 15031 26415 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 11:01:04.021  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:01:04.046  5547  5576 I HWUI    : [setStopped] CanvasContext will be destroyed.
+12-29 11:01:04.048  5547  5547 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda13@c44c0f8
+12-29 11:01:04.048  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:01:04.069  5547  5565 I com.sprint.test: vart_impl, update 67108864, state=75497472
+12-29 11:01:04.512 15031 26417 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 11:01:04.518 15031 26417 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 11:01:04.518 15031 26417 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 11:01:04.518 15031 26417 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 11:01:04.519 15031 26417 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 11:01:04.663  5547  5565 I com.sprint.test: vart_impl, update 109051904, state=109051904
+12-29 11:01:04.682  5547  5576 W BLASTBufferQueue: Unable to open /proc/vivo_rsc/frame_set_priority: Permission denied
+12-29 11:01:04.682  5547  5576 I BLASTBufferQueue: QoSAllocBuff Successful. Ret 0 
+12-29 11:01:04.731  1842  2050 I ActivityTaskManager: Displayed com.sprint.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity for user 0: +98ms
+12-29 11:01:04.969  1842  2050 I ActivityTaskManager: Displayed com.sprint/androidx.activity.ComponentActivity for user 0: +97ms
+12-29 11:01:05.523  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:01:05.533  5547  5576 I HWUI    : [setStopped] CanvasContext will be destroyed.
+12-29 11:01:05.533 15031 20781 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 11:01:05.535  5547  5547 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda13@ca787e7
+12-29 11:01:05.535  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:01:05.542 15031 20781 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 11:01:05.542 15031 20781 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 11:01:05.542 15031 20781 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 11:01:05.542 15031 20781 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 11:01:05.564  5547  5560 I com.sprint.test: vart_impl, update 67108864, state=75497472
+12-29 11:01:05.930  6761  7134 E u4native: [InfoLevelMessage] [INFO:not_a_file.cc(0)] GpuMainThread heartbeat, pid/tid: 6761/7134, interval/index: 30s/213, ucCoreSoImplVersion: 5.6.0.9_231120200144
+12-29 11:01:05.985  6181  6744 E u4native: [InfoLevelMessage] [INFO:not_a_file.cc(0)] BrowserIOThread heartbeat, pid/tid: 6181/6744, interval/index: 30s/213, ucCoreSoImplVersion: 5.6.0.9_231120200144
+12-29 11:01:06.083 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6681): 1 [CONTEXT service_id=168 ]
+12-29 11:01:06.084 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6682): 1 [CONTEXT service_id=168 ]
+12-29 11:01:06.158  5547  5560 I com.sprint.test: vart_impl, update 109051904, state=109051904
+12-29 11:01:06.177  5547  5576 W BLASTBufferQueue: Unable to open /proc/vivo_rsc/frame_set_priority: Permission denied
+12-29 11:01:06.177  5547  5576 I BLASTBufferQueue: QoSAllocBuff Successful. Ret 0 
+12-29 11:01:06.192  1842  2050 I ActivityTaskManager: Displayed com.sprint.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity for user 0: +72ms
+12-29 11:01:06.465  1842  2050 I ActivityTaskManager: Displayed com.sprint/androidx.activity.ComponentActivity for user 0: +123ms
+12-29 11:01:06.593 15031 26420 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 11:01:06.599 15031 26420 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 11:01:06.599 15031 26420 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 11:01:06.599 15031 26420 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 11:01:06.600 15031 26420 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 11:01:07.007  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:01:07.027  5547  5576 I HWUI    : [setStopped] CanvasContext will be destroyed.
+12-29 11:01:07.028  5547  5547 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda13@9552b1d
+12-29 11:01:07.029  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:01:07.058  5547  5560 I com.sprint.test: vart_impl, update 67108864, state=75497472
+12-29 11:01:07.360  6181  6754 E u4native: [InfoLevelMessage] [INFO:not_a_file.cc(0)] NetworkServiceThread heartbeat, pid/tid: 6181/6754, interval/index: 30s/213
+12-29 11:01:07.407  6367  6412 I roid.rimet:push: Background young concurrent copying GC freed 510KB AllocSpace bytes, 2(50MB) LOS objects, 62% free, 3640KB(1992KB_40KB)/9774KB, 4, itvl 60.653s, cpu 32.500ms, paused 64us,26us total 33.280ms
+12-29 11:01:07.422  6181  6187 I a.android.rimet: Background young concurrent copying GC freed 1109KB AllocSpace bytes, 6(50MB) LOS objects, 47% free, 26MB(6660KB_508KB)/50MB, 4Bd, itvl 60.880s, cpu 45.843ms, paused 103us,77us total 48.326ms
+12-29 11:01:07.514 15031 26413 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 11:01:07.519 15031 26413 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 11:01:07.519 15031 26413 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 11:01:07.519 15031 26413 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 11:01:07.519 15031 26413 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 11:01:07.714  5547  5560 I com.sprint.test: vart_impl, update 109051904, state=109051904
+12-29 11:01:07.738  5547  5576 W BLASTBufferQueue: Unable to open /proc/vivo_rsc/frame_set_priority: Permission denied
+12-29 11:01:07.738  5547  5576 I BLASTBufferQueue: QoSAllocBuff Successful. Ret 0 
+12-29 11:01:07.761  1842  2050 I ActivityTaskManager: Displayed com.sprint.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity for user 0: +82ms
+12-29 11:01:08.030  1842  2050 I ActivityTaskManager: Displayed com.sprint/androidx.activity.ComponentActivity for user 0: +86ms
+12-29 11:01:08.570 15031 20779 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 11:01:08.581 15031 20779 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 11:01:08.581 15031 20779 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 11:01:08.581 15031 20779 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 11:01:08.582 15031 20779 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 11:01:08.587  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:01:08.599  5547  5576 I HWUI    : [setStopped] CanvasContext will be destroyed.
+12-29 11:01:08.608  5547  5547 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda13@d792343
+12-29 11:01:08.609  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:01:08.627  5547  5561 I com.sprint.test: vart_impl, update 67108864, state=75497472
+12-29 11:01:09.229  5547  5561 I com.sprint.test: vart_impl, update 109051904, state=109051904
+12-29 11:01:09.242  5547  5576 W BLASTBufferQueue: Unable to open /proc/vivo_rsc/frame_set_priority: Permission denied
+12-29 11:01:09.242  5547  5576 I BLASTBufferQueue: QoSAllocBuff Successful. Ret 0 
+12-29 11:01:09.536  1842  2050 I ActivityTaskManager: Displayed com.sprint/androidx.activity.ComponentActivity for user 0: +114ms
+12-29 11:01:09.557 15031 20795 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 11:01:09.563 15031 20795 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 11:01:09.564 15031 20795 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 11:01:09.585 15031 20795 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 11:01:09.586 15031 20795 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 11:01:10.076  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:01:10.098  5547  5576 I HWUI    : [setStopped] CanvasContext will be destroyed.
+12-29 11:01:10.100  5547  5547 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda13@11a49d9
+12-29 11:01:10.101  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:01:10.116  5547  5560 I com.sprint.test: vart_impl, update 67108864, state=75497472
+12-29 11:01:10.518 15031 26415 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 11:01:10.522 15031 26415 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 11:01:10.523 15031 26415 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 11:01:10.523 15031 26415 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 11:01:10.523 15031 20719 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 11:01:10.688  5547  5560 I com.sprint.test: vart_impl, update 109051904, state=109051904
+12-29 11:01:10.724  5547  5576 W BLASTBufferQueue: Unable to open /proc/vivo_rsc/frame_set_priority: Permission denied
+12-29 11:01:10.724  5547  5576 I BLASTBufferQueue: QoSAllocBuff Successful. Ret 0 
+12-29 11:01:10.746  1842  2050 I ActivityTaskManager: Displayed com.sprint.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity for user 0: +77ms
+12-29 11:01:11.016  1842  2050 I ActivityTaskManager: Displayed com.sprint/androidx.activity.ComponentActivity for user 0: +123ms
+12-29 11:01:11.538 15031 26417 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 11:01:11.569  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:01:11.582  5547  5576 I HWUI    : [setStopped] CanvasContext will be destroyed.
+12-29 11:01:11.585  5547  5547 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda13@82da8b9
+12-29 11:01:11.585  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:01:11.587 15031 26417 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 11:01:11.587 15031 26417 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 11:01:11.588 15031 26417 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 11:01:11.588 15031 26416 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 11:01:11.617  5547  5560 I com.sprint.test: vart_impl, update 67108864, state=75497472
+12-29 11:01:11.921 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6683): 1 [CONTEXT service_id=168 ]
+12-29 11:01:11.922 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6684): 1 [CONTEXT service_id=168 ]
+12-29 11:01:11.922 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6685): 1 [CONTEXT service_id=168 ]
+12-29 11:01:11.922 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6687): 1 [CONTEXT service_id=168 ]
+12-29 11:01:12.012 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6688): 1 [CONTEXT service_id=168 ]
+12-29 11:01:12.071  6800  6815 I d.rimet:channel: Background young concurrent copying GC freed 258KB AllocSpace bytes, 2(50MB) LOS objects, 60% free, 3988KB(1972KB_16KB)/10064KB, 4, itvl 60.020s, cpu 35.221ms, paused 78us,24us total 44.862ms
+12-29 11:01:12.118 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6690): 1 [CONTEXT service_id=168 ]
+12-29 11:01:12.364  5547  5560 I com.sprint.test: vart_impl, update 109051904, state=109051904
+12-29 11:01:12.393  5547  5576 W BLASTBufferQueue: Unable to open /proc/vivo_rsc/frame_set_priority: Permission denied
+12-29 11:01:12.393  5547  5576 I BLASTBufferQueue: QoSAllocBuff Successful. Ret 0 
+12-29 11:01:12.417  1842  2050 I ActivityTaskManager: Displayed com.sprint.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity for user 0: +85ms
+12-29 11:01:12.617 15031 20781 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 11:01:12.638 15031 20781 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 11:01:12.638 15031 20781 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 11:01:12.638 15031 20781 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 11:01:12.638 15031 26419 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 11:01:12.680  1842  2050 I ActivityTaskManager: Displayed com.sprint/androidx.activity.ComponentActivity for user 0: +109ms
+12-29 11:01:12.852 10733  6971 I Nearby  : (REDACTED) is blocked device type %s, isAuto=%s, isIot=%s, isLatchsky=%s, isChinaWearable=%s, isTv=%s, isWearable=%s (supportWearOs=%s), isChromeOsDevice=%s (supportChromeOs=%s)
+12-29 11:01:12.859 10733  6973 I Nearby  : (REDACTED) is blocked device type %s, isAuto=%s, isIot=%s, isLatchsky=%s, isChinaWearable=%s, isTv=%s, isWearable=%s (supportWearOs=%s), isChromeOsDevice=%s (supportChromeOs=%s)
+12-29 11:01:13.138 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6691): 1 [CONTEXT service_id=168 ]
+12-29 11:01:13.225  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:01:13.242  5547  5576 I HWUI    : [setStopped] CanvasContext will be destroyed.
+12-29 11:01:13.251  5547  5547 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda13@ac6ae3f
+12-29 11:01:13.251  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:01:13.287  5547  5561 I com.sprint.test: vart_impl, update 67108864, state=75497472
+12-29 11:01:13.522 15031 26420 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 11:01:13.529 15031 26420 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 11:01:13.529 15031 26420 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 11:01:13.529 15031 26420 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 11:01:13.529 15031 20718 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 11:01:13.876  5547  5561 I com.sprint.test: vart_impl, update 109051904, state=109051904
+12-29 11:01:13.891  5547  5576 W BLASTBufferQueue: Unable to open /proc/vivo_rsc/frame_set_priority: Permission denied
+12-29 11:01:13.891  5547  5576 I BLASTBufferQueue: QoSAllocBuff Successful. Ret 0 
+12-29 11:01:13.910  1842  2050 I ActivityTaskManager: Displayed com.sprint.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity for user 0: +70ms
+12-29 11:01:14.146  1842  2050 I ActivityTaskManager: Displayed com.sprint/androidx.activity.ComponentActivity for user 0: +104ms
+12-29 11:01:14.569 15031 26413 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 11:01:14.653 15031 26413 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 11:01:14.653 15031 26413 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 11:01:14.653 15031 26413 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 11:01:14.654 15031 26413 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 11:01:14.713  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:01:14.728  5547  5576 I HWUI    : [setStopped] CanvasContext will be destroyed.
+12-29 11:01:14.730  5547  5547 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda13@a4bc135
+12-29 11:01:14.731  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:01:14.746  5547  5560 I com.sprint.test: vart_impl, update 67108864, state=75497472
+12-29 11:01:15.000 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6692): 1 [CONTEXT service_id=168 ]
+12-29 11:01:15.093 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6693): 1 [CONTEXT service_id=168 ]
+12-29 11:01:15.314  5547  5560 I com.sprint.test: vart_impl, update 109051904, state=109051904
+12-29 11:01:15.343  5547  5576 W BLASTBufferQueue: Unable to open /proc/vivo_rsc/frame_set_priority: Permission denied
+12-29 11:01:15.343  5547  5576 I BLASTBufferQueue: QoSAllocBuff Successful. Ret 0 
+12-29 11:01:15.380  1842  2050 I ActivityTaskManager: Displayed com.sprint.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity for user 0: +70ms
+12-29 11:01:15.557 15031 20779 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 11:01:15.587 15031 20779 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 11:01:15.587 15031 20779 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 11:01:15.587 15031 20779 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 11:01:15.587 15031 20779 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 11:01:15.615  1842  2050 I ActivityTaskManager: Displayed com.sprint/androidx.activity.ComponentActivity for user 0: +111ms
+12-29 11:01:16.141  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:01:16.157  5547  5576 I HWUI    : [setStopped] CanvasContext will be destroyed.
+12-29 11:01:16.159  5547  5547 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda13@be3ef1b
+12-29 11:01:16.162  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:01:16.200  5547  5565 I com.sprint.test: vart_impl, update 67108864, state=75497472
+12-29 11:01:16.514 10733 22845 I AOSP-MdnsDiscoveryManag: (REDACTED) %s
+12-29 11:01:16.514 10733 22845 I AOSP-MdnsDiscoveryManag: (REDACTED) %s
+12-29 11:01:16.514 10733 22849 I AOSP-MdnsDiscoveryManag: (REDACTED) %s
+12-29 11:01:16.514 10733 22849 I AOSP-MdnsDiscoveryManag: (REDACTED) %s
+12-29 11:01:16.514 10733 22843 I AOSP-MdnsDiscoveryManag: (REDACTED) %s
+12-29 11:01:16.515 10733 22843 I System.out: DatagramSocket p = java.net.DatagramPacket@65e3015 ipAddress = /224.0.0.251
+12-29 11:01:16.520 10733 22843 I AOSP-MdnsDiscoveryManag: (REDACTED) %s
+12-29 11:01:16.520 10733 22843 I System.out: DatagramSocket p = java.net.DatagramPacket@dff0f2a ipAddress = /ff02::fb
+12-29 11:01:16.520 10733 22843 I AOSP-MdnsDiscoveryManag: (REDACTED) %s
+12-29 11:01:16.520 10733 22843 I System.out: DatagramSocket p = java.net.DatagramPacket@b4711b ipAddress = /224.0.0.251
+12-29 11:01:16.520 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6695): 1 [CONTEXT service_id=168 ]
+12-29 11:01:16.520 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6696): 1 [CONTEXT service_id=168 ]
+12-29 11:01:16.520 10733 22843 I AOSP-MdnsDiscoveryManag: (REDACTED) %s
+12-29 11:01:16.520 10733 22843 I System.out: DatagramSocket p = java.net.DatagramPacket@d2c92b8 ipAddress = /ff02::fb
+12-29 11:01:16.521 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6697): 1 [CONTEXT service_id=168 ]
+12-29 11:01:16.521 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6698): 1 [CONTEXT service_id=168 ]
+12-29 11:01:16.522 10733 14848 I AOSP-MdnsDiscoveryManag: (REDACTED) %s
+12-29 11:01:16.522 10733 14848 I AOSP-MdnsDiscoveryManag: (REDACTED) %s
+12-29 11:01:16.529 15031 20795 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 11:01:16.535 15031 20795 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 11:01:16.535 15031 20795 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 11:01:16.535 15031 20795 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 11:01:16.536 15031 26415 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 11:01:16.955  5547  5565 I com.sprint.test: vart_impl, update 109051904, state=109051904
+12-29 11:01:16.984  5547  5576 W BLASTBufferQueue: Unable to open /proc/vivo_rsc/frame_set_priority: Permission denied
+12-29 11:01:16.984  5547  5576 I BLASTBufferQueue: QoSAllocBuff Successful. Ret 0 
+12-29 11:01:17.001  1842  2050 I ActivityTaskManager: Displayed com.sprint.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity for user 0: +80ms
+12-29 11:01:17.270  1842  2050 I ActivityTaskManager: Displayed com.sprint/androidx.activity.ComponentActivity for user 0: +110ms
+12-29 11:01:17.571 15031 20719 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 11:01:17.600 15031 20719 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 11:01:17.600 15031 20719 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 11:01:17.600 15031 20719 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 11:01:17.600 15031 26417 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 11:01:17.835  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:01:17.857  5547  5576 I HWUI    : [setStopped] CanvasContext will be destroyed.
+12-29 11:01:17.859  5547  5547 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda13@3358171
+12-29 11:01:17.859  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:01:17.886  5547  5565 I com.sprint.test: vart_impl, update 67108864, state=75497472
+12-29 11:01:18.264 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6699): 1 [CONTEXT service_id=168 ]
+12-29 11:01:18.465 15031 15132 I TimeEat_PoolMonitor: 1700011300|R|I|haf-def-1-main, state{[20, 5, 13], poolSize=13, activeCount=0, runNum=0, waitNum=(0, 0, 0)}, stage{interval=120188, cmpNum=246, avgRunTime=6, maxRunTime=155}, total{taskCmpNum=12596, avgRunTime=5, maxRunTime=6041}
+12-29 11:01:18.524 15031 26416 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 11:01:18.528 15031 26416 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 11:01:18.528 15031 26416 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 11:01:18.528 15031 26416 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 11:01:18.528 15031 26416 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 11:01:18.693 15031 15041 I h:DaemonService: Background concurrent copying GC freed 5341KB AllocSpace bytes, 23(916KB) LOS objects, 49% free, 6446KB(2048KB_48KB)/12MB, 4, itvl 17.905s, cpu 159.011ms, paused 64us,45us total 179.511ms
+12-29 11:01:18.763 15031 26419 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.sdu.didi.psnger user=UserHandle{0} id=-29909917 tag=null key=0|com.sdu.didi.psnger|-29909917|null|10442 : Notification(channel=VPushChannel_0 shortcut=null contentView=null vibrate=null sound=null tick defaults=0 flags=AUTO_CANCEL color=0x00000000 vis=PRIVATE internalType=1 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 11:01:18.812  5547  5565 I com.sprint.test: vart_impl, update 109051904, state=109051904
+12-29 11:01:18.813  5547  5576 W BLASTBufferQueue: Unable to open /proc/vivo_rsc/frame_set_priority: Permission denied
+12-29 11:01:18.813  5547  5576 I BLASTBufferQueue: QoSAllocBuff Successful. Ret 0 
+12-29 11:01:18.821 15031 26419 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.sdu.didi.psnger
+12-29 11:01:18.821 15031 26419 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.sdu.didi.psnger
+12-29 11:01:18.821 15031 26419 I Notify_NotificPush: 1700011300|R|I|com.sdu.didi.psnger onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 11:01:18.821 15031 26420 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 11:01:18.841  1842  2050 I ActivityTaskManager: Displayed com.sprint.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity for user 0: +91ms
+12-29 11:01:19.097  1842  2050 I ActivityTaskManager: Displayed com.sprint/androidx.activity.ComponentActivity for user 0: +105ms
+12-29 11:01:19.593 15031 20718 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 11:01:19.601 15031 20718 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 11:01:19.621 15031 20718 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 11:01:19.621 15031 20718 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 11:01:19.621 15031 20718 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 11:01:19.645  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:01:19.657  5547  5576 I HWUI    : [setStopped] CanvasContext will be destroyed.
+12-29 11:01:19.662  5547  5547 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda13@c2c5db7
+12-29 11:01:19.663  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:01:19.701  5547  5565 I com.sprint.test: vart_impl, update 67108864, state=75497472
+12-29 11:01:19.764 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6700): 1 [CONTEXT service_id=168 ]
+12-29 11:01:19.765 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6701): 1 [CONTEXT service_id=168 ]
+12-29 11:01:19.765 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6702): 1 [CONTEXT service_id=168 ]
+12-29 11:01:20.257  5547  5565 I com.sprint.test: vart_impl, update 109051904, state=109051904
+12-29 11:01:20.290  5547  5576 W BLASTBufferQueue: Unable to open /proc/vivo_rsc/frame_set_priority: Permission denied
+12-29 11:01:20.290  5547  5576 I BLASTBufferQueue: QoSAllocBuff Successful. Ret 0 
+12-29 11:01:20.315  1842  2050 I ActivityTaskManager: Displayed com.sprint.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity for user 0: +91ms
+12-29 11:01:20.574  1842  2050 I ActivityTaskManager: Displayed com.sprint/androidx.activity.ComponentActivity for user 0: +118ms
+12-29 11:01:20.583 15031 26418 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 11:01:20.616 15031 26418 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 11:01:20.616 15031 26418 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 11:01:20.616 15031 26418 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 11:01:20.616 15031 26414 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 11:01:21.131  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:01:21.143  5547  5576 I HWUI    : [setStopped] CanvasContext will be destroyed.
+12-29 11:01:21.150  5547  5547 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda13@d47656d
+12-29 11:01:21.151  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:01:21.191  5547  5560 I com.sprint.test: vart_impl, update 67108864, state=75497472
+12-29 11:01:21.462 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6703): 1 [CONTEXT service_id=168 ]
+12-29 11:01:21.525 15031 20779 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 11:01:21.532 15031 20779 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 11:01:21.532 15031 20779 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 11:01:21.532 15031 20779 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 11:01:21.533 15031 20779 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 11:01:22.095  5547  5560 I com.sprint.test: vart_impl, update 109051904, state=109051904
+12-29 11:01:22.115  5547  5576 W BLASTBufferQueue: Unable to open /proc/vivo_rsc/frame_set_priority: Permission denied
+12-29 11:01:22.115  5547  5576 I BLASTBufferQueue: QoSAllocBuff Successful. Ret 0 
+12-29 11:01:22.136  1842  2050 I ActivityTaskManager: Displayed com.sprint.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity for user 0: +84ms
+12-29 11:01:22.398  1842  2050 I ActivityTaskManager: Displayed com.sprint/androidx.activity.ComponentActivity for user 0: +108ms
+12-29 11:01:22.577 15031 26415 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 11:01:22.584 15031 26415 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 11:01:22.584 15031 26415 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 11:01:22.584 15031 26415 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 11:01:22.584 15031 26415 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 11:01:22.939  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:01:22.950  5547  5576 I HWUI    : [setStopped] CanvasContext will be destroyed.
+12-29 11:01:22.952  5547  5547 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda13@ac4d613
+12-29 11:01:22.953  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:01:22.978  5547  5565 I com.sprint.test: vart_impl, update 67108864, state=75497472
+12-29 11:01:23.070  6181  7833 E XcdnEngine: clean task use time:0
+12-29 11:01:23.526 15031 26417 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 11:01:23.532 15031 26417 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 11:01:23.532 15031 26417 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 11:01:23.532 15031 26417 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 11:01:23.533 15031 20781 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 11:01:23.963  5547  5576 I HWUI    : [trimMemory] TrimMemory will destroy render context, mode: 40.
+12-29 11:01:24.032 16457 16457 W InputMethodService: Window size has been changed. This may cause jankiness of resizing window: -1 -> -2
+12-29 11:01:24.184 16457 16751 W BLASTBufferQueue: Unable to open /proc/vivo_rsc/frame_set_priority: Permission denied
+12-29 11:01:24.184 16457 16751 I BLASTBufferQueue: QoSAllocBuff Successful. Ret 0 
+12-29 11:01:24.189 16457 16457 W View    : requestLayout() improperly called by com.tencent.wetype.plugin.hld.keyboard.selfdraw.S26PureNumberKeyboard{7c0d3fc VFED..C.. ......ID 0,0-1260,733 #7f09045c app:id/a3i} during layout: running second layout pass
+12-29 11:01:24.239 16457 16478 I cent.wetype:hld: Background young concurrent copying GC freed 16MB AllocSpace bytes, 200(4000KB) LOS objects, 42% free, 24MB(2832KB_1388KB)/42MB, 4, itvl 1615.754s, cpu 60.152ms, paused 182us,49us total 72.640ms
+12-29 11:01:24.239 16457 16478 W cent.wetype:hld: Reducing the number of considered missed Gc histogram windows from 161 to 100
+12-29 11:01:24.269  5547  5565 I com.sprint.test: vart_impl, update 109051904, state=109051904
+12-29 11:01:24.288  5547  5576 W BLASTBufferQueue: Unable to open /proc/vivo_rsc/frame_set_priority: Permission denied
+12-29 11:01:24.288  5547  5576 I BLASTBufferQueue: QoSAllocBuff Successful. Ret 0 
+12-29 11:01:24.315  1842  2050 I ActivityTaskManager: Displayed com.sprint.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity for user 0: +98ms
+12-29 11:01:24.518 16457 16457 W InputMethodService: Window size has been changed. This may cause jankiness of resizing window: -1 -> -2
+12-29 11:01:24.519 16457 16457 I ImeTracker: system_server:35273717: onHidden
+12-29 11:01:24.618 15031 26416 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 11:01:24.653 15031 26416 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 11:01:24.655 15031 26416 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 11:01:24.655 15031 26416 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 11:01:24.656 15031 26416 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 11:01:24.695  1842  2050 I ActivityTaskManager: Displayed com.sprint/androidx.activity.ComponentActivity for user 0: +98ms
+12-29 11:01:25.028 16457 16751 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:01:25.232  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:01:25.263  5547  5576 I HWUI    : [setStopped] CanvasContext will be destroyed.
+12-29 11:01:25.264  5547  5547 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda13@2c5a929
+12-29 11:01:25.265  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:01:25.285  5547  5565 I com.sprint.test: vart_impl, update 67108864, state=75497472
+12-29 11:01:25.527 15031 26420 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 11:01:25.532 15031 26420 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 11:01:25.532 15031 26420 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 11:01:25.532 15031 26420 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 11:01:25.533 15031 26413 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 11:01:25.578  6367  6629 W Settings: Setting adb_enabled has moved from android.provider.Settings.Secure to android.provider.Settings.Global.
+12-29 11:01:25.613  6761  6959 W Settings: Setting adb_enabled has moved from android.provider.Settings.Secure to android.provider.Settings.Global.
+12-29 11:01:26.125 16457 16457 W InputMethodService: Window size has been changed. This may cause jankiness of resizing window: -1 -> -2
+12-29 11:01:26.202 16457 16751 W BLASTBufferQueue: Unable to open /proc/vivo_rsc/frame_set_priority: Permission denied
+12-29 11:01:26.202 16457 16751 I BLASTBufferQueue: QoSAllocBuff Successful. Ret 0 
+12-29 11:01:26.267  5547  5576 I HWUI    : [trimMemory] TrimMemory will destroy render context, mode: 40.
+12-29 11:01:26.530 15031 20718 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 11:01:26.538 15031 20718 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 11:01:26.538 15031 20718 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 11:01:26.538 15031 20718 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 11:01:26.538 15031 26418 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 11:01:27.330  5547  5555 I com.sprint.test: vart_dgc,  GetCoefficient 17
+12-29 11:01:27.357  5547  5555 W com.sprint.test: Cleared Reference was only reachable from finalizer (only reported once)
+12-29 11:01:27.360  5547  5555 I com.sprint.test: CollectorTransition concurrent copying GC freed 4347KB AllocSpace bytes, 0(0B) LOS objects, 38% free, 3276KB(1652KB_464KB)/5324KB, 2Bd, itvl 24.201s, cpu 26.956ms, paused 94us,16us total 29.697ms
+12-29 11:01:27.366  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:01:27.366  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:01:27.366  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:01:27.366  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:01:27.366  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:01:27.366  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:01:27.366  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:01:27.367  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:01:27.367  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:01:27.367  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:01:27.367  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:01:27.367  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:01:27.367  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:01:27.367  5547  5576 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:01:27.546 15031 26414 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 11:01:27.553 15031 26414 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 11:01:27.553 15031 26414 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 11:01:27.554 15031 26414 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 11:01:27.554 15031 26414 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 11:01:28.548 15031 20779 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 11:01:28.553 15031 20779 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 11:01:28.554 15031 20779 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 11:01:28.554 15031 20779 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 11:01:28.554 15031 20719 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 11:01:28.693 16457 16478 I cent.wetype:hld: Background concurrent copying GC freed 18MB AllocSpace bytes, 52(2168KB) LOS objects, 50% free, 21MB(2092KB_1388KB)/42MB, 4, itvl 4.438s, cpu 85.281ms, paused 35us,41us total 87.380ms
+12-29 11:01:28.725 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6705): 1 [CONTEXT service_id=168 ]
+12-29 11:01:28.726 10733 22844 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (6706): 1 [CONTEXT service_id=168 ]
+12-29 11:01:28.970  5547  5547 I com.sprint.test: AssetManager2(0xb400007b4d025df8) locale list changing from [] to [zh-CN]
+12-29 11:01:28.976  5547  5565 I com.sprint.test: vart_impl, update 109051904, state=109051904
+12-29 11:01:29.009  5547  5576 W BLASTBufferQueue: Unable to open /proc/vivo_rsc/frame_set_priority: Permission denied
+12-29 11:01:29.009  5547  5576 I BLASTBufferQueue: QoSAllocBuff Successful. Ret 0 
+12-29 11:01:29.023  1842  2050 I ActivityTaskManager: Displayed com.sprint.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity for user 0: +89ms
+12-29 11:01:29.164 16457 16457 W InputMethodService: Window size has been changed. This may cause jankiness of resizing window: -1 -> -2
+12-29 11:01:29.166 16457 16457 I ImeTracker: system_server:40e93aef: onHidden
+12-29 11:01:29.202  4521  4521 I app_process: System.exit called, status: 0
+12-29 11:01:29.202  4521  4521 I AndroidRuntime: VM exiting with result code 0.
+12-29 11:01:29.653 15031 26415 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 11:01:29.662 15031 26415 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 11:01:29.662 15031 26415 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 11:01:29.662 15031 26415 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 11:01:29.662 15031 26415 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 11:01:29.666 16457 16457 D SelfApngView: APNG detachFromView
+12-29 11:01:29.666 16457 16457 D SelfApngView: APNG detachFromView
+12-29 11:01:29.666 16457 16457 D SelfApngView: APNG detachFromView
+12-29 11:01:29.666 16457 16457 D SelfApngView: APNG detachFromView
+12-29 11:01:29.671 16457 16751 I HWUI    : [destroy] CanvasContext will be destroyed.
+12-29 11:01:29.679 16457 16457 D ViewRootImpl: AppSizeAfterRelayout, size: Point(1260, 2674), rotation: ROTATION_0
+12-29 11:01:29.680 16457 16457 D BLASTBufferQueue: [VRI[InputMethod,type=2011]#233](f:0,a:2) destructor()
+12-29 11:01:29.680 16457 16457 D BufferQueueConsumer: [VRI[InputMethod,type=2011]#233(BLAST Consumer)233](id:4049000000e9,api:0,p:-1,c:16457) disconnect

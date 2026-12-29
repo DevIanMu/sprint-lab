@@ -1,0 +1,392 @@
+--------- beginning of main
+12-29 09:46:39.237 10733  8080 I AOSP-MdnsDiscoveryManag: (REDACTED) %s
+12-29 09:46:39.238 10733  8080 I AOSP-MdnsDiscoveryManag: (REDACTED) %s
+12-29 09:46:39.238 10733  8078 I AOSP-MdnsDiscoveryManag: (REDACTED) %s
+12-29 09:46:39.238 10733  8078 I System.out: DatagramSocket p = java.net.DatagramPacket@cca6d04 ipAddress = /224.0.0.251
+12-29 09:46:39.240 10733 14848 I AOSP-MdnsDiscoveryManag: (REDACTED) %s
+12-29 09:46:39.240 10733  8078 I AOSP-MdnsDiscoveryManag: (REDACTED) %s
+12-29 09:46:39.240 10733  8079 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (791): 1 [CONTEXT service_id=168 ]
+12-29 09:46:39.241 10733  8078 I System.out: DatagramSocket p = java.net.DatagramPacket@47fd2ed ipAddress = /ff02::fb
+12-29 09:46:39.242 10733  8079 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (792): 1 [CONTEXT service_id=168 ]
+12-29 09:46:39.306 10733  8079 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (793): 1 [CONTEXT service_id=168 ]
+12-29 09:46:39.311 10733  8079 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (794): 1 [CONTEXT service_id=168 ]
+12-29 09:46:39.360 15031  8054 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 09:46:39.364 15031  8054 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 09:46:39.364 15031  8054 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 09:46:39.365 15031  8054 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 09:46:39.365 15031  8099 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 09:46:40.372 15031  8138 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 09:46:40.382 15031  8138 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 09:46:40.382 15031  8138 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 09:46:40.383 15031  8138 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 09:46:40.383 15031  8106 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 09:46:40.727 15360 15360 I R_MusicController: 1700011300|R|I|getMusicInfo getPlaybackState().getState: 3
+12-29 09:46:40.728 15360 15360 I DEVMGR_SwitchLocalStorageUtil: 1700011300|R|I|getSwitchSettingFromDb switchKey = music_control_status
+12-29 09:46:40.729 15360 15360 I DEVMGR_SwitchLocalStorageUtil: 1700011300|R|I|getSwitchSettingFromDb switchSetting = t***
+12-29 09:46:40.729 15360 15360 I R_MusicControlManager: 1700011300|R|I|sendMusicInfo musicInfo:MusicInfo{mSingerName=过度依赖 — step.jad依加​, Karencici, mSongName=You 想依赖着你的保护, mPlayState=3, mMaxVolume=150, mCurrentVolume=37}
+12-29 09:46:40.730 15360 15521 I DEVMGR_DevicesManagement: 1700011300|R|I|sendCommand command socketChannel: 0 serviceId: 37 commandId: 2
+12-29 09:46:40.730 15360 15360 I R_MusicController: 1700011300|R|I|onPlaybackStateChanged state :PlaybackState {state=PLAYING(3), position=79291, buffered position=0, speed=1.0, updated=1057938448, actions=822, custom actions=[], active item id=-1, error=null},last state :3
+12-29 09:46:40.730 15360 15360 I R_MusicController: 1700011300|R|I|lastState :3,stateCode :3
+12-29 09:46:40.814 15360  8213 I DEVMGR_PhoneService-LayerDataOrder: 1700011300|R|I|response sid: 37 cid: 2 deviceStateAidlCallback is empty: false
+12-29 09:46:41.370 15031  8053 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 09:46:41.382 15031  8053 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 09:46:41.382 15031  8053 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 09:46:41.382 15031  8053 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 09:46:41.383 15031  8054 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 09:46:42.360 15031  8099 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 09:46:42.369 15031  8099 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 09:46:42.369 15031  8099 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 09:46:42.369 15031  8099 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 09:46:42.370 15031  8138 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 09:46:43.372 15031  8106 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 09:46:43.382 15031  8106 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 09:46:43.382 15031  8106 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 09:46:43.383 15031  8106 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 09:46:43.383 15031  8106 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 09:46:43.635 10733  8079 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (795): 1 [CONTEXT service_id=168 ]
+12-29 09:46:43.881 15360 15360 I R_MusicController: 1700011300|R|I|getMusicInfo getPlaybackState().getState: 3
+12-29 09:46:43.893 15360 15360 I DEVMGR_SwitchLocalStorageUtil: 1700011300|R|I|getSwitchSettingFromDb switchKey = music_control_status
+12-29 09:46:43.894 15360 15360 I DEVMGR_SwitchLocalStorageUtil: 1700011300|R|I|getSwitchSettingFromDb switchSetting = t***
+12-29 09:46:43.894 15360 15360 I R_MusicControlManager: 1700011300|R|I|sendMusicInfo musicInfo:MusicInfo{mSingerName=过度依赖 — step.jad依加​, Karencici, mSongName=为什么受伤的我忍不住想到你, mPlayState=3, mMaxVolume=150, mCurrentVolume=37}
+12-29 09:46:43.895 15360 15360 I R_MusicController: 1700011300|R|I|onPlaybackStateChanged state :PlaybackState {state=PLAYING(3), position=82460, buffered position=0, speed=1.0, updated=1057941611, actions=822, custom actions=[], active item id=-1, error=null},last state :3
+12-29 09:46:43.895 15360 15521 I DEVMGR_DevicesManagement: 1700011300|R|I|sendCommand command socketChannel: 0 serviceId: 37 commandId: 2
+12-29 09:46:43.895 15360 15360 I R_MusicController: 1700011300|R|I|lastState :3,stateCode :3
+12-29 09:46:44.063 15360  8204 I DEVMGR_PhoneService-LayerDataOrder: 1700011300|R|I|response sid: 37 cid: 2 deviceStateAidlCallback is empty: false
+12-29 09:46:44.369 15031  8054 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 09:46:44.378 15031  8054 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 09:46:44.378 15031  8054 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 09:46:44.378 15031  8054 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 09:46:44.379 15031  8099 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 09:46:45.369 15031  8138 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 09:46:45.377 15031  8138 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 09:46:45.377 15031  8138 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 09:46:45.378 15031  8138 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 09:46:45.378 15031  8053 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 09:46:45.569 10733  8079 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (796): 1 [CONTEXT service_id=168 ]
+12-29 09:46:45.658 10733  8079 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (797): 1 [CONTEXT service_id=168 ]
+12-29 09:46:46.375 15031  8106 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 09:46:46.381 15031  8106 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 09:46:46.381 15031  8106 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 09:46:46.381 15031  8106 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 09:46:46.382 15031  8054 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 09:46:46.514 15031 15132 E HAF_ProcessKillRecord: 1700011300|R|E|cleanExpired: 604800000
+12-29 09:46:46.604 10733  8079 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (798): 1 [CONTEXT service_id=168 ]
+12-29 09:46:46.951 15360 15479 D com.huawei.agc.apms: Collector: sending [0] AppStart events.
+12-29 09:46:46.952 15360 15479 D com.huawei.agc.apms: Collector: sending [0] ActivityLoad events.
+12-29 09:46:46.953 15360 15479 D com.huawei.agc.apms: Collector: sending [0] ActivityRender events.
+12-29 09:46:46.954 15360 15479 D com.huawei.agc.apms: Collector: sending [0] Http events.
+12-29 09:46:46.955 15360 15479 D com.huawei.agc.apms: Collector: sending [0] WebViewLoad events.
+12-29 09:46:46.955 15360 15479 D com.huawei.agc.apms: Collector: sending [0] WebViewError events.
+12-29 09:46:46.955 15360 15479 D com.huawei.agc.apms: Collector: sending [0] FpsDrop events.
+12-29 09:46:46.959 15360 15479 D com.huawei.agc.apms: Creating a new Non sampled Session: ab4f6b5971884c46a64ae424e8ed0cf7
+12-29 09:46:46.960 15360 15479 D com.huawei.agc.apms: tick took 11ms.
+12-29 09:46:47.258 15360 15426 E HAF_ProcessKillRecord: 1700011300|R|E|cleanExpired: 604800000
+12-29 09:46:47.329 15031 15086 D LogUtil_LogConfig: getLogFile(): logFilePath = /data/user/0/com.huawei.health/files/com.huawei.health/com.huawei.health_DaemonService/
+12-29 09:46:47.387 15031  8099 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 09:46:47.395 15031  8099 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 09:46:47.395 15031  8099 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 09:46:47.395 15031  8099 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 09:46:47.396 15031  8138 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 09:46:48.381 15031  8053 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 09:46:48.388 15031  8053 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 09:46:48.388 15031  8053 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 09:46:48.388 15031  8053 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 09:46:48.389 15031  8053 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 09:46:48.668 15360 15360 I R_MusicController: 1700011300|R|I|getMusicInfo getPlaybackState().getState: 3
+12-29 09:46:48.670 15360 15360 I DEVMGR_SwitchLocalStorageUtil: 1700011300|R|I|getSwitchSettingFromDb switchKey = music_control_status
+12-29 09:46:48.670 15360 15360 I DEVMGR_SwitchLocalStorageUtil: 1700011300|R|I|getSwitchSettingFromDb switchSetting = t***
+12-29 09:46:48.671 15360 15360 I R_MusicControlManager: 1700011300|R|I|sendMusicInfo musicInfo:MusicInfo{mSingerName=过度依赖 — step.jad依加​, Karencici, mSongName=舍不得你走, mPlayState=3, mMaxVolume=150, mCurrentVolume=37}
+12-29 09:46:48.672 15360 15360 I R_MusicController: 1700011300|R|I|onPlaybackStateChanged state :PlaybackState {state=PLAYING(3), position=87234, buffered position=0, speed=1.0, updated=1057946400, actions=822, custom actions=[], active item id=-1, error=null},last state :3
+12-29 09:46:48.672 15360 15360 I R_MusicController: 1700011300|R|I|lastState :3,stateCode :3
+12-29 09:46:48.673 15360 15521 I DEVMGR_DevicesManagement: 1700011300|R|I|sendCommand command socketChannel: 0 serviceId: 37 commandId: 2
+12-29 09:46:48.687 15360 15360 I R_MusicController: 1700011300|R|I|getMusicInfo getPlaybackState().getState: 3
+12-29 09:46:48.689 15360 15360 I DEVMGR_SwitchLocalStorageUtil: 1700011300|R|I|getSwitchSettingFromDb switchKey = music_control_status
+12-29 09:46:48.690 15360 15360 I DEVMGR_SwitchLocalStorageUtil: 1700011300|R|I|getSwitchSettingFromDb switchSetting = t***
+12-29 09:46:48.690 15360 15360 I R_MusicControlManager: 1700011300|R|I|sendMusicInfo musicInfo:MusicInfo{mSingerName=过度依赖 — step.jad依加​, Karencici, mSongName=为什么受伤的我忍不住想到你, mPlayState=3, mMaxVolume=150, mCurrentVolume=37}
+12-29 09:46:48.690 15360 15521 I DEVMGR_DevicesManagement: 1700011300|R|I|sendCommand command socketChannel: 0 serviceId: 37 commandId: 2
+12-29 09:46:48.691 15360 15360 I R_MusicController: 1700011300|R|I|onPlaybackStateChanged state :PlaybackState {state=PLAYING(3), position=87246, buffered position=0, speed=1.0, updated=1057946418, actions=822, custom actions=[], active item id=-1, error=null},last state :3
+12-29 09:46:48.691 15360 15360 I R_MusicController: 1700011300|R|I|lastState :3,stateCode :3
+12-29 09:46:48.702 15360 15360 I R_MusicController: 1700011300|R|I|getMusicInfo getPlaybackState().getState: 3
+12-29 09:46:48.702 15360 15360 I DEVMGR_SwitchLocalStorageUtil: 1700011300|R|I|getSwitchSettingFromDb switchKey = music_control_status
+12-29 09:46:48.702 15360 15360 I DEVMGR_SwitchLocalStorageUtil: 1700011300|R|I|getSwitchSettingFromDb switchSetting = t***
+12-29 09:46:48.702 15360 15360 I R_MusicControlManager: 1700011300|R|I|sendMusicInfo musicInfo:MusicInfo{mSingerName=过度依赖 — step.jad依加​, Karencici, mSongName=舍不得你走, mPlayState=3, mMaxVolume=150, mCurrentVolume=37}
+12-29 09:46:48.702 15360 15521 I DEVMGR_DevicesManagement: 1700011300|R|I|sendCommand command socketChannel: 0 serviceId: 37 commandId: 2
+12-29 09:46:48.703 15360 15360 I R_MusicController: 1700011300|R|I|onPlaybackStateChanged state :PlaybackState {state=PLAYING(3), position=87273, buffered position=0, speed=1.0, updated=1057946445, actions=822, custom actions=[], active item id=-1, error=null},last state :3
+12-29 09:46:48.703 15360 15360 I R_MusicController: 1700011300|R|I|lastState :3,stateCode :3
+12-29 09:46:48.712  9076  9084 I .musicwidgetmix: NativeAlloc concurrent copying GC freed 529KB AllocSpace bytes, 0(0B) LOS objects, 66% free, 3050KB(1864KB_12KB)/9194KB, 2, itvl 17.949s, cpu 11.771ms, paused 21us,10us total 11.964ms
+12-29 09:46:48.797 15360  8238 I DEVMGR_PhoneService-LayerDataOrder: 1700011300|R|I|response sid: 37 cid: 2 deviceStateAidlCallback is empty: false
+12-29 09:46:48.801 15360  8220 I DEVMGR_PhoneService-LayerDataOrder: 1700011300|R|I|response sid: 37 cid: 2 deviceStateAidlCallback is empty: false
+12-29 09:46:48.829 15360  8625 I DEVMGR_PhoneService-LayerDataOrder: 1700011300|R|I|response sid: 37 cid: 2 deviceStateAidlCallback is empty: false
+12-29 09:46:48.853 15360 15388 I th:PhoneService: NativeAlloc concurrent copying GC freed 899KB AllocSpace bytes, 2(44KB) LOS objects, 49% free, 8702KB(2156KB_736KB)/16MB, 4, itvl 22.343s, cpu 151.501ms, paused 61us,38us total 167.829ms
+12-29 09:46:49.375 15031  8054 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 09:46:49.383 15031  8054 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 09:46:49.383 15031  8054 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 09:46:49.383 15031  8054 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 09:46:49.384 15031  8099 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 09:46:49.452 15031 15041 I h:DaemonService: Background young concurrent copying GC freed 4961KB AllocSpace bytes, 24(660KB) LOS objects, 46% free, 7026KB(2048KB_48KB)/12MB, 4, itvl 21.032s, cpu 71.031ms, paused 67us,48us total 75.117ms
+12-29 09:46:49.576 10733  8079 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (799): 1 [CONTEXT service_id=168 ]
+12-29 09:46:50.159 15360 15360 I R_MusicController: 1700011300|R|I|getMusicInfo getPlaybackState().getState: 3
+12-29 09:46:50.160 15360 15360 I DEVMGR_SwitchLocalStorageUtil: 1700011300|R|I|getSwitchSettingFromDb switchKey = music_control_status
+12-29 09:46:50.161 15360 15360 I DEVMGR_SwitchLocalStorageUtil: 1700011300|R|I|getSwitchSettingFromDb switchSetting = t***
+12-29 09:46:50.161 15360 15360 I R_MusicControlManager: 1700011300|R|I|sendMusicInfo musicInfo:MusicInfo{mSingerName=过度依赖 — step.jad依加​, Karencici, mSongName=You know I be needing you the most baby, mPlayState=3, mMaxVolume=150, mCurrentVolume=37}
+12-29 09:46:50.161 15360 15360 I R_MusicController: 1700011300|R|I|onPlaybackStateChanged state :PlaybackState {state=PLAYING(3), position=88737, buffered position=0, speed=1.0, updated=1057947887, actions=822, custom actions=[], active item id=-1, error=null},last state :3
+12-29 09:46:50.161 15360 15360 I R_MusicController: 1700011300|R|I|lastState :3,stateCode :3
+12-29 09:46:50.161 15360 15521 I DEVMGR_DevicesManagement: 1700011300|R|I|sendCommand command socketChannel: 0 serviceId: 37 commandId: 2
+12-29 09:46:50.222 15360  6588 I DEVMGR_PhoneService-LayerDataOrder: 1700011300|R|I|response sid: 37 cid: 2 deviceStateAidlCallback is empty: false
+12-29 09:46:50.379 15031  8138 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 09:46:50.389 15031  8138 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 09:46:50.390 15031  8138 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 09:46:50.390 15031  8138 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 09:46:50.390 15031  8106 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 09:46:51.381 15031  8053 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 09:46:51.390 15031  8053 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 09:46:51.390 15031  8053 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 09:46:51.391 15031  8053 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 09:46:51.391 15031  8054 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 09:46:51.927 10733  8079 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (800): 1 [CONTEXT service_id=168 ]
+12-29 09:46:51.929 10733  8079 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (801): 1 [CONTEXT service_id=168 ]
+12-29 09:46:52.182 15031 15132 I TimeEat_PoolMonitor: 1700011300|R|I|haf-def-1-main, state{[20, 5, 9], poolSize=5, activeCount=0, runNum=0, waitNum=(0, 0, 0)}, stage{interval=120192, cmpNum=248, avgRunTime=4, maxRunTime=54}, total{taskCmpNum=3993, avgRunTime=7, maxRunTime=6041}
+12-29 09:46:52.377 15031  8099 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 09:46:52.381 15031  8099 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 09:46:52.381 15031  8099 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 09:46:52.381 15031  8099 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 09:46:52.382 15031  8138 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 09:46:52.442 16457 16457 V InputMethod: startInput(): editor=android.view.inputmethod.EditorInfo@bc7445e
+12-29 09:46:52.442 16457 16457 V InputMethodService: CALL: doFinishInput
+12-29 09:46:52.442 16457 16457 D InlineSuggestionSessionController: notifyOnFinishInput
+12-29 09:46:52.442 16457 16457 V InputMethodService: CALL: onFinishInput
+12-29 09:46:52.443 16457 16457 V InputMethodService: finishStylusHandwriting()
+12-29 09:46:52.443 16457 16457 D InlineSuggestionSessionController: notifyOnStartInput: com.sprint, 0
+12-29 09:46:52.443 16457 16457 V InputMethodService: CALL: onStartInput
+12-29 09:46:53.383 15031  8106 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 09:46:53.392 15031  8106 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 09:46:53.393 15031  8106 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 09:46:53.393 15031  8106 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 09:46:53.394 15031  8053 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 09:46:53.770 15360 15360 I R_MusicController: 1700011300|R|I|getMusicInfo getPlaybackState().getState: 3
+12-29 09:46:53.771 15360 15360 I DEVMGR_SwitchLocalStorageUtil: 1700011300|R|I|getSwitchSettingFromDb switchKey = music_control_status
+12-29 09:46:53.771 15360 15360 I DEVMGR_SwitchLocalStorageUtil: 1700011300|R|I|getSwitchSettingFromDb switchSetting = t***
+12-29 09:46:53.772 15360 15360 I R_MusicControlManager: 1700011300|R|I|sendMusicInfo musicInfo:MusicInfo{mSingerName=过度依赖 — step.jad依加​, Karencici, mSongName=希望你能够明白, mPlayState=3, mMaxVolume=150, mCurrentVolume=37}
+12-29 09:46:53.772 15360 15521 I DEVMGR_DevicesManagement: 1700011300|R|I|sendCommand command socketChannel: 0 serviceId: 37 commandId: 2
+12-29 09:46:53.772 15360 15360 I R_MusicController: 1700011300|R|I|onPlaybackStateChanged state :PlaybackState {state=PLAYING(3), position=92349, buffered position=0, speed=1.0, updated=1057951503, actions=822, custom actions=[], active item id=-1, error=null},last state :3
+12-29 09:46:53.772 15360 15360 I R_MusicController: 1700011300|R|I|lastState :3,stateCode :3
+12-29 09:46:53.873 15360  8238 I DEVMGR_PhoneService-LayerDataOrder: 1700011300|R|I|response sid: 37 cid: 2 deviceStateAidlCallback is empty: false
+12-29 09:46:54.312 10733 10733 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS xflg=0x4 pkg=com.google.android.gms }
+12-29 09:46:54.318 30255 30260 I com.tencent.mm: Background young concurrent copying GC freed 17MB AllocSpace bytes, 62(1196KB) LOS objects, 16% free, 91MB(8736KB_2884KB)/110MB, 9Bd, itvl 324.550s, cpu 289.360ms, paused 179us,111us total 319.567ms
+12-29 09:46:54.356 15031  8054 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 09:46:54.361 15031  8054 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 09:46:54.361 15031  8054 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 09:46:54.361 15031  8054 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 09:46:54.361 15031  8099 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 09:46:54.978  9325 10091 I Process : Sending signal. PID: 9325 SIG: 9
+12-29 09:46:55.376 15031  8138 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 09:46:55.384 15031  8138 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 09:46:55.385 15031  8138 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 09:46:55.385 15031  8138 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 09:46:55.385 15031  8138 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 09:46:55.706 10733  8079 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (802): 1 [CONTEXT service_id=168 ]
+12-29 09:46:56.384 15031  8053 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 09:46:56.393 15031  8053 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 09:46:56.394 15031  8053 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 09:46:56.394 15031  8053 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 09:46:56.396 15031  8054 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 09:46:57.239  6181  6187 I a.android.rimet: Background young concurrent copying GC freed 905KB AllocSpace bytes, 6(50MB) LOS objects, 47% free, 26MB(6660KB_508KB)/50MB, 4Bd, itvl 60.057s, cpu 50.213ms, paused 135us,114us total 52.495ms
+12-29 09:46:57.384 15031  8099 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 09:46:57.394 15031  8099 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 09:46:57.395 15031  8099 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 09:46:57.395 15031  8099 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 09:46:57.396 15031  8106 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 09:46:58.106  6181  6744 E u4native: [InfoLevelMessage] [INFO:not_a_file.cc(0)] BrowserIOThread heartbeat, pid/tid: 6181/6744, interval/index: 30s/65, ucCoreSoImplVersion: 5.6.0.9_231120200144
+12-29 09:46:58.137  6181  6754 E u4native: [InfoLevelMessage] [INFO:not_a_file.cc(0)] NetworkServiceThread heartbeat, pid/tid: 6181/6754, interval/index: 30s/65
+12-29 09:46:58.389 15031  8138 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 09:46:58.400 15031  8138 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 09:46:58.400 15031  8138 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 09:46:58.400 15031  8138 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 09:46:58.401 15031  8053 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 09:46:58.408 15031 11250 E FormalHASDK: DeviceUtil==> invokeStaticFun fail
+12-29 09:46:58.408 15031 11250 E FormalHASDK: DeviceUtil==> invokeStaticFun fail
+12-29 09:46:58.408 15031 11250 E FormalHASDK: DeviceUtil==> invokeStaticFun fail
+12-29 09:46:58.408 15031 11250 E FormalHASDK: DeviceUtil==> invokeStaticFun fail
+12-29 09:46:58.408 15031 11250 W FormalHASDK: HADM==> tag: ha_default_collection not found
+12-29 09:46:58.408 15031 11250 E FormalHASDK: DeviceUtil==> invokeStaticFun fail
+12-29 09:46:58.416 15031 11250 I NK_PolicyService: HASDK-OnReport-254|httpclient.excutor.ProcessPolicyNetworkService|65342|options = {"metric_policy":1}
+12-29 09:46:58.417 15031 11250 I NK_RealHttpClient: HASDK-OnReport-254|embedded.a1|65328|request: ConnectTimeout:, ConcurrentConnectDelay:，request firstIpv6ClientConcurrentConnectDelay：httpclient: ConnectTimeout:15000, ConcurrentConnectDelay:，httpclient firstIpv6ClientConcurrentConnectDelay：
+12-29 09:46:58.418 15031 11250 I NK_OkReqTsk: HASDK-OnReport-254|embedded.j3|65345|the request has used the okhttp! 
+12-29 09:46:58.592 15031 11250 I NK_InterceptorExecutor: HASDK-OnReport-254|embedded.p2|65347|response code:200
+12-29 09:46:58.592 15031  8180 I NK_Netdiag: HASDK-OnReport-254 ->NK_netdiag_11|netdiag.tools.NetDetectAndPolicy|65348|the time count will reset!
+12-29 09:46:58.593 15031 11250 I FormalHASDK: SendTask==> send event type: maint, tag: _default_config_tag, resultCode: 200, reqID: 68b4ef719285c9003fc3cff278263819
+12-29 09:46:58.885 10733  8079 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (803): 1 [CONTEXT service_id=168 ]
+12-29 09:46:58.887 10733  8079 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (804): 1 [CONTEXT service_id=168 ]
+12-29 09:46:58.952  6367  6412 I roid.rimet:push: Background young concurrent copying GC freed 244KB AllocSpace bytes, 2(50MB) LOS objects, 62% free, 3650KB(1992KB_40KB)/9788KB, 4, itvl 60.059s, cpu 33.584ms, paused 103us,37us total 35.018ms
+12-29 09:46:59.241 10733  8080 I AOSP-MdnsDiscoveryManag: (REDACTED) %s
+12-29 09:46:59.242 10733  8080 I AOSP-MdnsDiscoveryManag: (REDACTED) %s
+12-29 09:46:59.243 10733  8078 I AOSP-MdnsDiscoveryManag: (REDACTED) %s
+12-29 09:46:59.244 10733  8078 I System.out: DatagramSocket p = java.net.DatagramPacket@a0589c ipAddress = /224.0.0.251
+12-29 09:46:59.245 10733 14848 I AOSP-MdnsDiscoveryManag: (REDACTED) %s
+12-29 09:46:59.249 10733  8079 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (805): 1 [CONTEXT service_id=168 ]
+12-29 09:46:59.250 10733  8078 I AOSP-MdnsDiscoveryManag: (REDACTED) %s
+12-29 09:46:59.251 10733  8078 I System.out: DatagramSocket p = java.net.DatagramPacket@3ed72a5 ipAddress = /ff02::fb
+12-29 09:46:59.253 10733  8079 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (806): 1 [CONTEXT service_id=168 ]
+12-29 09:46:59.282 15360 15360 I R_MusicController: 1700011300|R|I|getMusicInfo getPlaybackState().getState: 3
+12-29 09:46:59.282 15360 15360 I DEVMGR_SwitchLocalStorageUtil: 1700011300|R|I|getSwitchSettingFromDb switchKey = music_control_status
+12-29 09:46:59.282 15360 15360 I DEVMGR_SwitchLocalStorageUtil: 1700011300|R|I|getSwitchSettingFromDb switchSetting = t***
+12-29 09:46:59.283 15360 15360 I R_MusicControlManager: 1700011300|R|I|sendMusicInfo musicInfo:MusicInfo{mSingerName=过度依赖 — step.jad依加​, Karencici, mSongName=我的心 太过依赖, mPlayState=3, mMaxVolume=150, mCurrentVolume=37}
+12-29 09:46:59.283 15360 15360 I R_MusicController: 1700011300|R|I|onPlaybackStateChanged state :PlaybackState {state=PLAYING(3), position=97868, buffered position=0, speed=1.0, updated=1057957021, actions=822, custom actions=[], active item id=-1, error=null},last state :3
+12-29 09:46:59.283 15360 15521 I DEVMGR_DevicesManagement: 1700011300|R|I|sendCommand command socketChannel: 0 serviceId: 37 commandId: 2
+12-29 09:46:59.283 15360 15360 I R_MusicController: 1700011300|R|I|lastState :3,stateCode :3
+12-29 09:46:59.373  6761  7134 E u4native: [InfoLevelMessage] [INFO:not_a_file.cc(0)] GpuMainThread heartbeat, pid/tid: 6761/7134, interval/index: 30s/65, ucCoreSoImplVersion: 5.6.0.9_231120200144
+12-29 09:46:59.379 15031  8054 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 09:46:59.386 15031  8054 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 09:46:59.386 15031  8054 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 09:46:59.386 15031  8054 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 09:46:59.386 15031  8099 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 09:46:59.553 15360  8220 I DEVMGR_PhoneService-LayerDataOrder: 1700011300|R|I|response sid: 37 cid: 2 deviceStateAidlCallback is empty: false
+12-29 09:46:59.830  6367  6367 W CrashSDKBkgdHan: type=1400 audit(0.0:78060683): avc:  denied  { read } for  name="loadavg" dev="proc" ino=4026532089 scontext=u:r:untrusted_app_27:s0:c254,c256,c512,c768 tcontext=u:object_r:proc_loadavg:s0 tclass=file permissive=0 app=com.alibaba.android.rimet
+12-29 09:47:00.388 15031  8106 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 09:47:00.396 15031  8106 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 09:47:00.396 15031  8106 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 09:47:00.396 15031  8106 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 09:47:00.397 15031  8138 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 09:47:00.481 15360 15426 I TimeEat_PoolMonitor: 1700011300|R|I|haf-def-1-main, state{[20, 5, 12], poolSize=0, activeCount=0, runNum=0, waitNum=(0, 0, 0)}, stage{interval=120204, cmpNum=3, avgRunTime=3, maxRunTime=5}, total{taskCmpNum=458, avgRunTime=28, maxRunTime=3014}
+12-29 09:47:00.506 15031 15140 I Step_LSC: 1700011300|R|I|ACTION_TIME_TICK
+12-29 09:47:00.575 15360 15360 I HAF_MemoryUtils: 1700011300|R|I|total-pss=78705, java-heap=3124, native-heap=3176, code=3124, system=33817, threads=104, importance=(125, 0), dex-mmap=(7989, 3000, 0, 0), ver=17.0.11.300
+12-29 09:47:00.818 15031  8053 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.huawei.health user=UserHandle{0} id=10010 tag=null key=0|com.huawei.health|10010|null|10436 : Notification(channel=channel_common_id shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|NO_CLEAR|FOREGROUND_SERVICE color=0x00000000 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 09:47:00.826 15031  8053 I Notify_NotificPush: 1700011300|R|I|com.huawei.health onNotificationPosted isMeetPushConditions?(false=filtered): true
+12-29 09:47:00.833 15031  8053 I Notify_NotificPush: 1700011300|R|I|onNotificationPosted packageMessage: com.huawei.health push msg when: 1798508820578,postTime: 1798508820584
+12-29 09:47:00.834 15031  8053 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because FLAG_NO_CLEAR,pkg=com.huawei.health
+12-29 09:47:00.834 15031  8053 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 09:47:01.001  6800  6815 I d.rimet:channel: Background young concurrent copying GC freed 242KB AllocSpace bytes, 2(50MB) LOS objects, 59% free, 4100KB(1972KB_16KB)/10225KB, 4, itvl 60.063s, cpu 31.206ms, paused 75us,33us total 32.723ms
+12-29 09:47:01.388 15031  8099 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 09:47:01.398 15031  8099 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 09:47:01.398 15031  8099 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 09:47:01.398 15031  8099 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 09:47:01.398 15031  8099 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 09:47:01.563 15031 15041 I h:DaemonService: Background concurrent copying GC freed 5947KB AllocSpace bytes, 16(488KB) LOS objects, 49% free, 6503KB(2048KB_48KB)/12MB, 4, itvl 12.021s, cpu 151.185ms, paused 103us,125us total 164.604ms
+12-29 09:47:02.390 15031  8138 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 09:47:02.398 15031  8138 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 09:47:02.398 15031  8138 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 09:47:02.398 15031  8138 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 09:47:02.398 15031  8138 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 09:47:02.984 10733  8079 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (807): 1 [CONTEXT service_id=168 ]
+12-29 09:47:03.092 10733  8079 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (808): 1 [CONTEXT service_id=168 ]
+12-29 09:47:03.392 15031  8053 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 09:47:03.399 15031  8053 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 09:47:03.400 15031  8053 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 09:47:03.400 15031  8053 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 09:47:03.400 15031  8106 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 09:47:03.747 15360 15360 I R_MusicController: 1700011300|R|I|getMusicInfo getPlaybackState().getState: 3
+12-29 09:47:03.749 15360 15360 I DEVMGR_SwitchLocalStorageUtil: 1700011300|R|I|getSwitchSettingFromDb switchKey = music_control_status
+12-29 09:47:03.749 15360 15360 I DEVMGR_SwitchLocalStorageUtil: 1700011300|R|I|getSwitchSettingFromDb switchSetting = t***
+12-29 09:47:03.749 15360 15360 I R_MusicControlManager: 1700011300|R|I|sendMusicInfo musicInfo:MusicInfo{mSingerName=过度依赖 — step.jad依加​, Karencici, mSongName=你的出现很意外, mPlayState=3, mMaxVolume=150, mCurrentVolume=37}
+12-29 09:47:03.751 15360 15360 I R_MusicController: 1700011300|R|I|onPlaybackStateChanged state :PlaybackState {state=PLAYING(3), position=102332, buffered position=0, speed=1.0, updated=1057961479, actions=822, custom actions=[], active item id=-1, error=null},last state :3
+12-29 09:47:03.751 15360 15360 I R_MusicController: 1700011300|R|I|lastState :3,stateCode :3
+12-29 09:47:03.751 15360 15521 I DEVMGR_DevicesManagement: 1700011300|R|I|sendCommand command socketChannel: 0 serviceId: 37 commandId: 2
+12-29 09:47:03.816 15360  8625 I DEVMGR_PhoneService-LayerDataOrder: 1700011300|R|I|response sid: 37 cid: 2 deviceStateAidlCallback is empty: false
+12-29 09:47:04.382 15031  8099 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 09:47:04.389 15031  8099 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 09:47:04.389 15031  8099 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 09:47:04.389 15031  8099 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 09:47:04.389 15031  8054 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 09:47:05.394 15031  8138 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 09:47:05.402 15031  8138 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 09:47:05.402 15031  8138 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 09:47:05.402 15031  8138 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 09:47:05.402 15031  8053 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 09:47:05.617 15360 15415 D LogUtil_LogConfig: getLogFile(): logFilePath = /data/user/0/com.huawei.health/files/com.huawei.health/com.huawei.health_PhoneService/
+12-29 09:47:05.619 15360 15415 D LogUtil_LogConfig: acquireMaxLogFileLengthContainsOffset describe: com.huawei.health:PhoneService result:10485760
+12-29 09:47:05.747 10733  8079 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (809): 1 [CONTEXT service_id=168 ]
+12-29 09:47:06.263 15360 15360 I R_MusicController: 1700011300|R|I|getMusicInfo getPlaybackState().getState: 3
+12-29 09:47:06.264 15360 15360 I DEVMGR_SwitchLocalStorageUtil: 1700011300|R|I|getSwitchSettingFromDb switchKey = music_control_status
+12-29 09:47:06.264 15360 15360 I DEVMGR_SwitchLocalStorageUtil: 1700011300|R|I|getSwitchSettingFromDb switchSetting = t***
+12-29 09:47:06.264 15360 15360 I R_MusicControlManager: 1700011300|R|I|sendMusicInfo musicInfo:MusicInfo{mSingerName=过度依赖 — step.jad依加​, Karencici, mSongName=但是我想的 可能和你一样呢, mPlayState=3, mMaxVolume=150, mCurrentVolume=37}
+12-29 09:47:06.265 15360 15360 I R_MusicController: 1700011300|R|I|onPlaybackStateChanged state :PlaybackState {state=PLAYING(3), position=104822, buffered position=0, speed=1.0, updated=1057963990, actions=822, custom actions=[], active item id=-1, error=null},last state :3
+12-29 09:47:06.265 15360 15360 I R_MusicController: 1700011300|R|I|lastState :3,stateCode :3
+12-29 09:47:06.265 15360 15521 I DEVMGR_DevicesManagement: 1700011300|R|I|sendCommand command socketChannel: 0 serviceId: 37 commandId: 2
+12-29 09:47:06.350 15360  6588 I DEVMGR_PhoneService-LayerDataOrder: 1700011300|R|I|response sid: 37 cid: 2 deviceStateAidlCallback is empty: false
+12-29 09:47:06.382 15031  8106 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 09:47:06.388 15031  8106 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 09:47:06.388 15031  8106 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 09:47:06.388 15031  8106 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 09:47:06.389 15031  8106 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 09:47:07.384 15031  8054 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 09:47:07.391 15031  8054 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 09:47:07.391 15031  8054 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 09:47:07.391 15031  8054 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 09:47:07.392 15031  8054 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 09:47:08.398 15031  8053 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 09:47:08.404 15031  8053 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 09:47:08.404 15031  8053 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 09:47:08.404 15031  8053 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 09:47:08.405 15031  8053 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 09:47:09.324 10733  8079 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (810): 1 [CONTEXT service_id=168 ]
+12-29 09:47:09.326 10733  8079 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (811): 1 [CONTEXT service_id=168 ]
+12-29 09:47:09.400 15031  8106 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 09:47:09.409 15031  8106 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 09:47:09.409 15031  8106 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 09:47:09.409 15031  8106 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 09:47:09.410 15031  8138 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 09:47:10.393 15031  8054 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 09:47:10.404 15031  8054 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 09:47:10.405 15031  8054 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 09:47:10.405 15031  8054 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 09:47:10.405 15031  8099 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 09:47:10.639 15360 15360 I R_MusicController: 1700011300|R|I|getMusicInfo getPlaybackState().getState: 3
+12-29 09:47:10.639 15360 15360 I DEVMGR_SwitchLocalStorageUtil: 1700011300|R|I|getSwitchSettingFromDb switchKey = music_control_status
+12-29 09:47:10.640 15360 15360 I DEVMGR_SwitchLocalStorageUtil: 1700011300|R|I|getSwitchSettingFromDb switchSetting = t***
+12-29 09:47:10.640 15360 15360 I R_MusicControlManager: 1700011300|R|I|sendMusicInfo musicInfo:MusicInfo{mSingerName=过度依赖 — step.jad依加​, Karencici, mSongName=还是需要你给我的爱, mPlayState=3, mMaxVolume=150, mCurrentVolume=37}
+12-29 09:47:10.640 15360 15521 I DEVMGR_DevicesManagement: 1700011300|R|I|sendCommand command socketChannel: 0 serviceId: 37 commandId: 2
+12-29 09:47:10.640 15360 15360 I R_MusicController: 1700011300|R|I|onPlaybackStateChanged state :PlaybackState {state=PLAYING(3), position=109216, buffered position=0, speed=1.0, updated=1057968367, actions=822, custom actions=[], active item id=-1, error=null},last state :3
+12-29 09:47:10.640 15360 15360 I R_MusicController: 1700011300|R|I|lastState :3,stateCode :3
+12-29 09:47:10.651  9076  9084 I .musicwidgetmix: NativeAlloc concurrent copying GC freed 638KB AllocSpace bytes, 0(0B) LOS objects, 66% free, 3052KB(1864KB_12KB)/9196KB, 2, itvl 21.931s, cpu 19.046ms, paused 30us,12us total 19.480ms
+12-29 09:47:10.814 15360  8238 I DEVMGR_PhoneService-LayerDataOrder: 1700011300|R|I|response sid: 37 cid: 2 deviceStateAidlCallback is empty: false
+12-29 09:47:11.390 15031  8053 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 09:47:11.398 15031  8053 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 09:47:11.398 15031  8053 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 09:47:11.399 15031  8053 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 09:47:11.400 15031  8106 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 09:47:12.393 15031  8138 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 09:47:12.400 15031  8138 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 09:47:12.400 15031  8138 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 09:47:12.400 15031  8138 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 09:47:12.401 15031  8054 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 09:47:13.398 15031  8099 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 09:47:13.408 15031  8099 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 09:47:13.408 15031  8099 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 09:47:13.408 15031  8099 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 09:47:13.409 15031  8053 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 09:47:13.634 10733  8079 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (812): 1 [CONTEXT service_id=168 ]
+12-29 09:47:13.635 10733  8079 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (813): 1 [CONTEXT service_id=168 ]
+12-29 09:47:14.411 15031  8106 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 09:47:14.424 15031  8106 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 09:47:14.424 15031  8106 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 09:47:14.425 15031  8106 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 09:47:14.425 15031  8138 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 09:47:14.696 15360 15360 I R_MusicController: 1700011300|R|I|getMusicInfo getPlaybackState().getState: 3
+12-29 09:47:14.697 15360 15360 I DEVMGR_SwitchLocalStorageUtil: 1700011300|R|I|getSwitchSettingFromDb switchKey = music_control_status
+12-29 09:47:14.697 15360 15360 I DEVMGR_SwitchLocalStorageUtil: 1700011300|R|I|getSwitchSettingFromDb switchSetting = t***
+12-29 09:47:14.697 15360 15360 I R_MusicControlManager: 1700011300|R|I|sendMusicInfo musicInfo:MusicInfo{mSingerName=过度依赖 — step.jad依加​, Karencici, mSongName=给我的爱 我都明白, mPlayState=3, mMaxVolume=150, mCurrentVolume=37}
+12-29 09:47:14.698 15360 15521 I DEVMGR_DevicesManagement: 1700011300|R|I|sendCommand command socketChannel: 0 serviceId: 37 commandId: 2
+12-29 09:47:14.698 15360 15360 I R_MusicController: 1700011300|R|I|onPlaybackStateChanged state :PlaybackState {state=PLAYING(3), position=113283, buffered position=0, speed=1.0, updated=1057972429, actions=822, custom actions=[], active item id=-1, error=null},last state :3
+12-29 09:47:14.698 15360 15360 I R_MusicController: 1700011300|R|I|lastState :3,stateCode :3
+12-29 09:47:14.821 15360  8204 I DEVMGR_PhoneService-LayerDataOrder: 1700011300|R|I|response sid: 37 cid: 2 deviceStateAidlCallback is empty: false
+12-29 09:47:14.868 15360 15388 I th:PhoneService: NativeAlloc concurrent copying GC freed 920KB AllocSpace bytes, 2(48KB) LOS objects, 49% free, 8522KB(2156KB_736KB)/16MB, 4, itvl 26.010s, cpu 152.257ms, paused 65us,45us total 173.054ms
+12-29 09:47:15.388 15031  8054 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 09:47:15.394 15031  8054 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 09:47:15.394 15031  8054 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 09:47:15.394 15031  8054 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 09:47:15.395 15031  8099 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 09:47:15.684 10733  8079 W AOSP-MdnsDiscoveryManag: Error while decoding multicast packet (814): 1 [CONTEXT service_id=168 ]
+12-29 09:47:16.404 15031  8053 I Notify_NotificPush: 1700011300|R|I|Start onNotificationPosted: StatusBarNotification(pkg=com.github.metacubex.clash.meta user=UserHandle{0} id=2131296582 tag=null key=0|com.github.metacubex.clash.meta|2131296582|null|10347 : Notification(channel=clash_status_channel shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0xff1e4376 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+12-29 09:47:16.415 15031  8053 I Notify_LiveNotificationUtils: 1700011300|R|I|onNotificationPosted or onNotificationRemoved liveInfo liveType0x20: 0,pkg=com.github.metacubex.clash.meta
+12-29 09:47:16.415 15031  8053 W Notify_NotificPush: 1700011300|R|W|onNotificationPosted FILTERED because SUB_SWITCH_TURN_OFF,pkg=com.github.metacubex.clash.meta
+12-29 09:47:16.416 15031  8053 I Notify_NotificPush: 1700011300|R|I|com.github.metacubex.clash.meta onNotificationPosted isMeetPushConditions?(false=filtered): false
+12-29 09:47:16.416 15031  8106 I FormalHASDK: HAImpl==> onEvent. tag:_default_config_tag, type:1, eventId:85070006
+12-29 09:47:16.416 15031 15086 D LogUtil_LogConfig: getLogFile(): logFilePath = /data/user/0/com.huawei.health/files/com.huawei.health/com.huawei.health_DaemonService/
+12-29 09:47:17.021  6181  6264 W Settings: Setting adb_enabled has moved from android.provider.Settings.Secure to android.provider.Settings.Global.
+12-29 09:47:17.545  6761  6959 W Settings: Setting adb_enabled has moved from android.provider.Settings.Secure to android.provider.Settings.Global.
+12-29 09:47:17.591 11263 11263 E dumpsys : BBinder_init Processname  dumpsys  
+12-29 09:47:17.591 11263 11263 E dumpsys : BBinder_init hasGetProcessName  dumpsys
+12-29 09:47:17.592 11263 11263 W dumpsys : Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: activity
+12-29 09:47:17.840  6181  7833 E XcdnEngine: clean task use time:3
+12-29 09:47:17.879 11275 11275 E cmd     : BBinder_init Processname  cmd  
+12-29 09:47:17.879 11275 11275 E cmd     : BBinder_init hasGetProcessName  cmd

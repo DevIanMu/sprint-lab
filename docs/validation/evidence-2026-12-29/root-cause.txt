@@ -1,0 +1,38 @@
+vivo X100 / Android 16 Compose instrumentation hang — root cause and fix
+
+Confirmed failing condition
+- Launcher was foreground; com.sprint had no visible Activity.
+- Instrumentation startActivitySync() waited forever before ComponentActivity.onCreate().
+- The ActiveInstrumentation dump reported mHasBackgroundActivityStartsPermission=true, so the ordinary AOSP instrumentation BAL exemption was present.
+
+Device code path
+1. ActivityStarter.executeRequest() calls IVivoActivityStarter.startActivityCheck().
+2. VivoActivityStarterImpl.shouldPreventStartActivity() reaches VivoFirewall.checkActivityStart().
+3. VivoFirewall.checkActivityStart() returns 4002 when VivoBackgroundActivityController.shouldPreventActivityStart() rejects the launch.
+4. VivoBackgroundActivityController.allowStartFromBackground() reads mWhitePackageMap[callerPackage]. A value of 0 selects "allowedInlist" and allow=true; a nonzero value selects "fobidInlist" and allow=false.
+5. The provider row for com.sprint was initially:
+   setbyuser=0, pkguid=10400, pkgname=com.sprint, _id=317, currentstate=1
+   Therefore the caller was rejected with "fobidInlist".
+6. ActivityStarter.executeRequest() converts a nonzero vivo startActivityCheck result into its v56 value 102 (START_ABORTED), then getExternalResult(102) exposes START_SUCCESS=0. No ActivityRecord is created and startActivitySync() waits forever.
+
+Reversible fix applied through the system permission UI
+- Opened permission.intent.action.softPermissionDetail for com.sprint.
+- Enabled the app-specific "后台弹出界面" switch.
+- Provider row became:
+  setbyuser=1, pkguid=10400, pkgname=com.sprint, _id=317, currentstate=0
+
+Controlled verification
+- Before this change, the same test from Launcher timed out without executing the test body.
+- After only this permission change:
+  com.sprint.ui.ResultScreenTest#showsRealSegmentTimeSpeedProtocolRecentDeltaAndEvidenceActions
+  OK (1 test), host elapsed 2.41s, instrumentation time 1.756s.
+  See vivo-bg-permission-single-compose.txt.
+- The clean all-class run uses the normal launcher/background starting state, not a pre-launched MainActivity.
+
+Restore method
+- Open the same Sprint permission page and turn off "后台弹出界面", which restores currentstate=1.
+- No global background-start override is retained.
+
+Source
+- StackProbeTest.kt was deleted before the final androidTest build.
+- No production source or original test source was modified.

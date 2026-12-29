@@ -1,0 +1,3 @@
+JVM suites=54 tests=240 failures=0 errors=0 skipped=0
+APK SHA-256: cc25e61577a0f042d3d017db73e4ab8fd4388e820c68aef4e1e19929589a627f
+androidTest APK SHA-256: b26cdb1b482fc4b94ea9c1fbbd3f403a1e99aa4a807628480e04b1031c8644a9

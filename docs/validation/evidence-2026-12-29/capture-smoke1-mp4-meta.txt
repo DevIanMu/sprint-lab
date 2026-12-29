@@ -1,0 +1,1 @@
+video track: fmt=avc1 size=1920x1080 samples(frames)=437 md_ts=90000 dur_sec=14.566 avg_fps=30.00 stts_entries=19 first_stts=[(74, 3000), (2, 2991), (1, 3009), (53, 3000), (2, 2991)]

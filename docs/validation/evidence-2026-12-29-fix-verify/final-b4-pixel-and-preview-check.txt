@@ -1,0 +1,8 @@
+final-rec-preview-bright (2800x1260) center patch mean=85.86 std=53.38
+record status counts: [('INCOMPLETE', 8)]
+stay_on_while_plugged_in: 0
+user_rotation / accelerometer_rotation: 0 / 1
+screen_off_timeout: 60000
+start_bg_activity com.sprint: ['Row: 126 setbyuser=1, pkguid=10409, pkgname=com.sprint, _id=320, hasnotified=0, currentstate=0']
+running sprint procs: []
+leftover app_process: []

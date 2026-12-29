@@ -1,0 +1,15 @@
+Wall duration: 59.29s
+Total unique tests: 46
+Passed: 43
+Failed: 0
+Skipped: 3
+Other: 0
+Failed detail: []
+Other detail: []
+Skipped tests:
+  com.sprint.analysis.CodecVideoFrameDecoderTest#realSampleDecodesEveryExtractorFrameInPresentationOrder
+  com.sprint.analysis.MediaPipePoseEngineTest#realSampleProducesVisibleHipAndResourcesCloseIdempotently
+  com.sprint.analysis.SprintAnalyzerTest#realSampleReturnsTwoForwardCandidatesAndNoReverseCandidates
+Time lines: ['Time: 58.565', 'OK (46 tests)']
+
+Failure trace snippets:

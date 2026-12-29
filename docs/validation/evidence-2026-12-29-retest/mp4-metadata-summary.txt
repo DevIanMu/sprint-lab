@@ -1,0 +1,4 @@
+capture-latest-656a24f3-6c62-45a6-bf9d-b5519ae7af0c.mp4: {'samples': 748, 'sample_size': 0, 'md_ts': 90000, 'dur_sec': 24.932, 'avg_fps_stts': 30.0, 'avg_fps_mdhd': 30.0, 'stts_entries': 34, 'top_deltas': [(3000, 715), (2991, 22), (3009, 11)], 'size': (1920, 1080)}
+capture2-60fps.mp4: {'samples': 748, 'sample_size': 0, 'md_ts': 90000, 'dur_sec': 24.932, 'avg_fps_stts': 30.0, 'avg_fps_mdhd': 30.0, 'stts_entries': 34, 'top_deltas': [(3000, 715), (2991, 22), (3009, 11)], 'size': (1920, 1080)}
+orphan-inprogress-capture.mp4: {'samples': 495, 'sample_size': 0, 'md_ts': 90000, 'dur_sec': 16.499, 'avg_fps_stts': 30.0, 'avg_fps_mdhd': 30.0, 'stts_entries': 22, 'top_deltas': [(3000, 474), (2991, 14), (3009, 7)], 'size': (1920, 1080)}
+build/capture-smoke1.mp4 (首轮30fps基准): {'samples': 437, 'sample_size': 0, 'md_ts': 90000, 'dur_sec': 14.566, 'avg_fps_stts': 30.0, 'avg_fps_mdhd': 30.0, 'stts_entries': 19, 'top_deltas': [(3000, 419), (2991, 12), (3009, 6)], 'size': (1920, 1080)}

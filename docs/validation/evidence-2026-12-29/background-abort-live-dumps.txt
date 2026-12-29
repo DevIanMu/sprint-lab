@@ -1,0 +1,528 @@
+===== STARTER =====
+ACTIVITY MANAGER STARTER (dumpsys activity starter)
+mLastHomeActivityStartResult=3
+mLastHomeActivityStartRecord:
+  packageName=com.bbk.launcher2 processName=com.bbk.launcher2
+  launchedFromUid=0 launchedFromPackage=null launchedFromFeature=null userId=0
+  app=ProcessRecord{3590e94 3458:com.bbk.launcher2/u0a92}
+  Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10200100 cmp=com.bbk.launcher2/.Launcher (has extras) }
+  rootOfTask=true task=Task{bd450a7 #6 type=undefined I=com.bbk.launcher2/.Launcher U=0 rootTaskId=1 displayId=0 mode=fullscreen sz=1}
+  taskAffinity=null
+  mActivityComponent=com.bbk.launcher2/.Launcher
+  baseDir=/system/app/BBKLauncher2/BBKLauncher2.apk
+  dataDir=/data/user_de/0/com.bbk.launcher2
+  stateNotNeeded=true componentSpecified=true mActivityType=home
+  compat={560dpi} theme=0x7f1201d4
+  mLastReportedConfigurations:
+    mGlobalConfig={1.00006 460mcc1mnc [zh_CN] ldltr sw360dp w360dp h800dp 560dpi nrml long widecg port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1260, 2800) mAppBounds=Rect(0, 0 - 1260, 2800) mMaxBounds=Rect(0, 0 - 1260, 2800) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0 isEmbedding:false} as.4 s.21097 fontWeightAdjustment=0 themeId=5 themeParameter=0 nightModeLevel = -1 typefaceChanged=0.0 spacesystem eaMode=1}
+    mOverrideConfig={1.00006 460mcc1mnc [zh_CN] ldltr sw360dp w360dp h800dp 560dpi nrml long widecg port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1260, 2800) mAppBounds=Rect(0, 0 - 1260, 2800) mMaxBounds=Rect(0, 0 - 1260, 2800) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=home mAlwaysOnTop=undefined mRotation=ROTATION_0 isEmbedding:false} as.4 s.200 fontWeightAdjustment=0 themeId=5 themeParameter=0 nightModeLevel = -1 typefaceChanged=0.0 spacesystem eaMode=1}
+  mLastReportedActivityWindowInfo=ActivityWindowInfo{isEmbedded=false, taskBounds=Rect(0, 0 - 1260, 2800), taskFragmentBounds=Rect(0, 0 - 1260, 2800)}
+  CurrentConfiguration={1.00006 460mcc1mnc [zh_CN] ldltr sw360dp w360dp h800dp 560dpi nrml long widecg port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1260, 2800) mAppBounds=Rect(0, 0 - 1260, 2800) mMaxBounds=Rect(0, 0 - 1260, 2800) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=home mAlwaysOnTop=undefined mRotation=ROTATION_0 isEmbedding:false} as.4 s.206 fontWeightAdjustment=0 themeId=5 themeParameter=0 nightModeLevel = -1 typefaceChanged=0.0 spacesystem eaMode=1}
+  RequestedOverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mActivityType=home mAlwaysOnTop=undefined mRotation=undefined isEmbedding:false} ?fontWeightAdjustment themeId=0 themeParameter=0 nightModeLevel = -1 typefaceChanged=0.0 ?spacesystem eaMode=0}
+  taskDescription: label="null" icon=null iconResource=/0 iconFilename=null primaryColor=ff222222
+    backgroundColor=ff000000 statusBarColor=0 navigationBarColor=1000000
+   backgroundColorFloating=ff000000
+  launchFailed=false launchCount=0 lastLaunchTime=-8d17h38m2s354ms
+  mHaveState=false mIcicle=null
+  state=RESUMED delayedResume=false finishing=false
+  keysPaused=false inHistory=true idle=true
+  occludesParent=true mNoDisplay=false immersive=false launchMode=2
+  mActivityType=home
+  windows=[Window{f04c87f u0 com.bbk.launcher2/com.bbk.launcher2.Launcher type=1 }, Window{com.vivo.hiboard:9bbea30 u0 HiBoard type=2 }]
+  windowType=2
+  fixedRotationConfig={0.0 ?mcc0mnc ?localeList ?layoutDir sw360dp w360dp h800dp ?density nrml long ?ldr ?wideColorGamut port ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 1260, 2800) mAppBounds=Rect(0, 0 - 1260, 2800) mMaxBounds=Rect(0, 0 - 1260, 2800) mDisplayRotation=ROTATION_0 mWindowingMode=undefined mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0 isEmbedding:false} ?fontWeightAdjustment themeId=0 themeParameter=0 nightModeLevel = -1 typefaceChanged=0.0 ?spacesystem eaMode=0}
+  mOccludesParent=true
+  overrideOrientation=SCREEN_ORIENTATION_PORTRAIT
+  requestedOrientation=SCREEN_ORIENTATION_PORTRAIT
+  mVisibleRequested=true mVisible=true mClientVisible=true reportedDrawn=true reportedVisible=true
+  mNumInterestingWindows=2 mNumDrawnWindows=2 allDrawn=true)
+  startingData=null firstWindowDrawn=true
+  nowVisible=true lastVisibleTime=-6m57s84ms
+  resizeMode=RESIZE_MODE_RESIZEABLE
+  mLastReportedMultiWindowMode=false mLastReportedPictureInPictureMode=false
+  supportsSizeChanges=SIZE_CHANGES_SUPPORTED_METADATA
+  configChanges=0x2ff3
+  neverSandboxDisplayApis=false
+  alwaysSandboxDisplayApis=false
+  mTaskOverlay=false
+  pictureInPictureArgs=PictureInPictureParams( aspectRatio=null expandedAspectRatio=null sourceRectHint=null hasSetActions=false hasSetCloseAction=false isAutoPipEnabled=false isSeamlessResizeEnabled=false title=null subtitle=null isLaunchIntoPip=false)
+  floatingWindowArgs=null,Bounds=Rect(0, 0 - 1260, 2800)
+  isTransparentPolicyRunning=false
+  areBoundsLetterboxed=false
+  isLetterboxRunning=false
+  forceInFoldRatioForMultiTask=false
+  mAspectRatioBounds=Rect(0, 0 - 0, 0)
+mLastStarter:
+  mCurrentUser=0
+  mLastStartReason=startActivityAsUser
+  mLastStartActivityTimeMs=2026年12月29日 10:51:22
+  mLastStartActivityResult=3
+  mLaunchMode=unknown=-1  mLaunchFlags=0x0 mDoResume=false mAddingToTask=false mInTaskFragment=null
+
+
+===== PROCESSES =====
+     OverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined isEmbedding:false} ?fontWeightAdjustment themeId=0 themeParameter=0 nightModeLevel = -1 typefaceChanged=0.0 ?spacesystem eaMode=0}
+     mLastReportedConfiguration={1.00006 460mcc1mnc [zh_CN] ldltr sw360dp w360dp h800dp 560dpi nrml long widecg port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1260, 2800) mAppBounds=Rect(0, 0 - 1260, 2800) mMaxBounds=Rect(0, 0 - 1260, 2800) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0 isEmbedding:false} as.4 s.21461 fontWeightAdjustment=0 themeId=5 themeParameter=0 nightModeLevel = -1 typefaceChanged=0.0 spacesystem eaMode=1}
+    allowFreeze=true
+    isSystemOlated=true
+  *APP* UID 10405 ProcessRecord{abd06e 28784:com.sprint.test/u0a405}
+    user #0 uid=10405 gids={50405, 20405, 9997, 99909997}
+    mRequiredAbi=arm64-v8a instructionSet=null
+    dir=/data/app/~~2NUYjrY8rm9UcRcbsqNBbg==/com.sprint.test-wXylScmBjVANjfD2ZnptZQ==/base.apk publicDir=/data/app/~~2NUYjrY8rm9UcRcbsqNBbg==/com.sprint.test-wXylScmBjVANjfD2ZnptZQ==/base.apk data=/data/user/0/com.sprint.test
+    packageList={com.sprint.test}
+    compat={560dpi}
+    thread=com.android.server.am.ApplicationThreadDeferred@a5f9fad
+    pid=28784
+    lastActivityTime=-6m57s347ms    startUpTime=-6m57s498ms    startElapsedTime=-6m57s498ms
+    startSeq=14392
+    isSystemOlated=true
+  *APP* UID 10405 ProcessRecord{abd06e 28784:com.sprint.test/u0a405}
+    user #0 uid=10405 gids={50405, 20405, 9997, 99909997}
+    mRequiredAbi=arm64-v8a instructionSet=null
+    dir=/data/app/~~2NUYjrY8rm9UcRcbsqNBbg==/com.sprint.test-wXylScmBjVANjfD2ZnptZQ==/base.apk publicDir=/data/app/~~2NUYjrY8rm9UcRcbsqNBbg==/com.sprint.test-wXylScmBjVANjfD2ZnptZQ==/base.apk data=/data/user/0/com.sprint.test
+    packageList={com.sprint.test}
+    compat={560dpi}
+    thread=com.android.server.am.ApplicationThreadDeferred@a5f9fad
+    pid=28784
+    lastActivityTime=-6m57s347ms    startUpTime=-6m57s498ms    startElapsedTime=-6m57s498ms
+    startSeq=14392
+    mountMode=DEFAULT
+    lastCpuTime=0
+    lastRssTime=-4m54s548ms rssProcState=18 rssStatType=0 nextRssTime=+5m5s437ms
+  *APP* UID 10405 ProcessRecord{abd06e 28784:com.sprint.test/u0a405}
+    user #0 uid=10405 gids={50405, 20405, 9997, 99909997}
+    mRequiredAbi=arm64-v8a instructionSet=null
+    dir=/data/app/~~2NUYjrY8rm9UcRcbsqNBbg==/com.sprint.test-wXylScmBjVANjfD2ZnptZQ==/base.apk publicDir=/data/app/~~2NUYjrY8rm9UcRcbsqNBbg==/com.sprint.test-wXylScmBjVANjfD2ZnptZQ==/base.apk data=/data/user/0/com.sprint.test
+    packageList={com.sprint.test}
+    compat={560dpi}
+    thread=com.android.server.am.ApplicationThreadDeferred@a5f9fad
+    pid=28784
+    lastActivityTime=-6m57s347ms    startUpTime=-6m57s498ms    startElapsedTime=-6m57s498ms
+    startSeq=14392
+    mountMode=DEFAULT
+    lastCpuTime=0
+    lastRssTime=-4m54s548ms rssProcState=18 rssStatType=0 nextRssTime=+5m5s437ms
+    lastRss=165MB lastCachedRss=165MB
+    lastTopTime=-6m57s205ms
+    lastInvisibleTime=2026-12-29 02:44:30.842 (-6m57s205ms)
+    scheduleServiceTimeoutPending=false
+    Connected Providers:
+      - 4d55548/com.android.providers.settings/.SettingsProvider->28784:com.sprint.test/u0a405 s1/1 u0/0 +6m57s341ms
+    lastCompactTime=0 lastCompactProfile=null
+    hasPendingCompaction=false    isFreezeExempt=false isPendingFreeze=false isShouldNotFreeze=false shouldNotFreezeReason=1 shouldNotFreezeAdjSeq=929077 shouldNotFreezeByWidgetVisible=false mFreezeWidgetOverride=false isFrozen=false
+    earliestFreezableTimeMs=+4s54ms
+    Recent Tasks:
+      - Task{46fb12f #12547 type=standard A=10405:com.sprint.test U=0 displayId=-1 mode=fullscreen sz=0}
+     Configuration={1.00006 460mcc1mnc [zh_CN] ldltr sw360dp w360dp h764dp 560dpi nrml long widecg port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1260, 2800) mAppBounds=Rect(0, 120 - 1260, 2800) mMaxBounds=Rect(0, 0 - 1260, 2800) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0 isEmbedding:false} as.4 s.21461 fontWeightAdjustment=0 themeId=5 themeParameter=0 nightModeLevel = -1 typefaceChanged=0.0 spacesystem eaMode=1}
+     OverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined isEmbedding:false} ?fontWeightAdjustment themeId=0 themeParameter=0 nightModeLevel = -1 typefaceChanged=0.0 ?spacesystem eaMode=0}
+     mLastReportedConfiguration={1.00006 460mcc1mnc [zh_CN] ldltr sw360dp w360dp h764dp 560dpi nrml long widecg port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1260, 2800) mAppBounds=Rect(0, 120 - 1260, 2800) mMaxBounds=Rect(0, 0 - 1260, 2800) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0 isEmbedding:false} as.4 s.21597 fontWeightAdjustment=0 themeId=5 themeParameter=0 nightModeLevel = -1 typefaceChanged=0.0 spacesystem eaMode=1}
+    isFrozen=true
+    lastCompactTime=0 lastCompactProfile=null
+    hasPendingCompaction=false    isFreezeExempt=false isPendingFreeze=false isShouldNotFreeze=false shouldNotFreezeReason=1 shouldNotFreezeAdjSeq=929077 shouldNotFreezeByWidgetVisible=false mFreezeWidgetOverride=false isFrozen=false
+    earliestFreezableTimeMs=+4s54ms
+    Recent Tasks:
+      - Task{46fb12f #12547 type=standard A=10405:com.sprint.test U=0 displayId=-1 mode=fullscreen sz=0}
+     Configuration={1.00006 460mcc1mnc [zh_CN] ldltr sw360dp w360dp h764dp 560dpi nrml long widecg port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1260, 2800) mAppBounds=Rect(0, 120 - 1260, 2800) mMaxBounds=Rect(0, 0 - 1260, 2800) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0 isEmbedding:false} as.4 s.21461 fontWeightAdjustment=0 themeId=5 themeParameter=0 nightModeLevel = -1 typefaceChanged=0.0 spacesystem eaMode=1}
+     OverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined isEmbedding:false} ?fontWeightAdjustment themeId=0 themeParameter=0 nightModeLevel = -1 typefaceChanged=0.0 ?spacesystem eaMode=0}
+     mLastReportedConfiguration={1.00006 460mcc1mnc [zh_CN] ldltr sw360dp w360dp h764dp 560dpi nrml long widecg port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1260, 2800) mAppBounds=Rect(0, 120 - 1260, 2800) mMaxBounds=Rect(0, 0 - 1260, 2800) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0 isEmbedding:false} as.4 s.21597 fontWeightAdjustment=0 themeId=5 themeParameter=0 nightModeLevel = -1 typefaceChanged=0.0 spacesystem eaMode=1}
+    isFrozen=true
+    allowFreeze=true
+    isSystemOlated=true
+  *APP* UID 1000 ProcessRecord{aaf7376 24989:com.vivo.healthservice/1000}
+    user #0 uid=1000 gids={2001, 1065, 1005, 3002, 3003, 3001, 3007, 1024, 1007, 1096, 1006, 1000, 9997, 1015, 1078, 1079, 1077, 99909997, 99901015}
+    mRequiredAbi=arm64-v8a instructionSet=arm64
+     OverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined isEmbedding:false} ?fontWeightAdjustment themeId=0 themeParameter=0 nightModeLevel = -1 typefaceChanged=0.0 ?spacesystem eaMode=0}
+     mLastReportedConfiguration={1.00006 460mcc1mnc [zh_CN] ldltr sw360dp w360dp h800dp 560dpi nrml long widecg port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1260, 2800) mAppBounds=Rect(0, 0 - 1260, 2800) mMaxBounds=Rect(0, 0 - 1260, 2800) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0 isEmbedding:false} as.4 s.21461 fontWeightAdjustment=0 themeId=5 themeParameter=0 nightModeLevel = -1 typefaceChanged=0.0 spacesystem eaMode=1}
+    allowFreeze=true
+    isSystemOlated=true
+  *APP* UID 10400 ProcessRecord{ae94c62 30785:com.sprint/u0a400}
+    user #0 uid=10400 gids={50400, 20400, 9997, 99909997}
+    mRequiredAbi=arm64-v8a instructionSet=arm64
+    dir=/data/app/~~cqdPu6GBgytxcOHMv3ekrQ==/com.sprint-rwDmmj4g5oTJ-Py4TT9y9w==/base.apk publicDir=/data/app/~~cqdPu6GBgytxcOHMv3ekrQ==/com.sprint-rwDmmj4g5oTJ-Py4TT9y9w==/base.apk data=/data/user/0/com.sprint
+    packageList={com.sprint}
+    compat={560dpi}
+    mInstr=ActiveInstrumentation{bd1c9ad {com.sprint.test/androidx.test.runner.AndroidJUnitRunner} 1 procs}
+    thread=com.android.server.am.ApplicationThreadDeferred@c93c4e2
+    pid=30785
+    lastActivityTime=-5s903ms    startUpTime=-5s963ms    startElapsedTime=-5s963ms
+    isSystemOlated=true
+  *APP* UID 10400 ProcessRecord{ae94c62 30785:com.sprint/u0a400}
+    user #0 uid=10400 gids={50400, 20400, 9997, 99909997}
+    mRequiredAbi=arm64-v8a instructionSet=arm64
+    dir=/data/app/~~cqdPu6GBgytxcOHMv3ekrQ==/com.sprint-rwDmmj4g5oTJ-Py4TT9y9w==/base.apk publicDir=/data/app/~~cqdPu6GBgytxcOHMv3ekrQ==/com.sprint-rwDmmj4g5oTJ-Py4TT9y9w==/base.apk data=/data/user/0/com.sprint
+    packageList={com.sprint}
+    compat={560dpi}
+    mInstr=ActiveInstrumentation{bd1c9ad {com.sprint.test/androidx.test.runner.AndroidJUnitRunner} 1 procs}
+    thread=com.android.server.am.ApplicationThreadDeferred@c93c4e2
+    pid=30785
+    lastActivityTime=-5s903ms    startUpTime=-5s963ms    startElapsedTime=-5s963ms
+    startSeq=14396
+    mountMode=DEFAULT
+    lastRssTime=-5s964ms rssProcState=20 rssStatType=0 nextRssTime=+4s184ms
+  *APP* UID 10400 ProcessRecord{ae94c62 30785:com.sprint/u0a400}
+    user #0 uid=10400 gids={50400, 20400, 9997, 99909997}
+    mRequiredAbi=arm64-v8a instructionSet=arm64
+    dir=/data/app/~~cqdPu6GBgytxcOHMv3ekrQ==/com.sprint-rwDmmj4g5oTJ-Py4TT9y9w==/base.apk publicDir=/data/app/~~cqdPu6GBgytxcOHMv3ekrQ==/com.sprint-rwDmmj4g5oTJ-Py4TT9y9w==/base.apk data=/data/user/0/com.sprint
+    packageList={com.sprint}
+    compat={560dpi}
+    mInstr=ActiveInstrumentation{bd1c9ad {com.sprint.test/androidx.test.runner.AndroidJUnitRunner} 1 procs}
+    thread=com.android.server.am.ApplicationThreadDeferred@c93c4e2
+    pid=30785
+    lastActivityTime=-5s903ms    startUpTime=-5s963ms    startElapsedTime=-5s963ms
+    startSeq=14396
+    mountMode=DEFAULT
+    lastRssTime=-5s964ms rssProcState=20 rssStatType=0 nextRssTime=+4s184ms
+    lastRss=0.00 lastCachedRss=0.00
+    mRequiredAbi=arm64-v8a instructionSet=arm64
+    dir=/data/app/~~cqdPu6GBgytxcOHMv3ekrQ==/com.sprint-rwDmmj4g5oTJ-Py4TT9y9w==/base.apk publicDir=/data/app/~~cqdPu6GBgytxcOHMv3ekrQ==/com.sprint-rwDmmj4g5oTJ-Py4TT9y9w==/base.apk data=/data/user/0/com.sprint
+    packageList={com.sprint}
+    compat={560dpi}
+    mInstr=ActiveInstrumentation{bd1c9ad {com.sprint.test/androidx.test.runner.AndroidJUnitRunner} 1 procs}
+    thread=com.android.server.am.ApplicationThreadDeferred@c93c4e2
+    pid=30785
+    lastActivityTime=-5s903ms    startUpTime=-5s963ms    startElapsedTime=-5s963ms
+    startSeq=14396
+    mountMode=DEFAULT
+    lastRssTime=-5s964ms rssProcState=20 rssStatType=0 nextRssTime=+4s184ms
+    lastRss=0.00 lastCachedRss=0.00
+    trimMemoryLevel=0
+    procStateMemTracker: best=4 () / pending state=1 highest=1 1.0x
+    cached=false empty=false
+    scheduleServiceTimeoutPending=false
+    Published Providers:
+      - androidx.startup.InitializationProvider
+        -> ContentProviderRecord{9b3e073 u0 com.sprint/androidx.startup.InitializationProvider}
+    Connected Providers:
+      - 4d55548/com.android.providers.settings/.SettingsProvider->30785:com.sprint/u0a400 s1/1 u0/0 +5s777ms
+    lastCompactTime=0 lastCompactProfile=null
+    hasPendingCompaction=false    isFreezeExempt=false isPendingFreeze=false isShouldNotFreeze=false shouldNotFreezeReason=1 shouldNotFreezeAdjSeq=929369 shouldNotFreezeByWidgetVisible=false mFreezeWidgetOverride=false isFrozen=false
+    earliestFreezableTimeMs=--
+     Configuration={1.00006 460mcc1mnc [zh_CN] ldltr sw360dp w360dp h764dp 560dpi nrml long widecg port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1260, 2800) mAppBounds=Rect(0, 120 - 1260, 2800) mMaxBounds=Rect(0, 0 - 1260, 2800) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0 isEmbedding:false} as.4 s.21461 fontWeightAdjustment=0 themeId=5 themeParameter=0 nightModeLevel = -1 typefaceChanged=0.0 spacesystem eaMode=1}
+     OverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined isEmbedding:false} ?fontWeightAdjustment themeId=0 themeParameter=0 nightModeLevel = -1 typefaceChanged=0.0 ?spacesystem eaMode=0}
+     mLastReportedConfiguration={1.00006 460mcc1mnc [zh_CN] ldltr sw360dp w360dp h764dp 560dpi nrml long widecg port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1260, 2800) mAppBounds=Rect(0, 120 - 1260, 2800) mMaxBounds=Rect(0, 0 - 1260, 2800) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0 isEmbedding:false} as.4 s.21461 fontWeightAdjustment=0 themeId=5 themeParameter=0 nightModeLevel = -1 typefaceChanged=0.0 spacesystem eaMode=1}
+    isFrozen=true
+    Published Providers:
+      - androidx.startup.InitializationProvider
+        -> ContentProviderRecord{9b3e073 u0 com.sprint/androidx.startup.InitializationProvider}
+    Connected Providers:
+      - 4d55548/com.android.providers.settings/.SettingsProvider->30785:com.sprint/u0a400 s1/1 u0/0 +5s777ms
+    lastCompactTime=0 lastCompactProfile=null
+    hasPendingCompaction=false    isFreezeExempt=false isPendingFreeze=false isShouldNotFreeze=false shouldNotFreezeReason=1 shouldNotFreezeAdjSeq=929369 shouldNotFreezeByWidgetVisible=false mFreezeWidgetOverride=false isFrozen=false
+    earliestFreezableTimeMs=--
+     Configuration={1.00006 460mcc1mnc [zh_CN] ldltr sw360dp w360dp h764dp 560dpi nrml long widecg port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1260, 2800) mAppBounds=Rect(0, 120 - 1260, 2800) mMaxBounds=Rect(0, 0 - 1260, 2800) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0 isEmbedding:false} as.4 s.21461 fontWeightAdjustment=0 themeId=5 themeParameter=0 nightModeLevel = -1 typefaceChanged=0.0 spacesystem eaMode=1}
+     OverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined isEmbedding:false} ?fontWeightAdjustment themeId=0 themeParameter=0 nightModeLevel = -1 typefaceChanged=0.0 ?spacesystem eaMode=0}
+     mLastReportedConfiguration={1.00006 460mcc1mnc [zh_CN] ldltr sw360dp w360dp h764dp 560dpi nrml long widecg port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1260, 2800) mAppBounds=Rect(0, 120 - 1260, 2800) mMaxBounds=Rect(0, 0 - 1260, 2800) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0 isEmbedding:false} as.4 s.21461 fontWeightAdjustment=0 themeId=5 themeParameter=0 nightModeLevel = -1 typefaceChanged=0.0 spacesystem eaMode=1}
+    isFrozen=true
+    allowFreeze=true
+    isSystemOlated=true
+    Isolated #2: ProcessRecord{9050ae2 30333:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:7/u0a404i587}
+    Isolated #3: ProcessRecord{c1dcd8a 2777:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a334i589}
+
+  Active instrumentation:
+    Instrumentation #0: ActiveInstrumentation{bd1c9ad {com.sprint.test/androidx.test.runner.AndroidJUnitRunner} 1 procs}
+      mClass=ComponentInfo{com.sprint.test/androidx.test.runner.AndroidJUnitRunner} mFinished=false
+      mRunningProcesses:
+        #0: ProcessRecord{ae94c62 30785:com.sprint/u0a400}
+      mTargetProcesses=[com.sprint]
+      mTargetInfo=ApplicationInfo{f835eb0 com.sprint}
+        packageName=com.sprint
+        labelRes=0x0 nonLocalizedLabel=Sprint icon=0x1080024 banner=0x0
+        processName=com.sprint
+        uid=10400 flags=0x20a8be46 privateFlags=0x8c001100 theme=0x7f09000a
+    Isolated #3: ProcessRecord{c1dcd8a 2777:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a334i589}
+
+  Active instrumentation:
+    Instrumentation #0: ActiveInstrumentation{bd1c9ad {com.sprint.test/androidx.test.runner.AndroidJUnitRunner} 1 procs}
+      mClass=ComponentInfo{com.sprint.test/androidx.test.runner.AndroidJUnitRunner} mFinished=false
+      mRunningProcesses:
+        #0: ProcessRecord{ae94c62 30785:com.sprint/u0a400}
+      mTargetProcesses=[com.sprint]
+      mTargetInfo=ApplicationInfo{f835eb0 com.sprint}
+        packageName=com.sprint
+        labelRes=0x0 nonLocalizedLabel=Sprint icon=0x1080024 banner=0x0
+        processName=com.sprint
+        uid=10400 flags=0x20a8be46 privateFlags=0x8c001100 theme=0x7f09000a
+        sourceDir=/data/app/~~cqdPu6GBgytxcOHMv3ekrQ==/com.sprint-rwDmmj4g5oTJ-Py4TT9y9w==/base.apk
+  Active instrumentation:
+    Instrumentation #0: ActiveInstrumentation{bd1c9ad {com.sprint.test/androidx.test.runner.AndroidJUnitRunner} 1 procs}
+      mClass=ComponentInfo{com.sprint.test/androidx.test.runner.AndroidJUnitRunner} mFinished=false
+      mRunningProcesses:
+        #0: ProcessRecord{ae94c62 30785:com.sprint/u0a400}
+      mTargetProcesses=[com.sprint]
+      mTargetInfo=ApplicationInfo{f835eb0 com.sprint}
+        packageName=com.sprint
+        labelRes=0x0 nonLocalizedLabel=Sprint icon=0x1080024 banner=0x0
+        processName=com.sprint
+        uid=10400 flags=0x20a8be46 privateFlags=0x8c001100 theme=0x7f09000a
+        sourceDir=/data/app/~~cqdPu6GBgytxcOHMv3ekrQ==/com.sprint-rwDmmj4g5oTJ-Py4TT9y9w==/base.apk
+        resourceDirs=[]
+        overlayPaths=[/data/resource-cache/com.android.systemui-neutral-GetO.frro, /data/resource-cache/com.android.systemui-accent-vdxE.frro, /data/resource-cache/com.android.systemui-dynamic-dBuE.frro]
+    Instrumentation #0: ActiveInstrumentation{bd1c9ad {com.sprint.test/androidx.test.runner.AndroidJUnitRunner} 1 procs}
+      mClass=ComponentInfo{com.sprint.test/androidx.test.runner.AndroidJUnitRunner} mFinished=false
+      mRunningProcesses:
+        #0: ProcessRecord{ae94c62 30785:com.sprint/u0a400}
+      mTargetProcesses=[com.sprint]
+      mTargetInfo=ApplicationInfo{f835eb0 com.sprint}
+        packageName=com.sprint
+        labelRes=0x0 nonLocalizedLabel=Sprint icon=0x1080024 banner=0x0
+        processName=com.sprint
+        uid=10400 flags=0x20a8be46 privateFlags=0x8c001100 theme=0x7f09000a
+        sourceDir=/data/app/~~cqdPu6GBgytxcOHMv3ekrQ==/com.sprint-rwDmmj4g5oTJ-Py4TT9y9w==/base.apk
+        resourceDirs=[]
+        overlayPaths=[/data/resource-cache/com.android.systemui-neutral-GetO.frro, /data/resource-cache/com.android.systemui-accent-vdxE.frro, /data/resource-cache/com.android.systemui-dynamic-dBuE.frro]
+        dataDir=/data/user/0/com.sprint
+      mClass=ComponentInfo{com.sprint.test/androidx.test.runner.AndroidJUnitRunner} mFinished=false
+      mRunningProcesses:
+        #0: ProcessRecord{ae94c62 30785:com.sprint/u0a400}
+      mTargetProcesses=[com.sprint]
+      mTargetInfo=ApplicationInfo{f835eb0 com.sprint}
+        packageName=com.sprint
+        labelRes=0x0 nonLocalizedLabel=Sprint icon=0x1080024 banner=0x0
+        processName=com.sprint
+        uid=10400 flags=0x20a8be46 privateFlags=0x8c001100 theme=0x7f09000a
+        sourceDir=/data/app/~~cqdPu6GBgytxcOHMv3ekrQ==/com.sprint-rwDmmj4g5oTJ-Py4TT9y9w==/base.apk
+        resourceDirs=[]
+        overlayPaths=[/data/resource-cache/com.android.systemui-neutral-GetO.frro, /data/resource-cache/com.android.systemui-accent-vdxE.frro, /data/resource-cache/com.android.systemui-dynamic-dBuE.frro]
+        dataDir=/data/user/0/com.sprint
+        enabled=true minSdkVersion=30 targetSdkVersion=34 versionCode=1 targetSandboxVersion=1
+      mRunningProcesses:
+        #0: ProcessRecord{ae94c62 30785:com.sprint/u0a400}
+      mTargetProcesses=[com.sprint]
+      mTargetInfo=ApplicationInfo{f835eb0 com.sprint}
+        packageName=com.sprint
+        labelRes=0x0 nonLocalizedLabel=Sprint icon=0x1080024 banner=0x0
+        processName=com.sprint
+        uid=10400 flags=0x20a8be46 privateFlags=0x8c001100 theme=0x7f09000a
+        sourceDir=/data/app/~~cqdPu6GBgytxcOHMv3ekrQ==/com.sprint-rwDmmj4g5oTJ-Py4TT9y9w==/base.apk
+        resourceDirs=[]
+        overlayPaths=[/data/resource-cache/com.android.systemui-neutral-GetO.frro, /data/resource-cache/com.android.systemui-accent-vdxE.frro, /data/resource-cache/com.android.systemui-dynamic-dBuE.frro]
+        dataDir=/data/user/0/com.sprint
+        enabled=true minSdkVersion=30 targetSdkVersion=34 versionCode=1 targetSandboxVersion=1
+        createTimestamp=754705139
+      mTargetProcesses=[com.sprint]
+      mTargetInfo=ApplicationInfo{f835eb0 com.sprint}
+        packageName=com.sprint
+        labelRes=0x0 nonLocalizedLabel=Sprint icon=0x1080024 banner=0x0
+        processName=com.sprint
+        uid=10400 flags=0x20a8be46 privateFlags=0x8c001100 theme=0x7f09000a
+        sourceDir=/data/app/~~cqdPu6GBgytxcOHMv3ekrQ==/com.sprint-rwDmmj4g5oTJ-Py4TT9y9w==/base.apk
+        resourceDirs=[]
+        overlayPaths=[/data/resource-cache/com.android.systemui-neutral-GetO.frro, /data/resource-cache/com.android.systemui-accent-vdxE.frro, /data/resource-cache/com.android.systemui-dynamic-dBuE.frro]
+        dataDir=/data/user/0/com.sprint
+        enabled=true minSdkVersion=30 targetSdkVersion=34 versionCode=1 targetSandboxVersion=1
+        createTimestamp=754705139
+      mWatcher=android.app.IInstrumentationWatcher$Stub$Proxy@bebcb30
+      mUiAutomationConnection=android.app.IUiAutomationConnection$Stub$Proxy@26e53a9
+        packageName=com.sprint
+        labelRes=0x0 nonLocalizedLabel=Sprint icon=0x1080024 banner=0x0
+        processName=com.sprint
+        uid=10400 flags=0x20a8be46 privateFlags=0x8c001100 theme=0x7f09000a
+        sourceDir=/data/app/~~cqdPu6GBgytxcOHMv3ekrQ==/com.sprint-rwDmmj4g5oTJ-Py4TT9y9w==/base.apk
+        resourceDirs=[]
+        overlayPaths=[/data/resource-cache/com.android.systemui-neutral-GetO.frro, /data/resource-cache/com.android.systemui-accent-vdxE.frro, /data/resource-cache/com.android.systemui-dynamic-dBuE.frro]
+        dataDir=/data/user/0/com.sprint
+        enabled=true minSdkVersion=30 targetSdkVersion=34 versionCode=1 targetSandboxVersion=1
+        createTimestamp=754705139
+      mWatcher=android.app.IInstrumentationWatcher$Stub$Proxy@bebcb30
+      mUiAutomationConnection=android.app.IUiAutomationConnection$Stub$Proxy@26e53a9
+mHasBackgroundActivityStartsPermission=true
+mHasBackgroundForegroundServiceStartsPermission=true
+        uid=10400 flags=0x20a8be46 privateFlags=0x8c001100 theme=0x7f09000a
+        sourceDir=/data/app/~~cqdPu6GBgytxcOHMv3ekrQ==/com.sprint-rwDmmj4g5oTJ-Py4TT9y9w==/base.apk
+        resourceDirs=[]
+        overlayPaths=[/data/resource-cache/com.android.systemui-neutral-GetO.frro, /data/resource-cache/com.android.systemui-accent-vdxE.frro, /data/resource-cache/com.android.systemui-dynamic-dBuE.frro]
+        dataDir=/data/user/0/com.sprint
+        enabled=true minSdkVersion=30 targetSdkVersion=34 versionCode=1 targetSandboxVersion=1
+        createTimestamp=754705139
+      mWatcher=android.app.IInstrumentationWatcher$Stub$Proxy@bebcb30
+      mUiAutomationConnection=android.app.IUiAutomationConnection$Stub$Proxy@26e53a9
+mHasBackgroundActivityStartsPermission=true
+mHasBackgroundForegroundServiceStartsPermission=true
+      mArguments=Bundle[mParcelledData.dataSize=216]
+
+  OOM levels:
+        enabled=true minSdkVersion=30 targetSdkVersion=34 versionCode=1 targetSandboxVersion=1
+        createTimestamp=754705139
+      mWatcher=android.app.IInstrumentationWatcher$Stub$Proxy@bebcb30
+      mUiAutomationConnection=android.app.IUiAutomationConnection$Stub$Proxy@26e53a9
+mHasBackgroundActivityStartsPermission=true
+mHasBackgroundForegroundServiceStartsPermission=true
+      mArguments=Bundle[mParcelledData.dataSize=216]
+
+  OOM levels:
+    -900: SYSTEM_ADJ (   73,728K)
+    -800: PERSISTENT_PROC_ADJ (   73,728K)
+    -700: PERSISTENT_SERVICE_ADJ (   73,728K)
+      0: FOREGROUND_APP_ADJ (   73,728K)
+     100: VISIBLE_APP_ADJ (   92,160K)
+        com.vivo.weather.provider/.WeatherProvider<=Proc{2712:com.android.systemui/u0a71}
+        oom: max=1001 curRaw=0 setRaw=0 cur=0 set=0
+        state: cur=BTOP set=BTOP lastRss=99MB lastCachedRss=0.00
+        cached=false empty=false hasAboveClient=false
+    Proc #35: fg     F/ /FGS  -CMNFU-T  t: 0 30785:com.sprint/u0a400 (instrumentation)
+        oom: max=1001 curRaw=0 setRaw=0 cur=0 set=0
+        state: cur=FGS  set=FGS  lastRss=0.00 lastCachedRss=0.00
+        cached=false empty=false hasAboveClient=false
+    Proc #51: fg     F/ /BFGS ----F--T  t: 0 20008:com.bbk.SuperPowerSave/1000 (provider)
+        com.bbk.SuperPowerSave/com.vivo.vipc.producer.provider.VipcProvider<=Proc{4812:com.vivo.assistant/1000}
+        oom: max=1001 curRaw=0 setRaw=0 cur=0 set=0
+        state: cur=BFGS set=BFGS lastRss=82MB lastCachedRss=0.00
+        cached=false empty=false hasAboveClient=false
+    Proc #49: vis    F/ /BTOP ---NFU-T  t: 0 14310:com.android.vivo.tws.vivotws/u0a155 (service)
+        oom: max=1001 curRaw=800 setRaw=800 cur=800 set=800
+        state: cur=SVC  set=SVC  lastRss=110MB lastCachedRss=0.00
+        cached=false empty=false hasAboveClient=false
+        run cpu over +4m1s883ms used +290ms (0%)
+    Proc # 5: cch    b/ /CRE  --------  t: 0 28784:com.sprint.test/u0a405 (cch-rec)
+        oom: max=1001 curRaw=900 setRaw=900 cur=900 set=900
+        state: cur=CRE  set=CRE  lastRss=165MB lastCachedRss=165MB
+        cached=true empty=false hasAboveClient=false
+    Proc #56: cch+ 5 b/ /CEM  --------  t: 0 29112:com.vivo.timerwidget/u0a249 (cch-empty)
+        oom: max=1001 curRaw=905 setRaw=905 cur=905 set=905
+        state: cur=CEM  set=CEM  lastRss=98MB lastCachedRss=98MB
+        cached=true empty=true hasAboveClient=false
+    Proc #54: cch+ 5 b/ /CEM  --------  t: 0 17033:com.vivo.wallet/u0a265 (cch-empty)
+        oom: max=1001 curRaw=905 setRaw=905 cur=905 set=905
+      curProcState=19 curCapability=--------
+      proc=ProcessRecord{ec89aef 9220:com.vivo.gamespace/u0a396}
+    UID u0a400: UidRecord{42d4d2e u0a400 FGS  change:active|uncached|procstate procs:0 seq(5568723,5568723)} caps=-CMNFU-T
+      curProcState=4 curCapability=-CMNFU-T
+      proc=ProcessRecord{ae94c62 30785:com.sprint/u0a400}
+    UID u0a404: UidRecord{9ed758d u0a404 IMPB change:procadj procs:0 seq(5568640,5489980)} caps=-------T
+      curProcState=7 curCapability=-------T
+      proc=ProcessRecord{59431da 16457:com.tencent.wetype:hld/u0a404}
+      proc=ProcessRecord{4ad2882 30017:com.tencent.wetype/u0a404}
+    UID u0a405: UidRecord{5b0b0b5 u0a405 CRE  bg:+6m57s230ms idle change:idle|procstate procs:0 seq(5568639,5565865)} caps=--------
+      curProcState=18 curCapability=--------
+      proc=ProcessRecord{abd06e 28784:com.sprint.test/u0a405}
+    UID u0a436: UidRecord{bfa3342 u0a436 FGS  fgServices change:procadj procs:0 seq(5568638,5479382)} caps=---NFUAT
+      curProcState=4 curCapability=---NFUAT
+      proc=ProcessRecord{59431da 16457:com.tencent.wetype:hld/u0a404}
+      proc=ProcessRecord{4ad2882 30017:com.tencent.wetype/u0a404}
+    UID u0a405: UidRecord{5b0b0b5 u0a405 CRE  bg:+6m57s230ms idle change:idle|procstate procs:0 seq(5568639,5565865)} caps=--------
+      curProcState=18 curCapability=--------
+      proc=ProcessRecord{abd06e 28784:com.sprint.test/u0a405}
+    UID u0a436: UidRecord{bfa3342 u0a436 FGS  fgServices change:procadj procs:0 seq(5568638,5479382)} caps=---NFUAT
+      curProcState=4 curCapability=---NFUAT
+      proc=ProcessRecord{e02887d 15188:com.huawei.health/u0a436}
+      proc=ProcessRecord{a8a8d77 15031:com.huawei.health:DaemonService/u0a436}
+      proc=ProcessRecord{6edeaf 15360:com.huawei.health:PhoneService/u0a436}
+    UID u0a439: UidRecord{9d415cd u0a439 CAC  bg:+1h47m55s745ms idle change:procadj procs:0 seq(5568637,5482608)} caps=--------
+      curProcState=16 curCapability=--------
+      proc=ProcessRecord{f9d2e23 18678:com.phoenix.read/u0a439}
+      proc=ProcessRecord{b343d79 28261:com.phoenix.read:downloader/u0a439}
+    #158: vis    BTOP ---NFU-T 16274:com.vivo.globalsearch/u0a107 act:client
+    #157: vis    BTOP ---NFU-T 16638:com.vivo.dis/u0a107 act:client
+    #156: vis    BTOP ---NFU-T 14774:com.vivo.hiboard/u0a109 act:client
+    #155: vis    BTOP ---NFU-T 15106:com.vivo.launchercopilot/u0a243 act:client
+    #154: cch    CRE  -------- 28784:com.sprint.test/u0a405 act:recents
+    #153: hvy   +30 CAC  -------- 1901:com.twitter.android/u0a334 act:activities|recents
+    #152: hvy   +31 CACC -------- 2777:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a334i589 act:client
+    #151: hvy   +30 CACC -------- 15672:com.android.vending/u0a169 act:client
+    #150: hvy   +50 SVC  -------- 30255:com.tencent.mm/u0a336 act:activities|recents
+    #149: vis    BTOP ---NFU-T 14141:com.tencent.soter.soterserver/u0a131 act:client
+    #148: hvy   +50 SVC  -------- 24729:com.tencent.mm:appbrand1/u0a336 act:client
+    #147: hvy   +50 SVC  -------- 30420:com.tencent.mm:push/u0a336 act:client
+    #146: hvy   +50 SVC  -------- 26754:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a336i585 act:client
+    #145: prcp   IMPB -------T 16457:com.tencent.wetype:hld/u0a404 act:treated
+    #128: prcp   TRNB -------T 20570:com.baidu.map.location/u0a59
+    #127: cch+ 5 CEM  -------- 24321:com.vivo.doubletimezoneclock/u0a239
+    #126: cch+ 5 CEM  -------- 23774:com.vivo.widgetweather/u0a225
+    #125: cch+ 5 CEM  -------- 18294:com.vivo.puresearch/u0a244
+    #124: fg     FGS  -CMNFU-T 30785:com.sprint/u0a400
+    #123: prev  +10 SVC  -------- 14719:android.process.acore/u0a39
+    #122: cch+ 5 CEM  -------- 17204:com.bbk.updater/u0a140
+    #121: prev  +54 CEM  -------- 16310:com.bbk.appstore/u0a80
+    #120: cch+ 5 CEM  -------- 17591:com.vivo.gallery/u0a148
+    #119: prev  +20 SVC  -------- 791:com.android.mms/u0a61
+    #118: cch+ 5 CEM  -------- 15777:com.vivo.aiservice/u0a77
+    #117: vis    BFGS ---NFU-T 10733:com.google.android.gms/u0a172
+    #116: vis    IMPF -------T 31790:com.android.mms:rcs/u0a61
+    #115: vis    BFGS ---NFU-T 32715:com.android.adservices.api/u0a206
+    Proc #59: fg     F/ /BTOP ---NFU-T  t: 0 2836:com.vivo.smartmultiwindow/1000 (provider)
+        com.vivo.smartmultiwindow/.configs.AppConfigProvider<=Proc{3458:com.bbk.launcher2/u0a92}
+    Proc #28: fg     F/ /BTOP ----F--T  t: 0 17981:com.vivo.weather.provider/u0a84 (provider)
+        com.vivo.weather.provider/.WeatherProvider<=Proc{2712:com.android.systemui/u0a71}
+    Proc #35: fg     F/ /FGS  -CMNFU-T  t: 0 30785:com.sprint/u0a400 (instrumentation)
+    Proc #51: fg     F/ /BFGS ----F--T  t: 0 20008:com.bbk.SuperPowerSave/1000 (provider)
+        com.bbk.SuperPowerSave/com.vivo.vipc.producer.provider.VipcProvider<=Proc{4812:com.vivo.assistant/1000}
+    Proc #49: vis    F/ /BTOP ---NFU-T  t: 0 14310:com.android.vivo.tws.vivotws/u0a155 (service)
+        com.android.vivo.tws.vivotws/.service.VivoAdapterService<=Proc{14774:com.vivo.hiboard/u0a109}
+    Proc #47: vis    F/ /BTOP ---NFU-T  t: 0 21789:com.vivo.ai.gptagent/1000 (service)
+        com.vivo.ai.gptagent/.GptAgentService<=Proc{16638:com.vivo.dis/u0a107}
+    Proc #29: vis    F/ /BTOP ---NFU-T  t: 0 15944:com.bbk.account/u0a82 (service)
+        com.bbk.account/.feature.server.service.AccountInfoService<=Proc{16638:com.vivo.dis/u0a107}
+    Proc #10: vis    F/ /BTOP ---NFU-T  t: 0 14141:com.tencent.soter.soterserver/u0a131 (service)
+    Proc #73: prev  +48 b/ /CEM  --------  t: 0 16863:com.vivo.email/u0a216 (upgrade-recent)
+    Proc #38: prev  +54 b/ /CEM  --------  t: 0 16310:com.bbk.appstore/u0a80 (upgrade-recent)
+    Proc #124: svcb   b/ /SVC  --------  t: 0 28829:com.vivo.sdkplugin/u0a153 (upgrade-static)
+    Proc #69: svcb   b/ /SVC  --------  t: 0 18268:com.vivo.devicereg/u0a391 (started-services)
+    Proc # 5: cch    b/ /CRE  --------  t: 0 28784:com.sprint.test/u0a405 (cch-rec)
+    Proc #56: cch+ 5 b/ /CEM  --------  t: 0 29112:com.vivo.timerwidget/u0a249 (cch-empty)
+    Proc #54: cch+ 5 b/ /CEM  --------  t: 0 17033:com.vivo.wallet/u0a265 (cch-empty)
+    Proc #46: cch+ 5 b/ /CEM  -------T  t: 0 30017:com.tencent.wetype/u0a404 (cch-empty)
+    Proc #41: cch+ 5 b/ /CEM  --------  t: 0 15777:com.vivo.aiservice/u0a77 (cch-empty)
+    Proc #39: cch+ 5 b/ /CEM  --------  t: 0 17591:com.vivo.gallery/u0a148 (cch-empty)
+    Proc #37: cch+ 5 b/ /CEM  --------  t: 0 17204:com.bbk.updater/u0a140 (cch-empty)
+    Proc #34: cch+ 5 b/ /CEM  --------  t: 0 18294:com.vivo.puresearch/u0a244 (cch-empty)
+    Proc #33: cch+ 5 b/ /CEM  --------  t: 0 23774:com.vivo.widgetweather/u0a225 (cch-empty)
+    Proc #32: cch+ 5 b/ /CEM  --------  t: 0 24321:com.vivo.doubletimezoneclock/u0a239 (cch-empty)
+    PID #27325: ProcessRecord{d887916 27325:com.vivo.magazine/u0a117}
+    PID #27955: ProcessRecord{53d3d50 27955:com.phoenix.read:push/u0a439}
+    PID #28261: ProcessRecord{b343d79 28261:com.phoenix.read:downloader/u0a439}
+    PID #28701: ProcessRecord{7df7af6 28701:com.vivo.appfilter/1000}
+    PID #28784: ProcessRecord{abd06e 28784:com.sprint.test/u0a405}
+    PID #28829: ProcessRecord{8bb1882 28829:com.vivo.sdkplugin/u0a153}
+    PID #29058: ProcessRecord{d909014 29058:com.vivo.healthwidget/u0a261}
+    PID #29111: ProcessRecord{f0a96de 29111:com.vivo.healthwidget:widgetProvider/u0a261}
+    PID #29112: ProcessRecord{6a1dc0b 29112:com.vivo.timerwidget/u0a249}
+    PID #29322: ProcessRecord{af67107 29322:com.android.camera/u0a149}
+    PID #29360: ProcessRecord{5ca9b18 29360:com.vivo.vivo3rdalgoservice/u0a145}
+    PID #29889: ProcessRecord{a854922 29889:com.vivo.musicwidgetmix/u0a371}
+    PID #30012: ProcessRecord{74b1e1e 30012:com.vivo.cipherchain/u0a93}
+    PID #30017: ProcessRecord{4ad2882 30017:com.tencent.wetype/u0a404}
+    PID #30255: ProcessRecord{abdb2b8 30255:com.tencent.mm/u0a336}
+    PID #30333: ProcessRecord{9050ae2 30333:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:7/u0a404i587}
+    PID #30420: ProcessRecord{c02d846 30420:com.tencent.mm:push/u0a336}
+    PID #30601: ProcessRecord{528df44 30601:com.android.mms:nlp/u0a61}
+    PID #30785: ProcessRecord{ae94c62 30785:com.sprint/u0a400}
+    PID #30973: ProcessRecord{db80ce9 30973:android:clip/1000}
+    PID #31363: ProcessRecord{c55d874 31363:com.vivo.seservice/u0a126}
+    PID #31482: ProcessRecord{a9ac175 31482:com.vivo.hybrid/u0a112}
+    PID #31532: ProcessRecord{8e04bff 31532:com.vivo.hybrid:cardv8service/u0a112}
+    PID #31790: ProcessRecord{71c8c9e 31790:com.android.mms:rcs/u0a61}
+    PID #32067: ProcessRecord{1128916 32067:com.vivo.aiengine/1000}
+    PID #32084: ProcessRecord{436f738 32084:com.iqoo.powersaving/1000}
+    PID #32158: ProcessRecord{7a5826d 32158:com.vivo.aiengine:vcode/1000}
+    PID #32458: ProcessRecord{fe4cba1 32458:com.vivo.frameworkui/u0a455}
+  mFgsStartTempAllowList:
+    u0a160:  duration=10000 callingUid=u0a343 reasonCode=ALARM_MANAGER_WHILE_IDLE reason=2a2c657 com.vivo.alarm.filter/u0 expiration=2026-12-29 02:51:34.865 (+6s790ms)
+    u0a343:  duration=10000 callingUid=u0a343 reasonCode=ALARM_MANAGER_WHILE_IDLE reason=2a2c657 com.vivo.alarm.filter/u0 expiration=2026-12-29 02:51:34.874 (+6s799ms)
+  Processes that are in background restricted:
+     # 0: ProcessRecord{ae94c62 30785:com.sprint/u0a400}
+  mAllowSpecifiedFifoScheduling=true
+  Total persistent processes: 21
+  mProcessesReady=true mSystemReady=true mBooted=true mFactoryTest=0
+  mBooting=false mCallFinishBooting=false mBootAnimationComplete=true
+  mLastPowerCheckUptime=+8d17h34m29s234ms
+  mAdjSeq=929419 mLruSeq=1489498
+  mNumNonCachedProcs=88 (160 total) mNumCachedHiddenProcs=9 mNumServiceProcs=5 mNewNumServiceProcs=5
+  mAllowLowerMemLevel=true mLastMemoryLevel=0 mLastNumProcesses=160
+  mLastIdleTime=+1d11h30m34s968ms mLowRamSinceLastIdle=0
+
+===== ACTIVITIES =====
+      topResumedActivity=ActivityRecord{129095127 u0 com.bbk.launcher2/.Launcher t6 d0}
+  ResumedActivity: ActivityRecord{129095127 u0 com.bbk.launcher2/.Launcher t6 d0}
+
+===== INSTRUMENT =====
+INSTRUMENTATION_STATUS: class=com.sprint.ui.ResultScreenTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.sprint.ui.ResultScreenTest:
+INSTRUMENTATION_STATUS: test=showsRealSegmentTimeSpeedProtocolRecentDeltaAndEvidenceActions
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_RESULT: shortMsg=Process crashed.
+INSTRUMENTATION_CODE: 0
+

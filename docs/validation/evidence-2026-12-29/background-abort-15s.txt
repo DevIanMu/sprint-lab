@@ -1,0 +1,57 @@
+  isLetterboxRunning=false
+  forceInFoldRatioForMultiTask=false
+  mAspectRatioBounds=Rect(0, 0 - 0, 0)
+mLastStarter:
+  mCurrentUser=0
+  mLastStartReason=startActivityAsUser
+  mLastStartActivityTimeMs=2026年12月29日 10:52:27
+  mLastStartActivityResult=3
+  mLaunchMode=unknown=-1  mLaunchFlags=0x0 mDoResume=false mAddingToTask=false mInTaskFragment=null
+  Visible recent tasks (most recent first):
+  * RecentTaskInfo #0: 
+    id=12546 userId=0 hasTask=false lastActiveTime=1061408645
+    baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=com.sprint/androidx.activity.ComponentActivity }
+    realActivity={com.sprint/androidx.activity.ComponentActivity}
+    isExcluded=false activityType=standard windowingMode=fullscreen supportsSplitScreenMultiWindow=true supportsMultiWindow=true
+    taskDescription { colorBackground=#fffafafa colorPrimary=#fff5f5f5 iconRes=/0 iconBitmap=false resizeMode=RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION minWidth=-1 minHeight=-1 colorBackgroundFloating=#ffffffff }
+     * RecentTaskInfo #1: 
+    id=12547 userId=0 hasTask=false lastActiveTime=1061408562
+    baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x12000000 cmp=com.sprint.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity }
+    realActivity={com.sprint.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity}
+
+ACTIVITY MANAGER CONTAINERS (dumpsys activity containers)
+ROOT type=undefined mode=fullscreen override-mode=undefined requested-bounds=[0,0][0,0] 
+└─ ROOT type=undefined mode=fullscreen override-mode=undefined requested-bounds=[0,0][0,0] bounds=[0,0][1260,2800]
+   └─ Display 0 name="内置屏幕" type=undefined mode=fullscreen override-mode=fullscreen requested-bounds=[0,0][1260,2800] bounds=[0,0][1260,2800]
+      ├─ Leaf:36:36 type=undefined mode=fullscreen override-mode=undefined requested-bounds=[0,0][0,0] bounds=[0,0][1260,2800]
+    Isolated #3: ProcessRecord{c1dcd8a 2777:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a334i589}
+  Active instrumentation:
+    Instrumentation #0: ActiveInstrumentation{6ce3a78 {com.sprint.test/androidx.test.runner.AndroidJUnitRunner} 1 procs}
+      mClass=ComponentInfo{com.sprint.test/androidx.test.runner.AndroidJUnitRunner} mFinished=false
+      mRunningProcesses:
+        #0: ProcessRecord{9687f61 31163:com.sprint/u0a400}
+      mTargetProcesses=[com.sprint]
+      mTargetInfo=ApplicationInfo{9baaf47 com.sprint}
+        packageName=com.sprint
+        labelRes=0x0 nonLocalizedLabel=Sprint icon=0x1080024 banner=0x0
+        createTimestamp=754770323
+      mWatcher=android.app.IInstrumentationWatcher$Stub$Proxy@c6fa551
+      mUiAutomationConnection=android.app.IUiAutomationConnection$Stub$Proxy@d8e41b6
+mHasBackgroundActivityStartsPermission=true
+mHasBackgroundForegroundServiceStartsPermission=true
+      mArguments=Bundle[mParcelledData.dataSize=216]
+  OOM levels:
+    -900: SYSTEM_ADJ (   73,728K)
+    -800: PERSISTENT_PROC_ADJ (   73,728K)
+    -700: PERSISTENT_SERVICE_ADJ (   73,728K)
+===== INSTRUMENT =====
+INSTRUMENTATION_STATUS: class=com.sprint.ui.ResultScreenTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.sprint.ui.ResultScreenTest:
+INSTRUMENTATION_STATUS: test=showsRealSegmentTimeSpeedProtocolRecentDeltaAndEvidenceActions
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_RESULT: shortMsg=Process crashed.
+INSTRUMENTATION_CODE: 0

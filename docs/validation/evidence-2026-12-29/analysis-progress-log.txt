@@ -1,0 +1,1 @@
+[2.4s] 本地分析与候选确认 | 分析失败 · 视频已保留 | The producer output buffer format 0x7f000010 doesn't match the ImageReader's configured buffer format 0x1.。原视频已保留，未生成任何成绩，可重试分析或全人工选帧 | 重试分析

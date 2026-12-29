@@ -1,0 +1,16 @@
+TOTAL classes=14 methods=46 pass=43 fail=0 skip=3 other=0
+  AnalysisScreenTest: {'pass': 6, 'fail': 0, 'skip': 0}
+  Camera2ProbeTest: {'pass': 1, 'fail': 0, 'skip': 0}
+  CaptureScreenTest: {'pass': 3, 'fail': 0, 'skip': 0}
+  CodecVideoFrameDecoderTest: {'pass': 0, 'fail': 0, 'skip': 1}
+  GateCalibrationWorkspaceTest: {'pass': 3, 'fail': 0, 'skip': 0}
+  HistoryScreenTest: {'pass': 5, 'fail': 0, 'skip': 0}
+  MediaPipePoseEngineTest: {'pass': 0, 'fail': 0, 'skip': 1}
+  ResultScreenTest: {'pass': 5, 'fail': 0, 'skip': 0}
+  ReviewScreenTest: {'pass': 4, 'fail': 0, 'skip': 0}
+  SiteSetupScreenTest: {'pass': 3, 'fail': 0, 'skip': 0}
+  SprintAnalyzerTest: {'pass': 0, 'fail': 0, 'skip': 1}
+  SprintCameraControllerTest: {'pass': 5, 'fail': 0, 'skip': 0}
+  SprintDatabaseMigrationTest: {'pass': 1, 'fail': 0, 'skip': 0}
+  SprintRepositoryTest: {'pass': 7, 'fail': 0, 'skip': 0}
+Time: 40.751

@@ -1,0 +1,31 @@
+--------- beginning of main
+12-29 14:35:26.089 10858 10884 I Camera2CaptureChannelFactory: Camera 0 preview template=3, AE_TARGET_FPS_RANGE=[60, 60], targets=1
+12-29 14:35:26.095 10858 10884 I Camera2CaptureChannelFactory: Camera 0 record template=3, AE_TARGET_FPS_RANGE=[60, 60], targets=2
+12-29 14:36:57.964 13809 13809 I Camera2CaptureChannelFactory: Camera 0 preview template=3, AE_TARGET_FPS_RANGE=[60, 60], targets=1
+12-29 14:36:57.969 13809 13809 I Camera2CaptureChannelFactory: Camera 0 record template=3, AE_TARGET_FPS_RANGE=[60, 60], targets=2
+12-29 14:37:00.332 13809 14150 I SensorFrameRateDiagnostics: Camera 0 preview completed=60, measuredFps=30.00, sensorFrameDurationNs=33350000, AE_TARGET_FPS_RANGE=[60, 60], intervals=59
+12-29 14:37:08.511 13809 13809 I Camera2CaptureChannelFactory: Camera 0 preview template=3, AE_TARGET_FPS_RANGE=[60, 60], targets=1
+12-29 14:37:08.517 13809 13809 I Camera2CaptureChannelFactory: Camera 0 record template=3, AE_TARGET_FPS_RANGE=[60, 60], targets=2
+12-29 14:37:10.877 13809 14725 I SensorFrameRateDiagnostics: Camera 0 preview completed=60, measuredFps=30.00, sensorFrameDurationNs=33350000, AE_TARGET_FPS_RANGE=[60, 60], intervals=59
+12-29 14:37:12.879 13809 14725 I SensorFrameRateDiagnostics: Camera 0 preview completed=120, measuredFps=30.00, sensorFrameDurationNs=33350000, AE_TARGET_FPS_RANGE=[60, 60], intervals=60
+12-29 14:37:13.686 13809 13809 I Camera2CaptureChannelFactory: Camera 0 preview template=3, AE_TARGET_FPS_RANGE=[60, 60], targets=1
+12-29 14:37:13.691 13809 13809 I Camera2CaptureChannelFactory: Camera 0 record template=3, AE_TARGET_FPS_RANGE=[60, 60], targets=2
+12-29 14:37:16.028 13809 15573 I SensorFrameRateDiagnostics: Camera 0 preview completed=60, measuredFps=30.00, sensorFrameDurationNs=33350000, AE_TARGET_FPS_RANGE=[60, 60], intervals=59
+12-29 14:37:18.025 13809 15573 I SensorFrameRateDiagnostics: Camera 0 preview completed=120, measuredFps=30.00, sensorFrameDurationNs=33350000, AE_TARGET_FPS_RANGE=[60, 60], intervals=60
+12-29 14:37:20.024 13809 15573 I SensorFrameRateDiagnostics: Camera 0 preview completed=180, measuredFps=30.00, sensorFrameDurationNs=33350000, AE_TARGET_FPS_RANGE=[60, 60], intervals=60
+12-29 14:37:22.031 13809 15573 I SensorFrameRateDiagnostics: Camera 0 preview completed=240, measuredFps=30.00, sensorFrameDurationNs=33350000, AE_TARGET_FPS_RANGE=[60, 60], intervals=60
+12-29 14:37:24.035 13809 15573 I SensorFrameRateDiagnostics: Camera 0 preview completed=300, measuredFps=30.00, sensorFrameDurationNs=33350000, AE_TARGET_FPS_RANGE=[60, 60], intervals=60
+12-29 14:37:26.031 13809 15573 I SensorFrameRateDiagnostics: Camera 0 preview completed=360, measuredFps=30.00, sensorFrameDurationNs=33350000, AE_TARGET_FPS_RANGE=[60, 60], intervals=60
+12-29 14:37:28.036 13809 15573 I SensorFrameRateDiagnostics: Camera 0 preview completed=420, measuredFps=30.00, sensorFrameDurationNs=33350000, AE_TARGET_FPS_RANGE=[60, 60], intervals=60
+12-29 14:37:30.561 13809 15573 I SensorFrameRateDiagnostics: Camera 0 record completed=60, measuredFps=30.00, sensorFrameDurationNs=33350000, AE_TARGET_FPS_RANGE=[60, 60], intervals=59
+12-29 14:37:32.565 13809 15573 I SensorFrameRateDiagnostics: Camera 0 record completed=120, measuredFps=30.00, sensorFrameDurationNs=33350000, AE_TARGET_FPS_RANGE=[60, 60], intervals=60
+12-29 14:37:34.566 13809 15573 I SensorFrameRateDiagnostics: Camera 0 record completed=180, measuredFps=30.00, sensorFrameDurationNs=33350000, AE_TARGET_FPS_RANGE=[60, 60], intervals=60
+12-29 14:37:36.565 13809 15573 I SensorFrameRateDiagnostics: Camera 0 record completed=240, measuredFps=30.00, sensorFrameDurationNs=33350000, AE_TARGET_FPS_RANGE=[60, 60], intervals=60
+12-29 14:37:38.565 13809 15573 I SensorFrameRateDiagnostics: Camera 0 record completed=300, measuredFps=30.00, sensorFrameDurationNs=33350000, AE_TARGET_FPS_RANGE=[60, 60], intervals=60
+12-29 14:37:40.566 13809 15573 I SensorFrameRateDiagnostics: Camera 0 record completed=360, measuredFps=30.00, sensorFrameDurationNs=33350000, AE_TARGET_FPS_RANGE=[60, 60], intervals=60
+12-29 14:37:42.570 13809 15573 I SensorFrameRateDiagnostics: Camera 0 record completed=420, measuredFps=30.00, sensorFrameDurationNs=33350000, AE_TARGET_FPS_RANGE=[60, 60], intervals=60
+12-29 14:37:44.567 13809 15573 I SensorFrameRateDiagnostics: Camera 0 record completed=480, measuredFps=30.00, sensorFrameDurationNs=33350000, AE_TARGET_FPS_RANGE=[60, 60], intervals=60
+12-29 14:37:46.565 13809 15573 I SensorFrameRateDiagnostics: Camera 0 record completed=540, measuredFps=30.00, sensorFrameDurationNs=33350000, AE_TARGET_FPS_RANGE=[60, 60], intervals=60
+12-29 14:37:48.563 13809 15573 I SensorFrameRateDiagnostics: Camera 0 record completed=600, measuredFps=30.00, sensorFrameDurationNs=33350000, AE_TARGET_FPS_RANGE=[60, 60], intervals=60
+12-29 14:37:50.569 13809 15573 I SensorFrameRateDiagnostics: Camera 0 record completed=660, measuredFps=30.00, sensorFrameDurationNs=33350000, AE_TARGET_FPS_RANGE=[60, 60], intervals=60
+12-29 14:37:52.563 13809 15573 I SensorFrameRateDiagnostics: Camera 0 record completed=720, measuredFps=30.00, sensorFrameDurationNs=33350000, AE_TARGET_FPS_RANGE=[60, 60], intervals=60

@@ -1,0 +1,8 @@
+--------- beginning of main
+12-29 09:58:11.475 15031 20853 E FormalHASDK: DeviceUtil==> invokeStaticFun fail
+12-29 09:58:11.475 15031 20853 E FormalHASDK: DeviceUtil==> invokeStaticFun fail
+12-29 09:58:11.475 15031 20853 E FormalHASDK: DeviceUtil==> invokeStaticFun fail
+12-29 09:58:11.475 15031 20853 E FormalHASDK: DeviceUtil==> invokeStaticFun fail
+12-29 09:58:11.475 15031 20853 E FormalHASDK: DeviceUtil==> invokeStaticFun fail
+12-29 09:58:14.474 20854 20854 E dumpsys : BBinder_init Processname  dumpsys  
+12-29 09:58:14.474 20854 20854 E dumpsys : BBinder_init hasGetProcessName  dumpsys

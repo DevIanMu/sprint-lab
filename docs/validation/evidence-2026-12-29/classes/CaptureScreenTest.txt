@@ -1,0 +1,8 @@
+INSTRUMENTATION_STATUS: class=com.sprint.ui.CaptureScreenTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: stream=
+com.sprint.ui.CaptureScreenTest:
+INSTRUMENTATION_STATUS: test=captureSingleScreenPrimaryButtonAndDrawerPositionsStayFixed
+INSTRUMENTATION_STATUS_CODE: 1

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sprint · 分段测速流程原型</title>
+  <!--
+    Junior pass assumptions:
+    - 单机 Flow demo，不是页面平铺；所有视频、轨迹和成绩均为模拟。
+    - 信息页竖屏，标定/录像/复核横屏；视觉以 docs/DESIGN-visual.md 为准。
+    - 本版只确认流程与状态容量，真实素材和精细交互在 Full pass 加入。
+  -->
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+  <style>
+    :root{--canvas:#fefdfc;--surface:#fff;--ink:#25221e;--muted:#6f6c69;--line:#e4e4e4;--primary:#e34432;--lip:#ffb399;--dark:#151312;--sage:#78a271;--peach:#fff6f0}
+    *{box-sizing:border-box}body{margin:0;background:#f3efeb;color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}button,input{font:inherit}
+    .stage{min-height:100vh;padding:28px;display:flex;flex-direction:column;align-items:center;gap:18px;overflow:auto}.demo-note{font-size:13px;color:var(--muted);letter-spacing:.04em}.screen{height:100%;background:var(--canvas);display:flex;flex-direction:column}.screen.dark{background:var(--dark);color:#fff}
+    .app-header{padding:20px 20px 12px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}.app-header h1{font:700 24px Figtree,sans-serif}.app-body{padding:20px;flex:1}.app-body h2{font:700 28px Figtree,sans-serif;margin:0 0 8px}.app-body p{line-height:1.6;color:var(--muted)}.dark .app-body p{color:#c9c4bf}
+    .placeholder{min-height:260px;border:1px dashed #aaa;border-radius:12px;display:grid;place-items:center;text-align:center;padding:24px;margin:20px 0;background:rgba(255,255,255,.04)}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}.primary,.secondary{border:0;border-radius:12px;min-height:46px;padding:12px 18px;cursor:pointer}.primary{background:var(--primary);color:white;box-shadow:0 3px 0 var(--lip);font-weight:700}.secondary{background:#f0efef;color:var(--ink)}
+    .flow-nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:1000px}.flow-nav button{border:1px solid #d8d7d6;background:#fff;border-radius:999px;padding:7px 11px;cursor:pointer;color:#555}.flow-nav button.active{background:#ebf5f0;border-color:var(--sage);color:#25221e}
+    .fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.field{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}.field small{display:block;color:var(--muted);margin-bottom:5px}.field input{width:100%;border:0;background:transparent;color:inherit;font-size:18px;font-weight:600}
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="text/babel">
+    const { useState } = React;
+
+    const androidFrameStyles = {
+      wrapper:{display:'inline-block',padding:10,background:'#1a1a1a',borderRadius:44,boxShadow:'0 0 0 2px #2a2a2a,0 20px 60px rgba(0,0,0,.3)',position:'relative',maxWidth:'calc(100vw - 24px)',overflow:'auto'},
+      screen:{position:'relative',borderRadius:36,overflow:'hidden',background:'#fff'},
+      statusBar:{position:'absolute',top:0,left:0,right:0,height:32,display:'flex',alignItems:'center',justifyContent:'space-between',padding:'0 24px',fontSize:14,fontWeight:500,zIndex:20,pointerEvents:'none'},
+      punchHole:{position:'absolute',top:10,left:'50%',transform:'translateX(-50%)',width:14,height:14,background:'#000',borderRadius:'50%',zIndex:30},
+      content:{position:'absolute',top:32,left:0,right:0,bottom:24,overflow:'auto'},
+      navBar:{position:'absolute',bottom:0,left:0,right:0,height:24,display:'flex',alignItems:'center',justifyContent:'center',zIndex:10},
+      navButton:{width:100,height:4,borderRadius:999}
+    };
+
+    function AndroidFrame({children,width=412,height=892,darkMode=false}){
+      return <div style={androidFrameStyles.wrapper}><div style={{...androidFrameStyles.screen,width,height,background:darkMode?'#000':'#fff'}}>
+        <div style={{...androidFrameStyles.statusBar,color:darkMode?'#fff':'#1a1a1a'}}><span>9:41</span><span>100%</span></div>
+        <div style={androidFrameStyles.punchHole}/><div style={androidFrameStyles.content}>{children}</div>
+        <div style={androidFrameStyles.navBar}><div style={{...androidFrameStyles.navButton,background:darkMode?'rgba(255,255,255,.5)':'rgba(0,0,0,.4)'}}/></div>
+      </div></div>;
+    }
+
+    const screenMeta = {
+      home:{title:'测速首页',orientation:'portrait',description:'当前场地、30 米助跑、5 米分段、最近成绩与开始测试。'},
+      setup:{title:'首次场地标定',orientation:'landscape',description:'输入测试协议和距离，选择镜头，标定起点与终点门线。'},
+      confirm:{title:'固定场地模板确认',orientation:'landscape',description:'确认门线对齐，编辑本次准备时间和录像等待窗口。'},
+      countdown:{title:'准备倒计时',orientation:'landscape',description:'默认 60 秒准备，最后 10 秒提示，用户前往助跑起点。'},
+      recording:{title:'完整录像等待窗口',orientation:'landscape',description:'他人正向、反向经过均不提前停止；用户确认安全后起跑。'},
+      analyzing:{title:'本地分析',orientation:'portrait',description:'分离人员轨迹、过滤方向、提取候选和髋部过线事件。'},
+      candidates:{title:'候选跑动选择',orientation:'portrait',description:'多个同向快速候选由用户选择本人跑动。'},
+      result:{title:'成绩页',orientation:'portrait',description:'时间、最高分段平均速度、协议、PB 差值与视频证据。'},
+      review:{title:'关键帧复核',orientation:'landscape',description:'逐帧调整起终点，实时重新计算并保存人工复核结果。'},
+      history:{title:'历史与趋势',orientation:'portrait',description:'仅比较相同测试目标、助跑距离、分段距离和协议的成绩。'}
+    };
+
+    function Placeholder({meta,onNext,onHome}){
+      const isSetup=meta.key==='setup';
+      return <div className={'screen '+(meta.orientation==='landscape'?'dark':'')}>
+        <div className="app-header"><h1>Sprint</h1><span>交互骨架 · 模拟</span></div>
+        <div className="app-body"><h2>{meta.title}</h2><p>{meta.description}</p>
+          {isSetup&&<div className="fields"><label className="field"><small>准备时间（秒）</small><input defaultValue="60"/></label><label className="field"><small>录像窗口（秒）</small><input defaultValue="60"/></label></div>}
+          <div className="placeholder">Full pass：{meta.title}<br/>真实素材与高保真组件待填</div>
+          <div className="actions"><button className="primary" onClick={onNext}>继续流程</button><button className="secondary" onClick={onHome}>返回首页</button></div>
+        </div>
+      </div>;
+    }
+
+    function App(){
+      const [screen,setScreen]=useState('home');
+      const order=['home','setup','confirm','countdown','recording','analyzing','candidates','result','review','history'];
+      const meta={...screenMeta[screen],key:screen};
+      const landscape=meta.orientation==='landscape';
+      const next=()=>{const i=order.indexOf(screen);setScreen(order[Math.min(i+1,order.length-1)]);};
+      return <div className="stage">
+        <div className="demo-note">SPRINT FLOW · 所有画面、人物、识别和成绩均为模拟</div>
+        <AndroidFrame width={landscape?760:412} height={landscape?430:892} darkMode={landscape}>
+          <Placeholder meta={meta} onNext={next} onHome={()=>setScreen('home')}/>
+        </AndroidFrame>
+        <nav className="flow-nav" aria-label="原型页面导航">{order.map(key=><button key={key} className={key===screen?'active':''} onClick={()=>setScreen(key)}>{screenMeta[key].title}</button>)}</nav>
+      </div>;
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+  </script>
+</body>
+</html>
