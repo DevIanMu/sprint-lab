@@ -12,6 +12,7 @@ import java.util.concurrent.ConcurrentHashMap
 interface DraftMeasurementConfigStore {
     fun read(id: String): String?
     fun write(id: String, json: String): Boolean
+    fun delete(id: String): Boolean = false
 }
 
 class FileDraftMeasurementConfigStore internal constructor(
@@ -60,6 +61,17 @@ class FileDraftMeasurementConfigStore internal constructor(
             } finally {
                 tmpPath?.let { path -> runCatching { Files.deleteIfExists(path) } }
             }
+        }
+    }
+
+    override fun delete(id: String): Boolean {
+        if (!SAFE_ID.matches(id)) return false
+        return synchronized(perIdLock(id)) {
+            val canonicalDir = runCatching { dir.canonicalFile }.getOrNull() ?: return@synchronized false
+            val file = File(canonicalDir, "$id.json")
+            if (file.parentFile != canonicalDir) return@synchronized false
+            if (!file.exists()) return@synchronized true
+            runCatching { file.delete() }.getOrDefault(false) || !file.exists()
         }
     }
 

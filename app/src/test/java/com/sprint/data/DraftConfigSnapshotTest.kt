@@ -50,7 +50,38 @@ class DraftConfigSnapshotTest {
         assertEquals(60, decoded?.prepSeconds)
         assertEquals("WindowTimeout", decoded?.reason)
         assertNull(decoded?.gates)
+        assertNull(decoded?.videoCreatedAtEpochMs)
+        assertNull(decoded?.videoCreatedAtSource)
+        assertNull(decoded?.sourceVideoName)
+        assertNull(decoded?.videoDurationUs)
+        assertNull(decoded?.nominalFps)
         assertNull(DraftConfigSnapshotCodec.decode("not json"))
+    }
+
+    @Test
+    fun `snapshot codec roundtrips imported video provenance fields`() {
+        val original = DraftConfigSnapshot(
+            siteId = "imported_video",
+            prepSeconds = 60,
+            windowSeconds = 60,
+            fps = 30,
+            reason = "ImportedVideo",
+            target = TestTarget.MaxSpeed,
+            runUpMeters = 30.0,
+            distanceMeters = 5.0,
+            direction = RunningDirection.LeftToRight,
+            gates = gates,
+            runUpCm = 3000,
+            distanceMm = 5000,
+            gatesVerified = false,
+            videoCreatedAtEpochMs = 1_782_000_000_123L,
+            videoCreatedAtSource = "mvhd",
+            sourceVideoName = "训练 视频.mp4",
+            videoDurationUs = 12_345_678L,
+            nominalFps = 30.0,
+        )
+
+        assertEquals(original, DraftConfigSnapshotCodec.decode(DraftConfigSnapshotCodec.encode(original)))
     }
 
     @Test
@@ -176,5 +207,53 @@ class DraftConfigSnapshotTest {
         assertTrue(frozen.gatesVerified)
         assertEquals(calibrated.direction, frozen.direction)
         assertTrue(frozen.distanceM != 99.0)
+    }
+
+    @Test
+    fun `canonical resolution and gate calibration preserve imported video provenance`() {
+        val original = DraftConfigSnapshot(
+            siteId = "imported_video",
+            prepSeconds = 60,
+            windowSeconds = 60,
+            fps = 30,
+            reason = "ImportedVideo",
+            target = TestTarget.MaxSpeed,
+            runUpMeters = 30.0,
+            distanceMeters = 5.0,
+            direction = RunningDirection.LeftToRight,
+            gates = gates,
+            runUpCm = 3000,
+            distanceMm = 5000,
+            gatesVerified = true,
+            updatedAtEpochMs = 1_000L,
+            videoCreatedAtEpochMs = 1_782_000_000_123L,
+            videoCreatedAtSource = "mvhd",
+            sourceVideoName = "训练 视频.mp4",
+            videoDurationUs = 12_345_678L,
+            nominalFps = 30.0,
+        )
+
+        val resolved = requireNotNull(
+            resolveDraftMeasurement(
+                draft = null,
+                templates = emptyList(),
+                fallbackSite = null,
+                sidecarConfigJson = DraftConfigSnapshotCodec.encode(original),
+            ),
+        )
+        assertImportedProvenance(DraftConfigSnapshotCodec.decode(resolved.configSnapshotJson))
+
+        val calibrated = requireNotNull(
+            applyGateCalibrationToMeasurement(resolved, defaultGatePair(), frameLoaded = true, nowEpochMs = 2_000L),
+        )
+        assertImportedProvenance(DraftConfigSnapshotCodec.decode(calibrated.configSnapshotJson))
+    }
+
+    private fun assertImportedProvenance(snapshot: DraftConfigSnapshot?) {
+        assertEquals(1_782_000_000_123L, snapshot?.videoCreatedAtEpochMs)
+        assertEquals("mvhd", snapshot?.videoCreatedAtSource)
+        assertEquals("训练 视频.mp4", snapshot?.sourceVideoName)
+        assertEquals(12_345_678L, snapshot?.videoDurationUs)
+        assertEquals(30.0, snapshot?.nominalFps)
     }
 }

@@ -148,6 +148,28 @@ class SprintRepository(
         return dao.byId(id)
     }
 
+    suspend fun updateDraftMeasurementConfig(
+        id: String,
+        protocol: ProtocolKey,
+        configSnapshotJson: String,
+    ): RecordEntity? {
+        dao.updateDraftMeasurementConfig(
+            id = id,
+            target = protocol.target.name,
+            runUpCm = protocol.runUpCm,
+            distanceMm = protocol.distanceMm,
+            configSnapshotJson = configSnapshotJson,
+        )
+        val current = dao.byId(id) ?: return null
+        if (current.id != id || current.status == RecordStatus.CONFIRMED) return null
+        return current.takeIf {
+            it.target == protocol.target.name &&
+                it.runUpCm == protocol.runUpCm &&
+                it.distanceMm == protocol.distanceMm &&
+                it.configSnapshotJson == configSnapshotJson
+        }
+    }
+
     suspend fun deleteDraft(id: String): Boolean {
         val existing = dao.byId(id) ?: return false
         if (existing.status == RecordStatus.CONFIRMED) return false

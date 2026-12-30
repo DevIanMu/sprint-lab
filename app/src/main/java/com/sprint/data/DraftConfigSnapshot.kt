@@ -32,6 +32,11 @@ data class DraftConfigSnapshot(
     val actualFps: Double? = null,
     val selectedTrackId: Long? = null,
     val qualityWarnings: List<String> = emptyList(),
+    val videoCreatedAtEpochMs: Long? = null,
+    val videoCreatedAtSource: String? = null,
+    val sourceVideoName: String? = null,
+    val videoDurationUs: Long? = null,
+    val nominalFps: Double? = null,
 )
 
 object DraftConfigSnapshotCodec {
@@ -59,6 +64,11 @@ object DraftConfigSnapshotCodec {
             "actualFps" to snapshot.actualFps,
             "selectedTrackId" to snapshot.selectedTrackId,
             "qualityWarnings" to snapshot.qualityWarnings,
+            "videoCreatedAtEpochMs" to snapshot.videoCreatedAtEpochMs,
+            "videoCreatedAtSource" to snapshot.videoCreatedAtSource,
+            "sourceVideoName" to snapshot.sourceVideoName,
+            "videoDurationUs" to snapshot.videoDurationUs,
+            "nominalFps" to snapshot.nominalFps,
             "gates" to snapshot.gates?.let { g ->
                 listOf(g.start.a.x, g.start.a.y, g.start.b.x, g.start.b.y, g.finish.a.x, g.finish.a.y, g.finish.b.x, g.finish.b.y)
             },
@@ -105,6 +115,11 @@ object DraftConfigSnapshotCodec {
             actualFps = (map["actualFps"] as? Number)?.toDouble(),
             selectedTrackId = (map["selectedTrackId"] as? Number)?.toLong(),
             qualityWarnings = (map["qualityWarnings"] as? List<*>)?.mapNotNull { it as? String }?.distinct().orEmpty(),
+            videoCreatedAtEpochMs = (map["videoCreatedAtEpochMs"] as? Number)?.toLong(),
+            videoCreatedAtSource = map["videoCreatedAtSource"] as? String,
+            sourceVideoName = map["sourceVideoName"] as? String,
+            videoDurationUs = (map["videoDurationUs"] as? Number)?.toLong(),
+            nominalFps = (map["nominalFps"] as? Number)?.toDouble(),
         )
     }
 }
@@ -190,6 +205,11 @@ fun resolveDraftMeasurement(
         actualFps = primarySnapshot?.actualFps ?: site?.fps?.toDouble(),
         selectedTrackId = primarySnapshot?.selectedTrackId,
         qualityWarnings = primarySnapshot?.qualityWarnings.orEmpty(),
+        videoCreatedAtEpochMs = primarySnapshot?.videoCreatedAtEpochMs,
+        videoCreatedAtSource = primarySnapshot?.videoCreatedAtSource,
+        sourceVideoName = primarySnapshot?.sourceVideoName,
+        videoDurationUs = primarySnapshot?.videoDurationUs,
+        nominalFps = primarySnapshot?.nominalFps,
     )
     return ResolvedDraftMeasurement(
         protocol = ProtocolKey(target, runUpCm, distanceMm),
@@ -298,6 +318,11 @@ fun applyGateCalibrationToMeasurement(
         actualFps = previous?.actualFps ?: base.site?.fps?.toDouble(),
         selectedTrackId = previous?.selectedTrackId,
         qualityWarnings = previous?.qualityWarnings.orEmpty(),
+        videoCreatedAtEpochMs = previous?.videoCreatedAtEpochMs,
+        videoCreatedAtSource = previous?.videoCreatedAtSource,
+        sourceVideoName = previous?.sourceVideoName,
+        videoDurationUs = previous?.videoDurationUs,
+        nominalFps = previous?.nominalFps,
     )
     return base.copy(
         gates = newGates,

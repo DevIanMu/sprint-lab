@@ -1,5 +1,7 @@
 package com.sprint.ui.setup
 
+import android.graphics.Bitmap
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -28,8 +30,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.sprint.core.measurement.Gate
@@ -51,6 +56,7 @@ import com.sprint.ui.components.SprintBadge
 import com.sprint.ui.components.SprintChoiceTile
 import com.sprint.ui.components.SprintNumberField
 import com.sprint.ui.components.SprintSecondaryButton
+import com.sprint.ui.components.VideoAspectFrame
 import com.sprint.ui.components.captureReferenceFrame
 import com.sprint.ui.components.formatTimingNumber
 import com.sprint.ui.components.rememberCameraPermissionGate
@@ -61,6 +67,15 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 import java.io.File
 import kotlin.coroutines.resume
+
+/** [fpsText] 使用 "30.0fps" 这类紧凑格式，完整来源说明放在抽屉信息卡。 */
+data class StaticPreviewMeta(
+    val displayName: String,
+    val createdAtText: String,
+    val fpsText: String,
+    val resolutionAndDurationText: String,
+    val fpsSourceText: String = "",
+)
 
 @Composable
 fun SiteSetupScreen(
@@ -73,11 +88,15 @@ fun SiteSetupScreen(
     onPersistGlobalTiming: suspend (TimingConfig) -> Unit = {},
     onPersistSiteTiming: suspend (String, TimingConfig) -> Unit = { _, _ -> },
     onPersistSessionTiming: (TimingConfig?) -> Unit = {},
+    staticPreviewFrame: Bitmap? = null,
+    staticPreviewMeta: StaticPreviewMeta? = null,
+    externalErrorMessage: String? = null,
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val state by viewModel.uiState.collectAsState()
-    val permissionGate = rememberCameraPermissionGate(autoRequest = useSurfacePreview)
+    val isStaticPreview = staticPreviewFrame != null
+    val permissionGate = rememberCameraPermissionGate(autoRequest = useSurfacePreview && !isStaticPreview)
     val bridge = remember { SetupPreviewBridge(context, scope) }
     val latestConfig by rememberUpdatedState(state.captureResolution.config)
     val latestPermission by rememberUpdatedState(permissionGate.state)
@@ -85,12 +104,14 @@ fun SiteSetupScreen(
     var drawerOpen by remember { mutableStateOf(false) }
 
     LaunchedEffect(
+        isStaticPreview,
         permissionGate.state,
         state.captureResolution.config?.cameraId,
         state.captureResolution.config?.size,
         state.captureResolution.config?.fps,
         previewSurfaceTick,
     ) {
+        if (isStaticPreview) return@LaunchedEffect
         bridge.sync(latestConfig, latestPermission == CameraPermissionState.Granted)
     }
 
@@ -106,7 +127,11 @@ fun SiteSetupScreen(
         drawerOpen = drawerOpen,
         onDrawerOpenChange = { drawerOpen = it },
         modifier = modifier,
-        topMeta = "${formatTimingNumber(state.distanceMeters)}m · ${state.captureResolution.actualFps ?: state.requestedFps}fps",
+        topMeta = if (isStaticPreview) {
+            "${formatTimingNumber(state.distanceMeters)}m · ${staticPreviewMeta?.fpsText ?: "帧率解析中"}"
+        } else {
+            "${formatTimingNumber(state.distanceMeters)}m · ${state.captureResolution.actualFps ?: state.requestedFps}fps"
+        },
         onBack = onCancel,
         backTag = "setupBackButton",
         rightAction = {
@@ -114,6 +139,12 @@ fun SiteSetupScreen(
                 onClick = {
                     scope.launch {
                         val base = viewModel.buildTemplate() ?: return@launch
+                        if (isStaticPreview) {
+                            val finalTemplate = base.copy(referenceImagePath = null)
+                            onSaveTemplate(finalTemplate)
+                            onDone(finalTemplate)
+                            return@launch
+                        }
                         var refPath = base.referenceImagePath
                         if (useSurfacePreview) {
                             val captured = suspendCancellableCoroutine<String?> { cont ->
@@ -130,36 +161,64 @@ fun SiteSetupScreen(
                     }
                 },
                 enabled = state.gateValidation.isValid,
-                contentDescription = "保存模板并继续",
+                contentDescription = if (isStaticPreview) "确认门线并开始分析" else "保存模板并继续",
                 tag = "setupPrimaryButton",
             )
         },
         previewContent = { contentModifier ->
-            CameraPreviewSurface(
-                modifier = contentModifier,
-                useSurfaceView = useSurfacePreview,
-                captureConfig = latestConfig,
-                onSurfaceReady = { surface, surfaceView ->
-                    bridge.onSurfaceReady(surface, surfaceView, latestConfig, latestPermission == CameraPermissionState.Granted)
-                    previewSurfaceTick++
-                },
-                onSurfaceDestroyed = {
-                    bridge.onSurfaceDestroyed()
-                    previewSurfaceTick++
-                },
-            )
-            ReferenceImageOverlay(
-                imagePath = state.referenceImagePath,
-                visible = state.showReferenceOverlay,
-            )
-            GateOverlay(
-                gates = state.gates,
-                direction = state.direction,
-                modifier = Modifier.fillMaxSize(),
-                editable = true,
-                onMoveGate = viewModel::moveGate,
-                onMoveEndpoint = viewModel::dragEndpoint,
-            )
+            val frame = staticPreviewFrame
+            if (isStaticPreview && frame != null) {
+                Box(
+                    modifier = contentModifier.fillMaxSize().background(SprintColors.CameraCanvas),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    VideoAspectFrame(width = frame.width, height = frame.height) {
+                        Box(modifier = Modifier.fillMaxSize()) {
+                            Image(
+                                bitmap = frame.asImageBitmap(),
+                                contentDescription = "导入视频第一帧",
+                                contentScale = ContentScale.Fit,
+                                modifier = Modifier.fillMaxSize(),
+                                alignment = Alignment.Center,
+                            )
+                            GateOverlay(
+                                gates = state.gates,
+                                direction = state.direction,
+                                modifier = Modifier.fillMaxSize(),
+                                editable = true,
+                                onMoveGate = viewModel::moveGate,
+                                onMoveEndpoint = viewModel::dragEndpoint,
+                            )
+                        }
+                    }
+                }
+            } else {
+                CameraPreviewSurface(
+                    modifier = contentModifier,
+                    useSurfaceView = useSurfacePreview,
+                    captureConfig = latestConfig,
+                    onSurfaceReady = { surface, surfaceView ->
+                        bridge.onSurfaceReady(surface, surfaceView, latestConfig, latestPermission == CameraPermissionState.Granted)
+                        previewSurfaceTick++
+                    },
+                    onSurfaceDestroyed = {
+                        bridge.onSurfaceDestroyed()
+                        previewSurfaceTick++
+                    },
+                )
+                ReferenceImageOverlay(
+                    imagePath = state.referenceImagePath,
+                    visible = state.showReferenceOverlay,
+                )
+                GateOverlay(
+                    gates = state.gates,
+                    direction = state.direction,
+                    modifier = Modifier.fillMaxSize(),
+                    editable = true,
+                    onMoveGate = viewModel::moveGate,
+                    onMoveEndpoint = viewModel::dragEndpoint,
+                )
+            }
         },
         topStatus = {
             Box(
@@ -168,7 +227,11 @@ fun SiteSetupScreen(
                     .background(Color(0x99151312))
                     .padding(horizontal = 12.dp, vertical = 7.dp),
             ) {
-                Text("拖动门线对齐跑道 · $dirText", color = SprintColors.CameraInk, style = SprintType.Badge)
+                Text(
+                    text = if (isStaticPreview) "导入视频首帧 · 拖动门线对齐分段起终点 · $dirText" else "拖动门线对齐跑道 · $dirText",
+                    color = SprintColors.CameraInk,
+                    style = SprintType.Badge,
+                )
             }
         },
         overlayContent = {
@@ -182,9 +245,64 @@ fun SiteSetupScreen(
                 if (!state.gateValidation.isValid) {
                     GateValidationWarning(warnings = state.gateValidation.warnings)
                 }
+                externalErrorMessage?.takeIf { it.isNotBlank() }?.let { message ->
+                    Text(
+                        text = message,
+                        color = SprintColors.Ink,
+                        style = SprintType.Caption,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .background(SprintColors.TagOrange, SprintShapes.Sm)
+                            .padding(10.dp)
+                            .testTag("importGateSaveError"),
+                    )
+                }
             }
         },
         drawerContent = {
+            if (isStaticPreview) {
+                CameraDrawerSectionTitle("导入视频信息")
+                CameraDrawerCard {
+                    Column(
+                        modifier = Modifier.fillMaxWidth().testTag("importVideoInfoCard"),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        Text(
+                            text = "文件：${staticPreviewMeta?.displayName ?: "导入视频"}",
+                            color = SprintColors.CameraInk,
+                            style = SprintType.Body,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                        Text(
+                            text = "训练时间：${staticPreviewMeta?.createdAtText ?: "解析中"}",
+                            color = SprintColors.CameraInk,
+                            style = SprintType.Caption,
+                            modifier = Modifier.testTag("importVideoCreatedAtText"),
+                        )
+                        Text(
+                            text = buildString {
+                                append("视频帧率：${staticPreviewMeta?.fpsText ?: "解析中"}")
+                                staticPreviewMeta?.fpsSourceText?.takeIf { it.isNotBlank() }?.let { append("（$it）") }
+                            },
+                            color = SprintColors.CameraInk,
+                            style = SprintType.Caption,
+                            modifier = Modifier.testTag("importVideoFpsText"),
+                        )
+                        Text(
+                            text = staticPreviewMeta?.resolutionAndDurationText ?: "分辨率与时长解析中",
+                            color = SprintColors.CameraInkMuted,
+                            style = SprintType.Caption,
+                        )
+                        Text(
+                            text = "将分析完整视频，请让起终点对应实际卷尺距离（分段默认 5m，可修改）。单趟清晰跑动识别效果最佳。",
+                            color = SprintColors.CameraInkMuted,
+                            style = SprintType.Caption,
+                        )
+                    }
+                }
+            }
+
             CameraDrawerSectionTitle("门线数值微调")
             CameraDrawerCard {
                 GateNudgeRow(
@@ -252,132 +370,153 @@ fun SiteSetupScreen(
                         )
                     }
                 }
-                DarkTextField(
-                    value = state.templateName,
-                    onValueChange = viewModel::setTemplateName,
-                    label = "场地名称",
-                    tag = "siteNameField",
-                )
-                ProtocolNoteBox(text = "卷尺确定起终点实际位置，再把画面中的两条门线标到对应线上；不同助跑距离的成绩不直接混算。")
-            }
-
-            CameraDrawerSectionTitle("三级时间配置（本次 > 场地 > 全局）")
-            CameraDrawerCard {
-                Text("全局默认", color = SprintColors.CameraInkMuted, style = SprintType.Caption)
-                TimingPairFields(
-                    prepTag = "globalPrep",
-                    windowTag = "globalWindow",
-                    prepValue = state.globalTiming.prepSeconds,
-                    windowValue = state.globalTiming.windowSeconds,
-                    onPrep = { raw ->
-                        if (viewModel.setGlobalPrep(raw)) {
-                            val snapshot = viewModel.globalTiming.value
-                            scope.launch { onPersistGlobalTiming(snapshot) }
-                        }
-                    },
-                    onWindow = { raw ->
-                        if (viewModel.setGlobalWindow(raw)) {
-                            val snapshot = viewModel.globalTiming.value
-                            scope.launch { onPersistGlobalTiming(snapshot) }
-                        }
-                    },
-                )
-                Text("场地覆盖", color = SprintColors.CameraInkMuted, style = SprintType.Caption)
-                TimingPairFields(
-                    prepTag = "sitePrep",
-                    windowTag = "siteWindow",
-                    prepValue = state.siteTiming.prepSeconds,
-                    windowValue = state.siteTiming.windowSeconds,
-                    onPrep = { raw ->
-                        if (viewModel.setSitePrep(raw)) {
-                            val snapshot = viewModel.siteTiming.value
-                            scope.launch { onPersistSiteTiming(viewModel.uiState.value.templateId, snapshot) }
-                        }
-                    },
-                    onWindow = { raw ->
-                        if (viewModel.setSiteWindow(raw)) {
-                            val snapshot = viewModel.siteTiming.value
-                            scope.launch { onPersistSiteTiming(viewModel.uiState.value.templateId, snapshot) }
-                        }
-                    },
-                )
-                Text("本次测试（临时覆盖）", color = SprintColors.CameraInkMuted, style = SprintType.Caption)
-                TimingPairFields(
-                    prepTag = "sessionPrep",
-                    windowTag = "sessionWindow",
-                    prepValue = state.sessionTiming.prepSeconds,
-                    windowValue = state.sessionTiming.windowSeconds,
-                    onPrep = { raw ->
-                        if (viewModel.setSessionPrep(raw)) onPersistSessionTiming(viewModel.sessionOverride.value)
-                    },
-                    onWindow = { raw ->
-                        if (viewModel.setSessionWindow(raw)) onPersistSessionTiming(viewModel.sessionOverride.value)
-                    },
-                )
-                SprintSecondaryButton(
-                    text = "清除本次临时覆盖",
-                    onClick = {
-                        viewModel.clearSessionOverride()
-                        onPersistSessionTiming(null)
-                    },
-                    dark = true,
-                    tag = "clearSessionOverrideButton",
-                    modifier = Modifier.fillMaxWidth(),
-                )
-                Text(
-                    "当前生效：准备 ${state.effectiveTiming.prepSeconds}s · 窗口 ${state.effectiveTiming.windowSeconds}s",
-                    color = SprintColors.CameraInkMuted,
-                    style = SprintType.Caption,
-                    modifier = Modifier.testTag("effectiveTimingText"),
-                )
-            }
-
-            CameraDrawerSectionTitle("方向、镜头与诊断")
-            CameraDrawerCard {
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Box(modifier = Modifier.weight(1f)) {
-                        SprintSecondaryButton(
-                            text = "方向：$dirText（点击交换）",
-                            onClick = viewModel::toggleDirection,
-                            dark = true,
-                            tag = "toggleDirection",
-                            modifier = Modifier.fillMaxWidth(),
-                        )
-                    }
-                }
-                SprintSecondaryButton(
-                    text = "镜头：${state.lensLabel}（点击切换）",
-                    onClick = viewModel::cycleLens,
-                    dark = true,
-                    tag = "cycleLensButton",
-                    modifier = Modifier.fillMaxWidth(),
-                )
-                FpsSelector(
-                    requestedFps = state.requestedFps,
-                    onSelect = viewModel::selectFps,
-                    tagPrefix = "setupFps",
-                )
-                Text(
-                    text = "镜头：${state.lensLabel} · 实际 ${state.captureResolution.actualFps ?: "—"} fps · ${state.captureResolution.size.width}×${state.captureResolution.size.height}",
-                    color = SprintColors.CameraInkMuted,
-                    style = SprintType.Caption,
-                )
-                Text(
-                    text = if (useSurfacePreview) cameraStatusText(permissionGate.state, bridge.status) else "测试预览模式：显示门线叠加，未连接硬件",
-                    color = SprintColors.CameraInkMuted,
-                    style = SprintType.Caption,
-                    modifier = Modifier.testTag("setupCameraStatus"),
-                )
-                if (state.captureResolution.message != null) {
-                    SprintBadge(
-                        text = state.captureResolution.message!!,
-                        background = SprintColors.TagOrange,
-                        contentColor = SprintColors.AccentOrange,
-                        modifier = Modifier.testTag("fpsDegradation"),
+                if (!isStaticPreview) {
+                    DarkTextField(
+                        value = state.templateName,
+                        onValueChange = viewModel::setTemplateName,
+                        label = "场地名称",
+                        tag = "siteNameField",
                     )
                 }
-                if (permissionGate.state != CameraPermissionState.Granted) {
-                    PermissionBanner(onRequest = permissionGate.request, dark = true)
+                ProtocolNoteBox(
+                    text = if (isStaticPreview) {
+                        "分段距离默认 5m，可按卷尺实测修改；不同助跑或分段距离的成绩分开比较。"
+                    } else {
+                        "卷尺确定起终点实际位置，再把画面中的两条门线标到对应线上；不同助跑距离的成绩不直接混算。"
+                    },
+                )
+            }
+
+            if (isStaticPreview) {
+                CameraDrawerSectionTitle("方向")
+                CameraDrawerCard {
+                    SprintSecondaryButton(
+                        text = "方向：$dirText（点击交换）",
+                        onClick = viewModel::toggleDirection,
+                        dark = true,
+                        tag = "toggleDirection",
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
+            } else {
+                CameraDrawerSectionTitle("三级时间配置（本次 > 场地 > 全局）")
+                CameraDrawerCard {
+                    Text("全局默认", color = SprintColors.CameraInkMuted, style = SprintType.Caption)
+                    TimingPairFields(
+                        prepTag = "globalPrep",
+                        windowTag = "globalWindow",
+                        prepValue = state.globalTiming.prepSeconds,
+                        windowValue = state.globalTiming.windowSeconds,
+                        onPrep = { raw ->
+                            if (viewModel.setGlobalPrep(raw)) {
+                                val snapshot = viewModel.globalTiming.value
+                                scope.launch { onPersistGlobalTiming(snapshot) }
+                            }
+                        },
+                        onWindow = { raw ->
+                            if (viewModel.setGlobalWindow(raw)) {
+                                val snapshot = viewModel.globalTiming.value
+                                scope.launch { onPersistGlobalTiming(snapshot) }
+                            }
+                        },
+                    )
+                    Text("场地覆盖", color = SprintColors.CameraInkMuted, style = SprintType.Caption)
+                    TimingPairFields(
+                        prepTag = "sitePrep",
+                        windowTag = "siteWindow",
+                        prepValue = state.siteTiming.prepSeconds,
+                        windowValue = state.siteTiming.windowSeconds,
+                        onPrep = { raw ->
+                            if (viewModel.setSitePrep(raw)) {
+                                val snapshot = viewModel.siteTiming.value
+                                scope.launch { onPersistSiteTiming(viewModel.uiState.value.templateId, snapshot) }
+                            }
+                        },
+                        onWindow = { raw ->
+                            if (viewModel.setSiteWindow(raw)) {
+                                val snapshot = viewModel.siteTiming.value
+                                scope.launch { onPersistSiteTiming(viewModel.uiState.value.templateId, snapshot) }
+                            }
+                        },
+                    )
+                    Text("本次测试（临时覆盖）", color = SprintColors.CameraInkMuted, style = SprintType.Caption)
+                    TimingPairFields(
+                        prepTag = "sessionPrep",
+                        windowTag = "sessionWindow",
+                        prepValue = state.sessionTiming.prepSeconds,
+                        windowValue = state.sessionTiming.windowSeconds,
+                        onPrep = { raw ->
+                            if (viewModel.setSessionPrep(raw)) onPersistSessionTiming(viewModel.sessionOverride.value)
+                        },
+                        onWindow = { raw ->
+                            if (viewModel.setSessionWindow(raw)) onPersistSessionTiming(viewModel.sessionOverride.value)
+                        },
+                    )
+                    SprintSecondaryButton(
+                        text = "清除本次临时覆盖",
+                        onClick = {
+                            viewModel.clearSessionOverride()
+                            onPersistSessionTiming(null)
+                        },
+                        dark = true,
+                        tag = "clearSessionOverrideButton",
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                    Text(
+                        "当前生效：准备 ${state.effectiveTiming.prepSeconds}s · 窗口 ${state.effectiveTiming.windowSeconds}s",
+                        color = SprintColors.CameraInkMuted,
+                        style = SprintType.Caption,
+                        modifier = Modifier.testTag("effectiveTimingText"),
+                    )
+                }
+
+                CameraDrawerSectionTitle("方向、镜头与诊断")
+                CameraDrawerCard {
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Box(modifier = Modifier.weight(1f)) {
+                            SprintSecondaryButton(
+                                text = "方向：$dirText（点击交换）",
+                                onClick = viewModel::toggleDirection,
+                                dark = true,
+                                tag = "toggleDirection",
+                                modifier = Modifier.fillMaxWidth(),
+                            )
+                        }
+                    }
+                    SprintSecondaryButton(
+                        text = "镜头：${state.lensLabel}（点击切换）",
+                        onClick = viewModel::cycleLens,
+                        dark = true,
+                        tag = "cycleLensButton",
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                    FpsSelector(
+                        requestedFps = state.requestedFps,
+                        onSelect = viewModel::selectFps,
+                        tagPrefix = "setupFps",
+                    )
+                    Text(
+                        text = "镜头：${state.lensLabel} · 实际 ${state.captureResolution.actualFps ?: "—"} fps · ${state.captureResolution.size.width}×${state.captureResolution.size.height}",
+                        color = SprintColors.CameraInkMuted,
+                        style = SprintType.Caption,
+                    )
+                    Text(
+                        text = if (useSurfacePreview) cameraStatusText(permissionGate.state, bridge.status) else "测试预览模式：显示门线叠加，未连接硬件",
+                        color = SprintColors.CameraInkMuted,
+                        style = SprintType.Caption,
+                        modifier = Modifier.testTag("setupCameraStatus"),
+                    )
+                    if (state.captureResolution.message != null) {
+                        SprintBadge(
+                            text = state.captureResolution.message!!,
+                            background = SprintColors.TagOrange,
+                            contentColor = SprintColors.AccentOrange,
+                            modifier = Modifier.testTag("fpsDegradation"),
+                        )
+                    }
+                    if (permissionGate.state != CameraPermissionState.Granted) {
+                        PermissionBanner(onRequest = permissionGate.request, dark = true)
+                    }
                 }
             }
         },

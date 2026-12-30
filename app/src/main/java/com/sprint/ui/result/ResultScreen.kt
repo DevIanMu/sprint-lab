@@ -611,7 +611,7 @@ fun ResultDestination(
                             autoStartUs = suggestedStartUs,
                             autoFinishUs = suggestedFinishUs,
                             selectedTrackId = trackId ?: selectedCandidate?.trackId,
-                            actualFps = cachedAnalysis?.actualFrameRate,
+                            actualFps = cachedAnalysis?.let { it.measuredFrameRate ?: it.actualFrameRate },
                             qualityWarnings = buildList {
                                 addAll(cachedAnalysis?.warnings.orEmpty())
                                 if (lowConfidence) add("低置信度分流警告")

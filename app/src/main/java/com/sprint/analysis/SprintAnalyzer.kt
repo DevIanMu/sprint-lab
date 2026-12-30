@@ -24,6 +24,7 @@ data class AnalysisResult(
     val warnings: List<String>,
     val trackSamples: List<PoseSample> = emptyList(),
     val frameTimeline: List<FrameTime> = emptyList(),
+    val measuredFrameRate: Double? = null,
 )
 
 class SprintAnalyzer internal constructor(
@@ -72,6 +73,7 @@ class SprintAnalyzer internal constructor(
             warnings = if (candidates.isEmpty()) listOf("未找到完整候选") else emptyList(),
             trackSamples = samples.toList(),
             frameTimeline = frameTimeline.toList(),
+            measuredFrameRate = estimateMeasuredFrameRateFromTimestampsUs(frameTimeline.map { it.timestampUs }),
         )
     }
 }

@@ -135,6 +135,9 @@ interface RecordDao {
     )
     suspend fun recentConfirmed(target: String, runUpCm: Int, distanceMm: Int, excludeId: String): RecordEntity?
 
+    @Query("UPDATE records SET target = :target, runUpCm = :runUpCm, distanceMm = :distanceMm, configSnapshotJson = :configSnapshotJson WHERE id = :id AND status != 'CONFIRMED'")
+    suspend fun updateDraftMeasurementConfig(id: String, target: String, runUpCm: Int, distanceMm: Int, configSnapshotJson: String): Int
+
     @Query("UPDATE records SET configSnapshotJson = :configSnapshotJson WHERE id = :id AND status != 'CONFIRMED'")
     suspend fun updateDraftConfigSnapshot(id: String, configSnapshotJson: String): Int
 

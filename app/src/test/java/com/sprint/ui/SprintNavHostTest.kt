@@ -118,6 +118,18 @@ class SprintNavHostTest {
         val destinations = listOf(
             SprintDestination.HistoryDetail(recordId = "rec|中文/1", entryId = "hd-entry"),
             SprintDestination.Storage(entryId = "storage-entry"),
+            SprintDestination.ImportSetup(
+                draftId = "draft|导入/1",
+                videoPath = "/data/user/0/com.sprint/files/videos/中文 视频.mp4",
+                siteId = "场地|A",
+                entryId = "import-entry",
+            ),
+            SprintDestination.ImportSetup(
+                draftId = "draft-2",
+                videoPath = "/videos/b.mp4",
+                siteId = null,
+                entryId = "import-null-site",
+            ),
         )
         destinations.forEach { original ->
             assertEquals(original, decodeDestination(encodeDestination(original)))

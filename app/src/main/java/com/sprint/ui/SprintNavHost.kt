@@ -3,7 +3,11 @@ package com.sprint.ui
 import android.Manifest
 import android.content.pm.ActivityInfo
 import android.content.pm.PackageManager
+import android.graphics.Bitmap
+import android.net.Uri
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -59,12 +63,17 @@ import com.sprint.camera.assessStorage
 import com.sprint.camera.resolveCaptureConfig
 import com.sprint.core.measurement.FrameTime
 import com.sprint.core.measurement.ProtocolKey
+import com.sprint.core.measurement.TestTarget
 import com.sprint.core.measurement.TimingConfig
+import com.sprint.analysis.CodecVideoFrameDecoder
+import com.sprint.analysis.copyScaledBitmap
 import com.sprint.analysis.decodeVideoTimelineTimestamps
 import com.sprint.data.CaptureDraftStore
+import com.sprint.data.DraftConfigSnapshot
 import com.sprint.data.DraftConfigSnapshotCodec
 import com.sprint.data.DraftMeasurementConfigStore
 import com.sprint.data.FileDraftMeasurementConfigStore
+import com.sprint.data.ImportedVideoImporter
 import com.sprint.data.OrphanCapture
 import com.sprint.data.OrphanCaptureAdopter
 import com.sprint.data.OrphanCaptureRecovery
@@ -78,11 +87,15 @@ import com.sprint.data.SettingsRepository
 import com.sprint.data.StorageUsage
 import com.sprint.data.RecordStatus
 import com.sprint.data.RecordVideoManager
+import com.sprint.data.RunningDirection
+import com.sprint.data.buildConfirmedImportedSnapshot
+import com.sprint.data.defaultGatePair
 import com.sprint.data.formatVideoDeleteDetailNotice
 import com.sprint.data.formatVideoDeleteSummary
 import com.sprint.data.SiteTemplate
 import com.sprint.data.SiteTemplateCodec
 import com.sprint.data.SprintRepository
+import com.sprint.data.videoCreatedAtSourceLabel
 import com.sprint.ui.capture.CameraPermissionState
 import com.sprint.ui.capture.CaptureCompletion
 import com.sprint.ui.capture.CaptureScreen
@@ -97,6 +110,7 @@ import com.sprint.ui.components.formatTimingNumber
 import com.sprint.ui.analysis.AnalysisDestination
 import com.sprint.ui.analysis.DraftAnalysisSessionCache
 import com.sprint.ui.analysis.SelectionDestination
+import com.sprint.ui.analysis.validateGateCalibrationForSave
 import com.sprint.ui.result.ResultDestination
 import com.sprint.ui.result.ResultSaveController
 import com.sprint.ui.history.HistoryDetailMapper
@@ -115,16 +129,21 @@ import com.sprint.ui.settings.StorageManagementScreen
 import com.sprint.ui.setup.SiteLibraryScreen
 import com.sprint.ui.setup.SiteSetupScreen
 import com.sprint.ui.setup.SiteSetupViewModel
+import com.sprint.ui.setup.StaticPreviewMeta
 import com.sprint.ui.setup.TemplateConfirmScreen
 import com.sprint.ui.theme.SprintColors
 import com.sprint.ui.theme.SprintShapes
 import com.sprint.ui.theme.SprintType
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
+import java.text.SimpleDateFormat
 import java.util.Base64
+import java.util.Date
 import java.util.Locale
 import java.util.UUID
 
@@ -139,6 +158,12 @@ sealed interface SprintDestination {
     data class Settings(override val entryId: String = UUID.randomUUID().toString()) : SprintDestination
     data class Diagnostics(override val entryId: String = UUID.randomUUID().toString()) : SprintDestination
     data class Setup(val siteId: String? = null, override val entryId: String = UUID.randomUUID().toString()) : SprintDestination
+    data class ImportSetup(
+        val draftId: String,
+        val videoPath: String,
+        val siteId: String? = null,
+        override val entryId: String = UUID.randomUUID().toString(),
+    ) : SprintDestination
     data class Confirm(val site: SiteTemplate, override val entryId: String = UUID.randomUUID().toString()) : SprintDestination
     data class Capture(val site: SiteTemplate, override val entryId: String = UUID.randomUUID().toString()) : SprintDestination
     data class Analysis(
@@ -442,17 +467,60 @@ fun SprintNavHost(
         onDispose { }
     }
     val selectedTemplate = templates.firstOrNull { it.id == selectedSiteId } ?: templates.firstOrNull()
+    var importInProgress by remember { mutableStateOf(false) }
+    var importStatusMessage by remember { mutableStateOf<String?>(null) }
 
     when (val dest = current) {
-        is SprintDestination.Home -> HomeScreen(
-            selectedTemplate = selectedTemplate,
-            sprintRepo = sprintRepo,
-            onStartTest = { site -> navigate(SprintDestination.Confirm(site)) },
-            onCreateSite = { navigate(SprintDestination.Setup()) },
-            onOpenSettings = { navigate(SprintDestination.Settings()) },
-            onTab = { tab -> switchTab(tab) },
-            modifier = modifier,
-        )
+        is SprintDestination.Home -> {
+            val homeEntryId = dest.entryId
+            val importLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
+                if (uri == null || importInProgress) return@rememberLauncherForActivityResult
+                coroutineScope.launch {
+                    importInProgress = true
+                    importStatusMessage = "正在复制并读取视频（原视频保持不动）…"
+                    try {
+                        val imported = withContext(Dispatchers.IO) {
+                            ImportedVideoImporter(
+                                context.applicationContext,
+                                sprintRepo,
+                                videoStore,
+                                draftConfigStore,
+                            ).importFromUri(uri, selectedTemplate).getOrThrow()
+                        }
+                        importStatusMessage = null
+                        if (backStack.lastOrNull()?.entryId == homeEntryId) {
+                            navigate(
+                                SprintDestination.ImportSetup(
+                                    draftId = imported.draftId,
+                                    videoPath = imported.videoPath,
+                                    siteId = imported.siteId,
+                                ),
+                            )
+                        }
+                    } catch (cancelled: CancellationException) {
+                        throw cancelled
+                    } catch (failure: Throwable) {
+                        importStatusMessage = "导入失败：${failure.message ?: "无法读取视频"}（相册原视频未改动）"
+                    } finally {
+                        importInProgress = false
+                    }
+                }
+            }
+            HomeScreen(
+                selectedTemplate = selectedTemplate,
+                sprintRepo = sprintRepo,
+                onStartTest = { site -> navigate(SprintDestination.Confirm(site)) },
+                onCreateSite = { navigate(SprintDestination.Setup()) },
+                onOpenSettings = { navigate(SprintDestination.Settings()) },
+                onTab = { tab -> switchTab(tab) },
+                modifier = modifier,
+                onImportVideo = {
+                    if (!importInProgress) importLauncher.launch(arrayOf("video/*"))
+                },
+                importStatusMessage = importStatusMessage,
+                importInProgress = importInProgress,
+            )
+        }
 
         is SprintDestination.Sites -> SiteLibraryScreen(
             templates = templates,
@@ -620,6 +688,220 @@ fun SprintNavHost(
                     },
                     modifier = modifier,
                 )
+            }
+        }
+
+        is SprintDestination.ImportSetup -> {
+            val loadedState by produceState<Triple<DraftConfigSnapshot?, String?, Boolean>?>(initialValue = null, dest.entryId) {
+                value = withContext(Dispatchers.IO) {
+                    try {
+                        val draft = sprintRepo.byId(dest.draftId)
+                        val snapshot = DraftConfigSnapshotCodec.decode(draftConfigStore.read(dest.draftId))
+                        Triple(
+                            snapshot,
+                            if (snapshot == null) "无法读取导入视频的门线配置，视频与草稿已保留。" else null,
+                            draft != null && draft.status != RecordStatus.CONFIRMED,
+                        )
+                    } catch (cancelled: CancellationException) {
+                        throw cancelled
+                    } catch (failure: Throwable) {
+                        Triple(null, "读取视频配置失败：${failure.message ?: failure.javaClass.simpleName}；视频已保留。", false)
+                    }
+                }
+            }
+            var firstFrame by remember(dest.entryId) { mutableStateOf<Bitmap?>(null) }
+            var frameLoadFailed by remember(dest.entryId) { mutableStateOf(false) }
+            LaunchedEffect(dest.entryId, dest.videoPath) {
+                firstFrame = null
+                frameLoadFailed = false
+                val decoded = withContext(Dispatchers.IO) {
+                    try {
+                        CodecVideoFrameDecoder(File(dest.videoPath)).use { decoder ->
+                            decoder.next()?.use { frame -> copyScaledBitmap(frame.bitmap, 960) }
+                        }
+                    } catch (cancelled: CancellationException) {
+                        throw cancelled
+                    } catch (_: Throwable) {
+                        null
+                    }
+                }
+                if (decoded == null) frameLoadFailed = true else firstFrame = decoded
+            }
+
+            val loaded = loadedState
+            val snapshot = loaded?.first
+            val frame = firstFrame
+            when {
+                loaded == null -> ImportSetupStatusScreen(
+                    message = "正在读取视频配置…",
+                    onBack = { popBack() },
+                    modifier = modifier,
+                    backTag = "importSetupLoadBackButton",
+                )
+                snapshot == null -> ImportSetupStatusScreen(
+                    message = loaded.second ?: "无法读取导入视频配置，视频与草稿已保留。",
+                    onBack = { popBack() },
+                    modifier = modifier,
+                    backTag = "importSetupLoadErrorBack",
+                )
+                !loaded.third -> ImportSetupStatusScreen(
+                    message = "草稿不存在或已是正式成绩，无法继续标定；视频已保留。",
+                    onBack = { popBack() },
+                    modifier = modifier,
+                    backTag = "importSetupLoadErrorBack",
+                )
+                frame == null -> ImportSetupStatusScreen(
+                    message = if (frameLoadFailed) "视频首帧解码失败，无法标定；视频与草稿已保留。" else "正在解码视频首帧…",
+                    onBack = { popBack() },
+                    modifier = modifier,
+                    backTag = "importSetupFrameBackButton",
+                )
+                else -> {
+                    val baseSite = templates.firstOrNull { it.id == dest.siteId }
+                        ?: templates.firstOrNull { it.id == snapshot.siteId }
+                        ?: selectedTemplate
+                    val seedTemplate = importedVideoSeedTemplate(snapshot, baseSite, dest.siteId)
+                    val vm = viewModel<SiteSetupViewModel>(key = "import-setup-${dest.entryId}") {
+                        SiteSetupViewModel(
+                            initialTemplate = seedTemplate.copy(
+                                distanceMeters = snapshot.distanceMeters ?: 5.0,
+                                referenceImagePath = null,
+                            ),
+                            initialGates = snapshot.gates ?: seedTemplate.gates,
+                            initialDirection = snapshot.direction ?: seedTemplate.direction,
+                            initialRequestedFps = snapshot.fps ?: 30,
+                        )
+                    }
+                    val createdAtText = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault()).format(
+                        Date(snapshot.videoCreatedAtEpochMs ?: System.currentTimeMillis()),
+                    ) + "（${videoCreatedAtSourceLabel(snapshot.videoCreatedAtSource)}）"
+                    val fpsText = (snapshot.actualFps ?: snapshot.nominalFps)?.let {
+                        String.format(Locale.US, "%.1ffps", it)
+                    } ?: "未知"
+                    val fpsSourceText = when {
+                        snapshot.actualFps != null -> "PTS 实测"
+                        snapshot.nominalFps != null -> "标称帧率"
+                        else -> "计时按真实 PTS"
+                    }
+                    val resolutionAndDurationText = buildString {
+                        append("${snapshot.videoWidth ?: frame.width}×${snapshot.videoHeight ?: frame.height}")
+                        snapshot.videoDurationUs?.let { durationUs ->
+                            append(" · 时长 ${String.format(Locale.US, "%.1f", durationUs / 1_000_000.0)}s")
+                        }
+                        append(" · 整段分析")
+                    }
+                    var confirmSaving by remember(dest.entryId) { mutableStateOf(false) }
+                    var confirmError by remember(dest.entryId) { mutableStateOf<String?>(null) }
+
+                    SiteSetupScreen(
+                        viewModel = vm,
+                        useSurfacePreview = false,
+                        staticPreviewFrame = frame,
+                        staticPreviewMeta = StaticPreviewMeta(
+                            displayName = snapshot.sourceVideoName ?: "导入视频",
+                            createdAtText = createdAtText,
+                            fpsText = fpsText,
+                            resolutionAndDurationText = resolutionAndDurationText,
+                            fpsSourceText = fpsSourceText,
+                        ),
+                        externalErrorMessage = confirmError,
+                        onCancel = { popBack() },
+                        onSaveTemplate = {},
+                        onDone = { _ ->
+                            if (!confirmSaving) {
+                                coroutineScope.launch {
+                                    confirmSaving = true
+                                    confirmError = null
+                                    try {
+                                        val existingRow = withContext(Dispatchers.IO) { sprintRepo.byId(dest.draftId) }
+                                        if (existingRow == null || existingRow.status == RecordStatus.CONFIRMED) {
+                                            confirmError = "草稿不存在或已是正式成绩，无法继续标定"
+                                            return@launch
+                                        }
+                                        val previousRawJson = withContext(Dispatchers.IO) {
+                                            draftConfigStore.read(dest.draftId)
+                                        }
+                                        val previousSnapshot = DraftConfigSnapshotCodec.decode(previousRawJson) ?: snapshot
+                                        val setupState = vm.uiState.value
+                                        val confirmedSnapshot = buildConfirmedImportedSnapshot(
+                                            previousSnapshot = previousSnapshot,
+                                            state = setupState,
+                                            nowEpochMs = maxOf(
+                                                System.currentTimeMillis(),
+                                                previousSnapshot.updatedAtEpochMs + 1L,
+                                            ),
+                                        )
+                                        if (confirmedSnapshot == null) {
+                                            confirmError = validateGateCalibrationForSave(
+                                                frameLoaded = true,
+                                                gates = setupState.gates,
+                                                direction = setupState.direction,
+                                            ).reasons.firstOrNull()
+                                                ?: setupState.gateValidation.warnings.firstOrNull()
+                                                ?: "门线几何校验未通过"
+                                            return@launch
+                                        }
+                                        val json = DraftConfigSnapshotCodec.encode(confirmedSnapshot)
+                                        val protocolTarget = checkNotNull(confirmedSnapshot.target)
+                                        val protocolRunUpCm = checkNotNull(confirmedSnapshot.runUpCm)
+                                        val protocolDistanceMm = checkNotNull(confirmedSnapshot.distanceMm)
+                                        val protocol = ProtocolKey(protocolTarget, protocolRunUpCm, protocolDistanceMm)
+                                        val synchronized = withContext(NonCancellable + Dispatchers.IO) {
+                                            val sidecarOk = runCatching { draftConfigStore.write(dest.draftId, json) }
+                                                .getOrDefault(false)
+                                            val updatedRow = if (sidecarOk) {
+                                                runCatching {
+                                                    sprintRepo.updateDraftMeasurementConfig(dest.draftId, protocol, json)
+                                                }.getOrNull()
+                                            } else {
+                                                null
+                                            }
+                                            val persistedSnapshot = if (sidecarOk) {
+                                                DraftConfigSnapshotCodec.decode(
+                                                    runCatching { draftConfigStore.read(dest.draftId) }.getOrNull(),
+                                                )
+                                            } else {
+                                                null
+                                            }
+                                            val ok = sidecarOk && updatedRow != null &&
+                                                updatedRow.configSnapshotJson == json &&
+                                                updatedRow.target == protocolTarget.name &&
+                                                updatedRow.distanceMm == confirmedSnapshot.distanceMm &&
+                                                updatedRow.runUpCm == confirmedSnapshot.runUpCm &&
+                                                persistedSnapshot != null &&
+                                                persistedSnapshot.gatesVerified &&
+                                                persistedSnapshot.gates == confirmedSnapshot.gates
+                                            if (!ok && previousRawJson != null) {
+                                                runCatching { draftConfigStore.write(dest.draftId, previousRawJson) }
+                                            }
+                                            ok
+                                        }
+                                        if (synchronized) {
+                                            if (backStack.lastOrNull()?.entryId == dest.entryId) {
+                                                replaceCurrent(
+                                                    SprintDestination.Analysis(
+                                                        draftId = dest.draftId,
+                                                        videoPath = dest.videoPath,
+                                                        siteId = snapshot.siteId.takeIf { id -> templates.any { it.id == id } },
+                                                    ),
+                                                )
+                                            }
+                                        } else {
+                                            confirmError = "门线快照与数据库同步未完成，未启动分析；侧车已尝试恢复原配置，视频与草稿已保留，请重试确认或稍后在存储页继续"
+                                        }
+                                    } catch (cancelled: CancellationException) {
+                                        throw cancelled
+                                    } catch (failure: Throwable) {
+                                        confirmError = "保存门线配置失败：${failure.message ?: failure.javaClass.simpleName}；视频与草稿已保留"
+                                    } finally {
+                                        confirmSaving = false
+                                    }
+                                }
+                            }
+                        },
+                        modifier = modifier,
+                    )
+                }
             }
         }
 
@@ -1009,6 +1291,76 @@ fun SprintNavHost(
     }
 }
 
+@Composable
+private fun ImportSetupStatusScreen(
+    message: String,
+    onBack: () -> Unit,
+    modifier: Modifier = Modifier,
+    backTag: String,
+) {
+    BackHandler { onBack() }
+    Box(
+        modifier = modifier.fillMaxSize().background(SprintColors.CameraCanvas).padding(24.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
+            Text(message, color = SprintColors.CameraInk, style = SprintType.Body)
+            SprintSecondaryButton(
+                text = "返回首页（视频已保留）",
+                onClick = onBack,
+                dark = true,
+                tag = backTag,
+            )
+        }
+    }
+}
+
+private fun importedVideoSeedTemplate(
+    snapshot: DraftConfigSnapshot,
+    baseSite: SiteTemplate?,
+    destinationSiteId: String?,
+): SiteTemplate {
+    val fallbackId = snapshot.siteId.ifBlank { destinationSiteId ?: "imported_video" }
+    if (baseSite == null) {
+        return SiteTemplate(
+            id = fallbackId,
+            name = snapshot.siteName ?: "导入视频",
+            target = snapshot.target ?: TestTarget.MaxSpeed,
+            runUpMeters = snapshot.runUpMeters ?: 30.0,
+            distanceMeters = snapshot.distanceMeters ?: 5.0,
+            decelMeters = snapshot.decelMeters ?: 20.0,
+            prepSeconds = snapshot.prepSeconds,
+            windowSeconds = snapshot.windowSeconds,
+            cameraId = "",
+            videoWidth = snapshot.videoWidth ?: 1920,
+            videoHeight = snapshot.videoHeight ?: 1080,
+            fps = snapshot.fps ?: 30,
+            direction = snapshot.direction ?: RunningDirection.LeftToRight,
+            gates = snapshot.gates ?: defaultGatePair(),
+            referenceImagePath = null,
+        )
+    }
+    return baseSite.copy(
+        id = snapshot.siteId.ifBlank { baseSite.id },
+        name = snapshot.siteName ?: baseSite.name,
+        target = snapshot.target ?: baseSite.target,
+        runUpMeters = snapshot.runUpMeters ?: baseSite.runUpMeters,
+        distanceMeters = snapshot.distanceMeters ?: 5.0,
+        decelMeters = snapshot.decelMeters ?: baseSite.decelMeters,
+        prepSeconds = snapshot.prepSeconds,
+        windowSeconds = snapshot.windowSeconds,
+        videoWidth = snapshot.videoWidth ?: baseSite.videoWidth,
+        videoHeight = snapshot.videoHeight ?: baseSite.videoHeight,
+        fps = snapshot.fps ?: baseSite.fps,
+        direction = snapshot.direction ?: baseSite.direction,
+        gates = snapshot.gates ?: baseSite.gates,
+        referenceImagePath = null,
+    )
+}
+
 private fun sprintBackStackSaver(
     initialDestination: SprintDestination,
 ): Saver<SnapshotStateList<SprintDestination>, ArrayList<String>> = Saver(
@@ -1034,6 +1386,9 @@ internal fun encodeDestination(destination: SprintDestination): String {
         is SprintDestination.Settings -> "T|${destination.entryId}"
         is SprintDestination.Diagnostics -> "D|${destination.entryId}"
         is SprintDestination.Setup -> "P|${destination.entryId}|${destination.siteId ?: "-"}"
+        is SprintDestination.ImportSetup ->
+            "IS|${destination.entryId}|${encodeNavigationText(destination.draftId)}|" +
+                "${encodeNavigationText(destination.videoPath)}|${nullable(destination.siteId)}"
         is SprintDestination.Confirm ->
             "F|${destination.entryId}|${encodeNavigationText(SiteTemplateCodec.encodeList(listOf(destination.site)))}"
         is SprintDestination.Capture ->
@@ -1097,6 +1452,12 @@ internal fun decodeDestination(encoded: String): SprintDestination? = runCatchin
         "T" -> SprintDestination.Settings(parts[1])
         "D" -> SprintDestination.Diagnostics(parts[1])
         "P" -> SprintDestination.Setup(parts[2].takeUnless { it == "-" }, parts[1])
+        "IS" -> SprintDestination.ImportSetup(
+            draftId = decodeNavigationText(parts[2]),
+            videoPath = decodeNavigationText(parts[3]),
+            siteId = parts.getOrNull(4)?.let(nullable),
+            entryId = parts[1],
+        )
         "F" -> SprintDestination.Confirm(decodeSite(parts[2]), parts[1])
         "C" -> SprintDestination.Capture(decodeSite(parts[2]), parts[1])
         "A" -> SprintDestination.Analysis(
@@ -1251,6 +1612,9 @@ internal fun HomeScreen(
     onOpenSettings: () -> Unit,
     onTab: (SprintDestination) -> Unit,
     modifier: Modifier = Modifier,
+    onImportVideo: () -> Unit = {},
+    importStatusMessage: String? = null,
+    importInProgress: Boolean = false,
 ) {
     InfoPageShell(selectedTab = "home", onTab = onTab, modifier = modifier) {
         Row(
@@ -1275,6 +1639,21 @@ internal fun HomeScreen(
                     onClick = onCreateSite,
                     modifier = Modifier.fillMaxWidth().testTag("homePrimaryCta"),
                 )
+                SprintSecondaryButton(
+                    text = if (importInProgress) "正在导入…" else "导入视频",
+                    onClick = onImportVideo,
+                    enabled = !importInProgress,
+                    modifier = Modifier.fillMaxWidth(),
+                    tag = "homeImportVideoButton",
+                )
+                importStatusMessage?.let { message ->
+                    Text(
+                        text = message,
+                        color = SprintColors.Ink,
+                        style = SprintType.Caption,
+                        modifier = Modifier.testTag("homeImportStatus"),
+                    )
+                }
             }
         } else {
             val protocol = selectedTemplate.protocolKey
@@ -1312,6 +1691,21 @@ internal fun HomeScreen(
                     onClick = { onStartTest(selectedTemplate) },
                     modifier = Modifier.fillMaxWidth().testTag("homePrimaryCta"),
                 )
+                SprintSecondaryButton(
+                    text = if (importInProgress) "正在导入…" else "导入视频",
+                    onClick = onImportVideo,
+                    enabled = !importInProgress,
+                    modifier = Modifier.fillMaxWidth(),
+                    tag = "homeImportVideoButton",
+                )
+                importStatusMessage?.let { message ->
+                    Text(
+                        text = message,
+                        color = SprintColors.Ink,
+                        style = SprintType.Caption,
+                        modifier = Modifier.testTag("homeImportStatus"),
+                    )
+                }
 
                 HomePbSection(
                     state = bestState?.takeIf { it.protocol == protocol },

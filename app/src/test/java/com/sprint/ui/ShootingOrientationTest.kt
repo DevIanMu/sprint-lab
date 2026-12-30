@@ -16,6 +16,7 @@ class ShootingOrientationTest {
             SprintDestination.Setup(siteId = site.id),
             SprintDestination.Confirm(site),
             SprintDestination.Capture(site),
+            SprintDestination.ImportSetup(draftId = "draft-1", videoPath = "/videos/a.mp4"),
             SprintDestination.Review(
                 draftId = "draft-1",
                 videoPath = "/videos/a.mp4",
@@ -62,6 +63,7 @@ class ShootingOrientationTest {
             SprintDestination.Setup(),
             SprintDestination.Confirm(site),
             SprintDestination.Capture(site),
+            SprintDestination.ImportSetup(draftId = "draft-1", videoPath = "/videos/a.mp4"),
             SprintDestination.Review(null, null, null, null),
         )
 

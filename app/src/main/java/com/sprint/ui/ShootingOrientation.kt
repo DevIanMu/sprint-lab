@@ -8,6 +8,7 @@ fun isLandscapeShootingDestination(destination: SprintDestination): Boolean = wh
     is SprintDestination.Setup,
     is SprintDestination.Confirm,
     is SprintDestination.Capture,
+    is SprintDestination.ImportSetup,
     is SprintDestination.Review -> true
 
     is SprintDestination.Home,

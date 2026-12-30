@@ -535,7 +535,7 @@ fun AnalysisScreen(
                                     contentColor = SprintColors.TagSageInk,
                                 )
                                 Text(
-                                    text = result?.actualFrameRate?.let { String.format(Locale.US, "%.2f fps", it) } ?: "帧率按时间戳",
+                                    text = result?.let { it.measuredFrameRate ?: it.actualFrameRate }?.let { String.format(Locale.US, "%.2f fps", it) } ?: "帧率按时间戳",
                                     color = SprintColors.InkMuted,
                                     style = SprintType.Caption,
                                 )

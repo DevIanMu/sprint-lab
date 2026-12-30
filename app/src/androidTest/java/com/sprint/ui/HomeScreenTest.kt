@@ -12,6 +12,7 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.room.Room
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -96,7 +97,7 @@ class HomeScreenTest {
         composeRule.onNodeWithTag("homePrimaryCta").performClick()
         assertEquals(site.id, startedSiteId)
 
-        composeRule.onNodeWithTag("homeChangeSiteButton").performClick()
+        composeRule.onNodeWithTag("homeChangeSiteButton").performScrollTo().performClick()
         assertTrue(lastTab is SprintDestination.Sites)
 
         composeRule.onNodeWithTag("homeSettingsButton").performClick()
@@ -261,6 +262,42 @@ class HomeScreenTest {
         waitForPbText("完成第一次有效测试后，在这里查看最佳成绩")
         composeRule.onNodeWithTag("homePbSummary").assert(hasText("10.00", substring = true).not())
         Unit
+    }
+
+    @Test
+    fun importVideoButtonOffersSecondaryEntryInBothSiteStates() {
+        var importClicks = 0
+        var currentSite by mutableStateOf<SiteTemplate?>(site)
+        composeRule.setContent {
+            SprintTheme {
+                HomeScreen(
+                    selectedTemplate = currentSite,
+                    sprintRepo = repository,
+                    onStartTest = {},
+                    onCreateSite = {},
+                    onOpenSettings = {},
+                    onTab = {},
+                    onImportVideo = { importClicks++ },
+                )
+            }
+        }
+
+        composeRule.onNodeWithTag("homeImportVideoButton")
+            .performScrollTo()
+            .assertIsDisplayed()
+            .assertTextContains("导入视频")
+            .performClick()
+        composeRule.runOnIdle { assertEquals(1, importClicks) }
+        composeRule.onNodeWithTag("homePrimaryCta").assertTextContains("开始测试")
+        composeRule.onNodeWithTag("homeImportStatus").assertDoesNotExist()
+
+        composeRule.runOnIdle { currentSite = null }
+        composeRule.onNodeWithTag("homeImportVideoButton")
+            .performScrollTo()
+            .assertIsDisplayed()
+            .performClick()
+        composeRule.runOnIdle { assertEquals(2, importClicks) }
+        composeRule.onNodeWithTag("homeChangeSiteButton").assertDoesNotExist()
     }
 
     private fun setHomeContent(selected: SiteTemplate?) {
