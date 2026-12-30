@@ -1,0 +1,18 @@
+{
+  "runId": "v2_8.9s_266f_pipe_orig",
+  "video": "6f173347-d632-48e3-8826-7f6b524cd726.mp4",
+  "mode": "pipe",
+  "width": null,
+  "wallMs": 52338.185772,
+  "frames": 266,
+  "measuredFrameRate": 30.001359684263427,
+  "actualFrameRate": 30,
+  "sampleCount": 0,
+  "distinctTrackCount": 0,
+  "candidateCount": 0,
+  "candidates": [],
+  "discardedReverseCount": 0,
+  "warnings": [
+    "未找到完整候选"
+  ]
+}

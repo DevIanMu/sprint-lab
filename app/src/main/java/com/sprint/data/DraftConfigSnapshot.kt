@@ -37,6 +37,8 @@ data class DraftConfigSnapshot(
     val sourceVideoName: String? = null,
     val videoDurationUs: Long? = null,
     val nominalFps: Double? = null,
+    val gateAnchorMethod: String? = null,
+    val gateAnchorFrameTimestampsUs: List<Long>? = null,
 )
 
 object DraftConfigSnapshotCodec {
@@ -69,6 +71,8 @@ object DraftConfigSnapshotCodec {
             "sourceVideoName" to snapshot.sourceVideoName,
             "videoDurationUs" to snapshot.videoDurationUs,
             "nominalFps" to snapshot.nominalFps,
+            "gateAnchorMethod" to snapshot.gateAnchorMethod,
+            "gateAnchorFrameTimestampsUs" to snapshot.gateAnchorFrameTimestampsUs,
             "gates" to snapshot.gates?.let { g ->
                 listOf(g.start.a.x, g.start.a.y, g.start.b.x, g.start.b.y, g.finish.a.x, g.finish.a.y, g.finish.b.x, g.finish.b.y)
             },
@@ -120,6 +124,8 @@ object DraftConfigSnapshotCodec {
             sourceVideoName = map["sourceVideoName"] as? String,
             videoDurationUs = (map["videoDurationUs"] as? Number)?.toLong(),
             nominalFps = (map["nominalFps"] as? Number)?.toDouble(),
+            gateAnchorMethod = map["gateAnchorMethod"] as? String,
+            gateAnchorFrameTimestampsUs = (map["gateAnchorFrameTimestampsUs"] as? List<*>)?.mapNotNull { (it as? Number)?.toLong() },
         )
     }
 }
@@ -210,6 +216,8 @@ fun resolveDraftMeasurement(
         sourceVideoName = primarySnapshot?.sourceVideoName,
         videoDurationUs = primarySnapshot?.videoDurationUs,
         nominalFps = primarySnapshot?.nominalFps,
+        gateAnchorMethod = primarySnapshot?.gateAnchorMethod,
+        gateAnchorFrameTimestampsUs = primarySnapshot?.gateAnchorFrameTimestampsUs,
     )
     return ResolvedDraftMeasurement(
         protocol = ProtocolKey(target, runUpCm, distanceMm),
@@ -323,6 +331,8 @@ fun applyGateCalibrationToMeasurement(
         sourceVideoName = previous?.sourceVideoName,
         videoDurationUs = previous?.videoDurationUs,
         nominalFps = previous?.nominalFps,
+        gateAnchorMethod = previous?.gateAnchorMethod,
+        gateAnchorFrameTimestampsUs = previous?.gateAnchorFrameTimestampsUs,
     )
     return base.copy(
         gates = newGates,

@@ -178,6 +178,38 @@ class CaptureDraftStoreTest {
             return 1
         }
 
+        override suspend fun deleteConfirmedById(id: String): Int {
+            val current = rows[id] ?: return 0
+            if (current.status != RecordStatus.CONFIRMED) return 0
+            rows.remove(id)
+            return 1
+        }
+
+        override suspend fun reconfirmReviewed(
+            id: String,
+            startUs: Long,
+            finishUs: Long,
+            speedMps: Double,
+            reviewed: Boolean,
+            videoUri: String,
+            configSnapshotJson: String,
+            updatedAtEpochMs: Long,
+        ): Int {
+            val current = rows[id] ?: return 0
+            if (current.status != RecordStatus.CONFIRMED) return 0
+            rows[id] = current.copy(
+                startUs = startUs,
+                finishUs = finishUs,
+                speedMps = speedMps,
+                reviewed = reviewed,
+                videoUri = videoUri,
+                videoDeleted = false,
+                configSnapshotJson = configSnapshotJson,
+                updatedAtEpochMs = updatedAtEpochMs,
+            )
+            return 1
+        }
+
         override suspend fun count(): Int = rows.size
         override suspend fun confirmedRecords(): List<RecordEntity> = rows.values.filter { it.status == RecordStatus.CONFIRMED }
         override suspend fun confirmedForProtocol(target: String, runUpCm: Int, distanceMm: Int): List<RecordEntity> =

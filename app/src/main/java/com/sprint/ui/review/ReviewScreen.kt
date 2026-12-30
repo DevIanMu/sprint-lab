@@ -630,9 +630,6 @@ fun ReviewDestination(
         val target = viewModel.currentFrame
         val previous = leaseHolder.current
         binding.beginRequest(target)
-        leaseHolder.current = null
-        leaseTick++
-        previous?.release()
 
         val next = if (session == null) null else try { session.leaseFrame(target) } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled } catch (_: Throwable) { null }
         if (next == null) {
@@ -640,7 +637,9 @@ fun ReviewDestination(
         } else if (binding.completeRequest(next.frameIndex, next.timestampUs, success = true)) {
             leaseHolder.current = next
             leaseTick++
+            previous?.release()
         } else {
+            binding.completeRequest(target, null, success = false)
             next.release()
         }
     }
@@ -655,7 +654,7 @@ fun ReviewDestination(
     }
 
     val ready = binding.isFrameReady
-    val shownBitmap = if (ready) { leaseTick; leaseHolder.current?.bitmap } else null
+    val shownBitmap = leaseTick.let { leaseHolder.current?.bitmap }
     val displayedForHip = if (ready) binding.displayedFrame else null
     val hipPoint = if (displayedForHip != null) {
         hipSamples.firstOrNull { it.timed.frameIndex == displayedForHip }?.timed?.point

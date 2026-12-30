@@ -144,6 +144,34 @@ interface RecordDao {
     @Query("DELETE FROM records WHERE id = :id AND status != 'CONFIRMED'")
     suspend fun deleteUnconfirmed(id: String): Int
 
+    @Query("DELETE FROM records WHERE id = :id AND status = 'CONFIRMED'")
+    suspend fun deleteConfirmedById(id: String): Int
+
+    @Query(
+        """
+        UPDATE records
+        SET startUs = :startUs,
+            finishUs = :finishUs,
+            speedMps = :speedMps,
+            reviewed = :reviewed,
+            videoUri = :videoUri,
+            videoDeleted = 0,
+            configSnapshotJson = :configSnapshotJson,
+            updatedAtEpochMs = :updatedAtEpochMs
+        WHERE id = :id AND status = 'CONFIRMED'
+        """,
+    )
+    suspend fun reconfirmReviewed(
+        id: String,
+        startUs: Long,
+        finishUs: Long,
+        speedMps: Double,
+        reviewed: Boolean,
+        videoUri: String,
+        configSnapshotJson: String,
+        updatedAtEpochMs: Long,
+    ): Int
+
     @Query("SELECT COUNT(*) FROM records")
     suspend fun count(): Int
 }

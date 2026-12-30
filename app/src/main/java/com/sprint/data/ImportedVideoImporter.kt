@@ -99,6 +99,16 @@ data class ImportedVideoDraft(
     val snapshot: DraftConfigSnapshot,
 )
 
+data class StagedVideoImport(
+    val draftId: String,
+    val stagingFile: File,
+    val displayName: String,
+    val sizeBytes: Long,
+    val sha256: String,
+    val mvhdEpochMs: Long?,
+    val resolvedTime: ResolvedVideoCreatedTime,
+)
+
 class ImportedVideoImporter(
     private val context: Context,
     private val sprintRepo: SprintRepository,
@@ -108,13 +118,16 @@ class ImportedVideoImporter(
     suspend fun importFromUri(
         uri: Uri,
         selectedTemplate: SiteTemplate?,
-    ): Result<ImportedVideoDraft> = withContext(Dispatchers.IO) {
+    ): Result<ImportedVideoDraft> {
+        val stagedResult = stageFromUri(uri)
+        val staged = stagedResult.getOrElse { return Result.failure(it) }
+        return commitStaged(staged, selectedTemplate)
+    }
+
+    suspend fun stageFromUri(uri: Uri): Result<StagedVideoImport> = withContext(Dispatchers.IO) {
         val draftId = UUID.randomUUID().toString()
         var stagingDir: File? = null
         var staging: File? = null
-        var managed: File? = null
-        var draftRowBound = false
-        var sidecarWritten = false
         try {
             val metadata = readSafMetadata(uri, draftId)
             val usable = videoStore.usableSpaceBytes()
@@ -125,7 +138,7 @@ class ImportedVideoImporter(
                 return@withContext Result.failure(ImportedVideoFailure("存储空间不足，未导入视频（相册原文件未改动）"))
             }
 
-            val directory = File(context.filesDir, "import_staging")
+            val directory = stagingDirectory()
             if (!directory.mkdirs() && !directory.isDirectory) {
                 throw ImportedVideoFailure("无法创建导入暂存目录，相册原视频未改动")
             }
@@ -135,9 +148,47 @@ class ImportedVideoImporter(
             if (stagingFile.exists() && !stagingFile.delete()) {
                 throw ImportedVideoFailure("无法清理导入暂存文件，相册原视频未改动")
             }
-            copySafVideo(uri, stagingFile, usable)
+            val sha256 = copySafVideo(uri, stagingFile, usable)
+            val nowMs = System.currentTimeMillis()
+            val mvhdEpochMs = readMp4CreationTimeEpochMs(stagingFile, nowMs)
+            val resolvedTime = resolveVideoCreatedTime(
+                mvhdEpochMs = mvhdEpochMs,
+                fileName = metadata.displayName,
+                safLastModifiedRaw = metadata.safLastModifiedRaw,
+                nowMs = nowMs,
+            )
+            Result.success(
+                StagedVideoImport(
+                    draftId = draftId,
+                    stagingFile = stagingFile,
+                    displayName = metadata.displayName,
+                    sizeBytes = stagingFile.length(),
+                    sha256 = sha256,
+                    mvhdEpochMs = mvhdEpochMs,
+                    resolvedTime = resolvedTime,
+                ),
+            )
+        } catch (failure: Throwable) {
+            if (failure is CancellationException) throw failure
+            runCatching { staging?.delete() }
+            runCatching { stagingDir?.delete() }
+            Result.failure(failure.asImportFailure())
+        }
+    }
 
-            val managedFile = videoStore.finalizeVideo(draftId, stagingFile)
+    suspend fun commitStaged(
+        staged: StagedVideoImport,
+        selectedTemplate: SiteTemplate?,
+    ): Result<ImportedVideoDraft> = withContext(Dispatchers.IO) {
+        val draftId = staged.draftId
+        var managed: File? = null
+        var draftRowBound = false
+        var sidecarWritten = false
+        try {
+            if (!staged.stagingFile.isFile || staged.stagingFile.length() <= 0L) {
+                throw ImportedVideoFailure("导入暂存视频已不存在，未导入（相册原视频未改动）")
+            }
+            val managedFile = videoStore.finalizeVideo(draftId, staged.stagingFile)
             managed = managedFile
             val firstFrameDimensions = try {
                 CodecVideoFrameDecoder(managedFile).use { decoder ->
@@ -151,22 +202,15 @@ class ImportedVideoImporter(
 
             val probe = probeImportedVideo(managedFile)
             val nowMs = System.currentTimeMillis()
-            val mvhdEpochMs = readMp4CreationTimeEpochMs(managedFile, nowMs)
-            val resolvedTime = resolveVideoCreatedTime(
-                mvhdEpochMs = mvhdEpochMs,
-                fileName = metadata.displayName,
-                safLastModifiedRaw = metadata.safLastModifiedRaw,
-                nowMs = nowMs,
-            )
             val snapshot = buildInitialImportedSnapshot(
                 selectedTemplate = selectedTemplate,
-                displayName = metadata.displayName,
+                displayName = staged.displayName,
                 measuredFps = probe.measuredFps,
                 nominalFps = probe.nominalFps,
                 durationUs = probe.durationUs,
                 videoWidth = firstFrameDimensions.first,
                 videoHeight = firstFrameDimensions.second,
-                resolvedTime = resolvedTime,
+                resolvedTime = staged.resolvedTime,
                 nowMs = nowMs,
             )
             val json = DraftConfigSnapshotCodec.encode(snapshot)
@@ -184,40 +228,51 @@ class ImportedVideoImporter(
                 videoUri = managedFile.absolutePath,
                 configSnapshotJson = json,
                 id = draftId,
-                createdAtEpochMs = resolvedTime.epochMs,
+                createdAtEpochMs = staged.resolvedTime.epochMs,
             )
             draftRowBound = true
             sprintRepo.markIncomplete(draftId)
+            runCatching { File(context.filesDir, "import_staging").delete() }
             Result.success(
                 ImportedVideoDraft(
                     draftId = draftId,
                     videoPath = managedFile.absolutePath,
                     siteId = snapshot.siteId,
-                    videoCreatedAtEpochMs = resolvedTime.epochMs,
+                    videoCreatedAtEpochMs = staged.resolvedTime.epochMs,
                     snapshot = snapshot,
                 ),
             )
         } catch (failure: Throwable) {
             if (failure is CancellationException) throw failure
-            if (failure is ImportedVideoFailure) {
-                Result.failure(failure)
-            } else {
-                Result.failure(
-                    ImportedVideoFailure(
-                        "导入视频失败，未导入（相册原视频未改动）：${failure.message ?: failure.javaClass.simpleName}",
-                        failure,
-                    ),
-                )
-            }
-        } finally {
             if (!draftRowBound) {
                 runCatching { videoStore.deleteOwnedFile(managed?.absolutePath) }
-                runCatching { staging?.delete() }
+                runCatching { staged.stagingFile.delete() }
                 if (sidecarWritten) runCatching { configStore.delete(draftId) }
+                runCatching { File(context.filesDir, "import_staging").delete() }
             }
-            runCatching { stagingDir?.delete() }
+            Result.failure(failure.asImportFailure())
         }
     }
+
+    fun discardStaged(staged: StagedVideoImport) {
+        runCatching {
+            val canonical = staged.stagingFile.canonicalFile
+            val stagingParent = stagingDirectory().canonicalFile
+            if (canonical.parentFile == stagingParent && canonical.name.startsWith("import_") && canonical.name.endsWith(".mp4")) {
+                canonical.delete()
+            }
+            stagingParent.delete()
+        }
+    }
+
+    private fun stagingDirectory(): File = File(context.filesDir, "import_staging")
+
+    private fun Throwable.asImportFailure(): ImportedVideoFailure =
+        if (this is ImportedVideoFailure) this
+        else ImportedVideoFailure(
+            "导入视频失败，未导入（相册原视频未改动）：${message ?: javaClass.simpleName}",
+            this,
+        )
 
     private fun readSafMetadata(uri: Uri, draftId: String): SafVideoMetadata {
         val basicProjection = arrayOf(OpenableColumns.DISPLAY_NAME, OpenableColumns.SIZE)
@@ -253,9 +308,10 @@ class ImportedVideoImporter(
         }
     }
 
-    private fun copySafVideo(uri: Uri, staging: File, usableSpaceBytes: Long) {
+    private fun copySafVideo(uri: Uri, staging: File, usableSpaceBytes: Long): String {
         val input = context.contentResolver.openInputStream(uri)
             ?: throw ImportedVideoFailure("无法读取所选视频，相册原文件未改动")
+        val digest = java.security.MessageDigest.getInstance("SHA-256")
         input.use { source ->
             FileOutputStream(staging).use { output ->
                 val buffer = ByteArray(64 * 1024)
@@ -265,14 +321,16 @@ class ImportedVideoImporter(
                     if (count < 0) break
                     if (count == 0) continue
                     output.write(buffer, 0, count)
+                    digest.update(buffer, 0, count)
                     copied += count
-                    if (staging.length() > usableSpaceBytes) {
+                    if (copied > usableSpaceBytes) {
                         throw ImportedVideoFailure("存储空间不足，未导入视频（相册原文件未改动）")
                     }
                 }
                 if (copied <= 0L) throw ImportedVideoFailure("所选视频为空，未导入（相册原视频未改动）")
             }
         }
+        return digest.digest().joinToString("") { String.format(java.util.Locale.US, "%02x", it) }
     }
 }
 

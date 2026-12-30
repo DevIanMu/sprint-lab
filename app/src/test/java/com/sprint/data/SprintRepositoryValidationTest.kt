@@ -111,6 +111,17 @@ class SprintRepositoryValidationTest {
         override suspend fun updateDraftConfigSnapshot(id: String, configSnapshotJson: String): Int = 0
 
         override suspend fun deleteUnconfirmed(id: String): Int = 0
+        override suspend fun deleteConfirmedById(id: String): Int = 0
+        override suspend fun reconfirmReviewed(
+            id: String,
+            startUs: Long,
+            finishUs: Long,
+            speedMps: Double,
+            reviewed: Boolean,
+            videoUri: String,
+            configSnapshotJson: String,
+            updatedAtEpochMs: Long,
+        ): Int = 0
 
         override suspend fun count(): Int = rows.size
         override suspend fun confirmedRecords(): List<RecordEntity> = rows.values.filter { it.status == RecordStatus.CONFIRMED }

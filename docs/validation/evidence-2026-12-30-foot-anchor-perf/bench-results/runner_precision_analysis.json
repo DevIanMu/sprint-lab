@@ -1,0 +1,335 @@
+{
+  "v1_12_20_38f": {
+    "video": "54b68f5a-862a-4705-b6bb-99f478ec4f33.mp4",
+    "frames": 38,
+    "seqWallMs": 11545.7,
+    "pipeOrigWallMs": 8425.7,
+    "speedupSeqVsPipe": 1.37,
+    "seqPipeExactSampleListEqual": true,
+    "seqPipeCandidatesEqual": true,
+    "baseSampleCount": 35,
+    "baseTracks": 2,
+    "baseCands": 1,
+    "baseCandDetail": [
+      [
+        0,
+        261511,
+        1116401
+      ]
+    ],
+    "configs": {
+      "pipe_1920": {
+        "wallMs": 8556.9,
+        "speedupVsPipeOrig": 0.985,
+        "framesEqual": true,
+        "samples": 35,
+        "tracks": 2,
+        "matchedSampleRatio": 1.0,
+        "hipPhysPx": {
+          "n": 35,
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "hipUniform1920Px": {
+          "n": 35,
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "candCount": 1,
+        "candByTrackMatched": [
+          {
+            "trackId": 0,
+            "dStartMs": 0.0,
+            "dFinishMs": 0.0
+          }
+        ],
+        "candBaseUnmatchedByTrack": 0,
+        "candRaw": [
+          [
+            0,
+            261511,
+            1116401
+          ]
+        ]
+      },
+      "pipe_1280": {
+        "wallMs": 7945.4,
+        "speedupVsPipeOrig": 1.06,
+        "framesEqual": true,
+        "samples": 36,
+        "tracks": 2,
+        "matchedSampleRatio": 1.0,
+        "hipPhysPx": {
+          "n": 35,
+          "median": 2.3913,
+          "p95": 8.8315,
+          "max": 13.9071
+        },
+        "hipUniform1920Px": {
+          "n": 35,
+          "median": 3.3187,
+          "p95": 13.2455,
+          "max": 15.6765
+        },
+        "candCount": 1,
+        "candByTrackMatched": [
+          {
+            "trackId": 0,
+            "dStartMs": 1.348,
+            "dFinishMs": 3.738
+          }
+        ],
+        "candBaseUnmatchedByTrack": 0,
+        "candRaw": [
+          [
+            0,
+            262859,
+            1120139
+          ]
+        ]
+      },
+      "pipe_960": {
+        "wallMs": 8617.3,
+        "speedupVsPipeOrig": 0.978,
+        "framesEqual": true,
+        "samples": 37,
+        "tracks": 2,
+        "matchedSampleRatio": 0.943,
+        "hipPhysPx": {
+          "n": 33,
+          "median": 3.0413,
+          "p95": 36.8209,
+          "max": 50.0954
+        },
+        "hipUniform1920Px": {
+          "n": 33,
+          "median": 4.1059,
+          "p95": 60.6766,
+          "max": 83.8598
+        },
+        "candCount": 1,
+        "candByTrackMatched": [
+          {
+            "trackId": 0,
+            "dStartMs": 0.073,
+            "dFinishMs": 5.657
+          }
+        ],
+        "candBaseUnmatchedByTrack": 0,
+        "candRaw": [
+          [
+            0,
+            261438,
+            1110744
+          ]
+        ]
+      }
+    }
+  },
+  "v2_12_25_53f": {
+    "video": "a5a462b2-2254-4eba-908e-2f56b65ebb89.mp4",
+    "frames": 53,
+    "seqWallMs": 14778.2,
+    "pipeOrigWallMs": 11637.7,
+    "speedupSeqVsPipe": 1.27,
+    "seqPipeExactSampleListEqual": true,
+    "seqPipeCandidatesEqual": true,
+    "baseSampleCount": 19,
+    "baseTracks": 2,
+    "baseCands": 0,
+    "baseCandDetail": [],
+    "configs": {
+      "pipe_1920": {
+        "wallMs": 11738.1,
+        "speedupVsPipeOrig": 0.991,
+        "framesEqual": true,
+        "samples": 19,
+        "tracks": 2,
+        "matchedSampleRatio": 1.0,
+        "hipPhysPx": {
+          "n": 19,
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "hipUniform1920Px": {
+          "n": 19,
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "candCount": 0,
+        "candByTrackMatched": [],
+        "candBaseUnmatchedByTrack": 0,
+        "candRaw": []
+      },
+      "pipe_1280": {
+        "wallMs": 11769.2,
+        "speedupVsPipeOrig": 0.989,
+        "framesEqual": true,
+        "samples": 21,
+        "tracks": 2,
+        "matchedSampleRatio": 0.579,
+        "hipPhysPx": {
+          "n": 11,
+          "median": 11.1549,
+          "p95": 203.2725,
+          "max": 203.2725
+        },
+        "hipUniform1920Px": {
+          "n": 11,
+          "median": 19.0486,
+          "p95": 206.9471,
+          "max": 206.9471
+        },
+        "candCount": 0,
+        "candByTrackMatched": [],
+        "candBaseUnmatchedByTrack": 0,
+        "candRaw": []
+      },
+      "pipe_960": {
+        "wallMs": 12679.3,
+        "speedupVsPipeOrig": 0.918,
+        "framesEqual": true,
+        "samples": 18,
+        "tracks": 2,
+        "matchedSampleRatio": 0.158,
+        "hipPhysPx": {
+          "n": 3,
+          "median": 20.0653,
+          "p95": 30.1413,
+          "max": 30.1413
+        },
+        "hipUniform1920Px": {
+          "n": 3,
+          "median": 23.9497,
+          "p95": 52.4315,
+          "max": 52.4315
+        },
+        "candCount": 0,
+        "candByTrackMatched": [],
+        "candBaseUnmatchedByTrack": 0,
+        "candRaw": []
+      }
+    }
+  },
+  "v3_11_28_71f": {
+    "video": "e94880f3-27d4-4b75-8866-0026ec2a4a8f.mp4",
+    "frames": 71,
+    "seqWallMs": 19690.9,
+    "pipeOrigWallMs": 16751.1,
+    "speedupSeqVsPipe": 1.175,
+    "seqPipeExactSampleListEqual": true,
+    "seqPipeCandidatesEqual": true,
+    "baseSampleCount": 27,
+    "baseTracks": 1,
+    "baseCands": 1,
+    "baseCandDetail": [
+      [
+        0,
+        306945,
+        1031988
+      ]
+    ],
+    "configs": {
+      "pipe_1920": {
+        "wallMs": 16832.2,
+        "speedupVsPipeOrig": 0.995,
+        "framesEqual": true,
+        "samples": 27,
+        "tracks": 1,
+        "matchedSampleRatio": 1.0,
+        "hipPhysPx": {
+          "n": 27,
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "hipUniform1920Px": {
+          "n": 27,
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "candCount": 1,
+        "candByTrackMatched": [
+          {
+            "trackId": 0,
+            "dStartMs": 0.0,
+            "dFinishMs": 0.0
+          }
+        ],
+        "candBaseUnmatchedByTrack": 0,
+        "candRaw": [
+          [
+            0,
+            306945,
+            1031988
+          ]
+        ]
+      },
+      "pipe_1280": {
+        "wallMs": 15555.9,
+        "speedupVsPipeOrig": 1.077,
+        "framesEqual": true,
+        "samples": 31,
+        "tracks": 4,
+        "matchedSampleRatio": 0.519,
+        "hipPhysPx": {
+          "n": 14,
+          "median": 3.2575,
+          "p95": 13.0106,
+          "max": 13.0106
+        },
+        "hipUniform1920Px": {
+          "n": 14,
+          "median": 4.9107,
+          "p95": 14.0982,
+          "max": 14.0982
+        },
+        "candCount": 0,
+        "candByTrackMatched": [],
+        "candBaseUnmatchedByTrack": 1,
+        "candRaw": []
+      },
+      "pipe_960": {
+        "wallMs": 15626.9,
+        "speedupVsPipeOrig": 1.072,
+        "framesEqual": true,
+        "samples": 28,
+        "tracks": 2,
+        "matchedSampleRatio": 1.0,
+        "hipPhysPx": {
+          "n": 27,
+          "median": 2.2132,
+          "p95": 9.6596,
+          "max": 12.5061
+        },
+        "hipUniform1920Px": {
+          "n": 27,
+          "median": 3.2131,
+          "p95": 13.9234,
+          "max": 20.6048
+        },
+        "candCount": 1,
+        "candByTrackMatched": [
+          {
+            "trackId": 0,
+            "dStartMs": 0.564,
+            "dFinishMs": 1.56
+          }
+        ],
+        "candBaseUnmatchedByTrack": 0,
+        "candRaw": [
+          [
+            0,
+            307509,
+            1030428
+          ]
+        ]
+      }
+    }
+  }
+}

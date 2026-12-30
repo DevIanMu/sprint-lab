@@ -1,0 +1,18 @@
+{
+  "runId": "v3_14.6s_437f_seq_orig",
+  "video": "20122818-d9c2-4b5f-b7ee-f3dc4699a7dc.mp4",
+  "mode": "seq",
+  "width": null,
+  "wallMs": 112822.558545,
+  "frames": 437,
+  "measuredFrameRate": 30.00123927137449,
+  "actualFrameRate": 30,
+  "sampleCount": 0,
+  "distinctTrackCount": 0,
+  "candidateCount": 0,
+  "candidates": [],
+  "discardedReverseCount": 0,
+  "warnings": [
+    "未找到完整候选"
+  ]
+}

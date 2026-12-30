@@ -1,0 +1,18 @@
+{
+  "runId": "v1_5.3s_159f_pipe_1920",
+  "video": "17c3b417-8e25-4138-afd2-b6e61f313622.mp4",
+  "mode": "pipe",
+  "width": 1920,
+  "wallMs": 29472.410771,
+  "frames": 159,
+  "measuredFrameRate": 30.001143081527538,
+  "actualFrameRate": 30,
+  "sampleCount": 0,
+  "distinctTrackCount": 0,
+  "candidateCount": 0,
+  "candidates": [],
+  "discardedReverseCount": 0,
+  "warnings": [
+    "未找到完整候选"
+  ]
+}

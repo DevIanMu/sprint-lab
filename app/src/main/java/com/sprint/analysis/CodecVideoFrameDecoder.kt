@@ -1,18 +1,19 @@
 package com.sprint.analysis
 
 import android.graphics.Bitmap
+import android.graphics.ImageFormat
 import android.graphics.Matrix
 import android.media.Image
-import android.graphics.ImageFormat
 import android.media.MediaCodec
 import android.media.MediaExtractor
 import android.media.MediaFormat
 import java.io.File
+import kotlin.math.roundToInt
 
 class CodecVideoFrameDecoder private constructor(
     source: VideoSource,
 ) : VideoFrameDecoder {
-    constructor(file: File) : this(openVideoSource(file))
+    constructor(file: File, startPtsUs: Long = 0L) : this(openVideoSource(file, startPtsUs))
 
     private val extractor = source.extractor
     private val trackFormat = source.format
@@ -24,6 +25,7 @@ class CodecVideoFrameDecoder private constructor(
 
     private var outputFormat = source.format
     private var argbPixels: IntArray? = null
+    private var previewPixels: IntArray? = null
     private var inputDone = false
     private var outputDone = false
     private var closed = false
@@ -48,6 +50,46 @@ class CodecVideoFrameDecoder private constructor(
     @Synchronized
     override fun next(): VideoFrame? {
         check(!closed) { "Decoder is closed" }
+        return consumeNextImage { image, timestampUs ->
+            val bitmap = orient(decodeYuv(image))
+            createVideoFrame(timestampUs, bitmap)
+        }
+    }
+
+    @Synchronized
+    fun nextPreview(maxWidth: Int): VideoFrame? {
+        check(!closed) { "Decoder is closed" }
+        val targetMaxWidth = if (maxWidth > 0) maxWidth else DEFAULT_PREVIEW_WIDTH
+        return consumeNextImage { image, timestampUs ->
+            val bitmap = decodePreviewYuv(image, targetMaxWidth)
+            createVideoFrame(timestampUs, bitmap)
+        }
+    }
+
+    @Synchronized
+    fun skipNextFrame(): Long? {
+        check(!closed) { "Decoder is closed" }
+        return consumeNextImage { _, timestampUs -> sequencer.accept(timestampUs) }
+    }
+
+    @Synchronized
+    override fun close() {
+        if (closed) return
+        closed = true
+        releaseGate.close()
+    }
+
+    private fun <T> consumeNextImage(transform: (Image, Long) -> T): T? {
+        val pending = dequeueDecodedImage() ?: return null
+        try {
+            return pending.image.use { transform(it, pending.presentationTimeUs) }
+        } finally {
+            if (pending.endOfStream) outputDone = true
+            codec.releaseOutputBuffer(pending.outputIndex, false)
+        }
+    }
+
+    private fun dequeueDecodedImage(): PendingDecodedImage? {
         while (!outputDone) {
             feedInput()
             when (val outputIndex = codec.dequeueOutputBuffer(bufferInfo, TIMEOUT_US)) {
@@ -58,28 +100,26 @@ class CodecVideoFrameDecoder private constructor(
                     val endOfStream = bufferInfo.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM != 0
                     val codecConfig = bufferInfo.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG != 0
                     val render = bufferInfo.size > 0 && !codecConfig
-                    try {
-                        if (render) {
-                            requireDecodedImage(
-                                codec.getOutputImage(outputIndex),
-                                bufferInfo.presentationTimeUs,
-                            ).use { image ->
-                                val bitmap = orient(decodeYuv(image))
-                                try {
-                                    return VideoFrame(
-                                        index = sequencer.accept(bufferInfo.presentationTimeUs),
-                                        timestampUs = bufferInfo.presentationTimeUs,
-                                        bitmap = bitmap,
-                                    )
-                                } catch (failure: Throwable) {
-                                    bitmap.recycle()
-                                    throw failure
-                                }
-                            }
-                        }
-                    } finally {
+                    if (!render) {
                         if (endOfStream) outputDone = true
                         codec.releaseOutputBuffer(outputIndex, false)
+                        continue
+                    }
+                    try {
+                        val image = requireDecodedImage(
+                            codec.getOutputImage(outputIndex),
+                            bufferInfo.presentationTimeUs,
+                        )
+                        return PendingDecodedImage(
+                            outputIndex = outputIndex,
+                            image = image,
+                            presentationTimeUs = bufferInfo.presentationTimeUs,
+                            endOfStream = endOfStream,
+                        )
+                    } catch (failure: Throwable) {
+                        if (endOfStream) outputDone = true
+                        codec.releaseOutputBuffer(outputIndex, false)
+                        throw failure
                     }
                 }
             }
@@ -87,11 +127,17 @@ class CodecVideoFrameDecoder private constructor(
         return null
     }
 
-    @Synchronized
-    override fun close() {
-        if (closed) return
-        closed = true
-        releaseGate.close()
+    private fun createVideoFrame(timestampUs: Long, bitmap: Bitmap): VideoFrame {
+        try {
+            return VideoFrame(
+                index = sequencer.accept(timestampUs),
+                timestampUs = timestampUs,
+                bitmap = bitmap,
+            )
+        } catch (failure: Throwable) {
+            bitmap.recycle()
+            throw failure
+        }
     }
 
     private fun feedInput() {
@@ -123,20 +169,7 @@ class CodecVideoFrameDecoder private constructor(
     }
 
     private fun decodeYuv(image: Image): Bitmap {
-        check(image.format == ImageFormat.YUV_420_888 || image.format == ImageFormat.YV12) {
-            "Unexpected decoder image format ${image.format}"
-        }
-        val planes = image.planes
-        check(planes.size == 3) { "Expected three YUV planes, got ${planes.size}" }
-        val imageCrop = image.cropRect.let {
-            YuvCropRect(it.left, it.top, it.right, it.bottom)
-        }
-        val crop = YuvToBitmapConverter.resolveCrop(
-            width = image.width,
-            height = image.height,
-            imageCrop = imageCrop,
-            formatCrop = outputFormat.cropRect(image.width, image.height),
-        )
+        val (planes, crop) = imagePlanesAndCrop(image)
         val pixelCount = crop.width * crop.height
         val pixels = argbPixels?.takeIf { it.size >= pixelCount }
             ?: IntArray(pixelCount).also { argbPixels = it }
@@ -159,6 +192,58 @@ class CodecVideoFrameDecoder private constructor(
             bitmap.recycle()
             throw failure
         }
+    }
+
+    private fun decodePreviewYuv(image: Image, maxWidth: Int): Bitmap {
+        val (planes, crop) = imagePlanesAndCrop(image)
+        val rotatedWidth = if (rotationDegrees % 180 == 0) crop.width else crop.height
+        val rotatedHeight = if (rotationDegrees % 180 == 0) crop.height else crop.width
+        val scale = minOf(1.0, maxWidth.toDouble() / rotatedWidth)
+        val outWidth = (rotatedWidth * scale).roundToInt().coerceAtLeast(1)
+        val outHeight = (rotatedHeight * scale).roundToInt().coerceAtLeast(1)
+        val pixelCount = outWidth * outHeight
+        val pixels = previewPixels?.takeIf { it.size >= pixelCount }
+            ?: IntArray(pixelCount).also { previewPixels = it }
+        YuvToBitmapConverter.convertToArgbTarget(
+            y = planes[0].toYuvPlane(),
+            u = planes[1].toYuvPlane(),
+            v = planes[2].toYuvPlane(),
+            width = image.width,
+            height = image.height,
+            crop = crop,
+            outWidth = outWidth,
+            outHeight = outHeight,
+            rotationDegrees = rotationDegrees,
+            colorStandard = outputFormat.yuvColorStandard(),
+            colorRange = outputFormat.yuvColorRange(),
+            output = pixels,
+        )
+        val bitmap = Bitmap.createBitmap(outWidth, outHeight, Bitmap.Config.ARGB_8888)
+        try {
+            bitmap.setPixels(pixels, 0, outWidth, 0, 0, outWidth, outHeight)
+            return bitmap
+        } catch (failure: Throwable) {
+            bitmap.recycle()
+            throw failure
+        }
+    }
+
+    private fun imagePlanesAndCrop(image: Image): Pair<Array<Image.Plane>, YuvCropRect> {
+        check(image.format == ImageFormat.YUV_420_888 || image.format == ImageFormat.YV12) {
+            "Unexpected decoder image format ${image.format}"
+        }
+        val planes = image.planes
+        check(planes.size == 3) { "Expected three YUV planes, got ${planes.size}" }
+        val imageCrop = image.cropRect.let {
+            YuvCropRect(it.left, it.top, it.right, it.bottom)
+        }
+        val crop = YuvToBitmapConverter.resolveCrop(
+            width = image.width,
+            height = image.height,
+            imageCrop = imageCrop,
+            formatCrop = outputFormat.cropRect(image.width, image.height),
+        )
+        return planes to crop
     }
 
     private fun orient(source: Bitmap): Bitmap {
@@ -215,6 +300,13 @@ class CodecVideoFrameDecoder private constructor(
         runCatching { extractor.release() }
     }
 
+    private data class PendingDecodedImage(
+        val outputIndex: Int,
+        val image: Image,
+        val presentationTimeUs: Long,
+        val endOfStream: Boolean,
+    )
+
     private data class VideoSource(
         val extractor: MediaExtractor,
         val format: MediaFormat,
@@ -226,8 +318,9 @@ class CodecVideoFrameDecoder private constructor(
     private companion object {
         const val TIMEOUT_US = 10_000L
         const val FULL_ROTATION = 360
+        const val DEFAULT_PREVIEW_WIDTH = 960
 
-        fun openVideoSource(file: File): VideoSource {
+        fun openVideoSource(file: File, startPtsUs: Long = 0L): VideoSource {
             val extractor = MediaExtractor()
             try {
                 extractor.setDataSource(file.absolutePath)
@@ -236,6 +329,9 @@ class CodecVideoFrameDecoder private constructor(
                     val mime = format.getString(MediaFormat.KEY_MIME) ?: continue
                     if (!mime.startsWith("video/")) continue
                     extractor.selectTrack(trackIndex)
+                    if (startPtsUs > 0L) {
+                        runCatching { extractor.seekTo(startPtsUs, MediaExtractor.SEEK_TO_PREVIOUS_SYNC) }
+                    }
                     val frameRate = if (format.containsKey(MediaFormat.KEY_FRAME_RATE)) {
                         runCatching { format.getNumber(MediaFormat.KEY_FRAME_RATE)!!.toDouble() }
                             .getOrNull()

@@ -10,6 +10,7 @@ data class PoseObservation(
     val rightHip: Point?,
     val confidence: Float,
     val boundingBox: BoundingBox? = null,
+    val feet: FootLandmarks? = null,
 )
 
 data class BoundingBox(
@@ -30,6 +31,7 @@ internal fun poseObservation(
     left: HipLandmark,
     right: HipLandmark,
     boundingBox: BoundingBox? = visibleBoundingBox(listOf(left, right)),
+    feet: FootLandmarks? = null,
 ): PoseObservation {
     val leftHip = left.point.takeIf { left.visibility >= MIN_HIP_VISIBILITY }
     val rightHip = right.point.takeIf { right.visibility >= MIN_HIP_VISIBILITY }
@@ -39,7 +41,7 @@ internal fun poseObservation(
         rightHip != null -> right.visibility
         else -> 0f
     }
-    return PoseObservation(trackHint, leftHip, rightHip, confidence, boundingBox)
+    return PoseObservation(trackHint, leftHip, rightHip, confidence, boundingBox, feet)
 }
 
 internal fun visibleBoundingBox(landmarks: List<HipLandmark>): BoundingBox? {

@@ -10,6 +10,7 @@ import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -624,5 +625,71 @@ class HistoryScreenTest {
         composeRule.onNodeWithTag("storageDeleteDraft_draft").performScrollTo().performClick()
         composeRule.onNodeWithTag("storageConfirmDeleteDraftButton").performClick()
         composeRule.runOnIdle { assertEquals("draft", deletedDraft) }
+    }
+
+    @Test
+    fun detailDeleteRecordConfirmsCancelAndConfirmWithoutTouchingVideo() {
+        val base = row("manage-del", 8.0, reviewed = true)
+        val detail = HistoryDetailMapper.from(base, videoAvailable = true)
+        var deletedId: String? = null
+
+        composeRule.setContent {
+            SprintTheme {
+                HistoryDetailScreen(
+                    detail = detail,
+                    onBack = {},
+                    onDeleteVideoConfirmed = {},
+                    onDeleteRecord = { deletedId = it },
+                )
+            }
+        }
+
+        composeRule.onNodeWithTag("historyDeleteRecordButton").performScrollTo().performClick()
+        composeRule.onNodeWithTag("historyDeleteRecordDialog").assertIsDisplayed()
+        composeRule.onNodeWithText("原视频文件保留在设备中", substring = true).assertIsDisplayed()
+        composeRule.onNodeWithTag("historyCancelDeleteRecordButton").performClick()
+        composeRule.runOnIdle { assertEquals(null, deletedId) }
+        composeRule.onNodeWithTag("historyDeleteRecordDialog").assertDoesNotExist()
+
+        composeRule.onNodeWithTag("historyDeleteRecordButton").performScrollTo().performClick()
+        composeRule.onNodeWithTag("historyConfirmDeleteRecordButton").performClick()
+        composeRule.runOnIdle { assertEquals("manage-del", deletedId) }
+    }
+
+    @Test
+    fun detailReReviewEnabledOnlyWithAvailableVerifiedGatesAndVideo() {
+        val enabledRecord = row("re-ok", 8.0, reviewed = true)
+        var currentDetail by mutableStateOf(HistoryDetailMapper.from(enabledRecord, videoAvailable = true))
+        var reReviewId: String? = null
+        composeRule.setContent {
+            SprintTheme {
+                HistoryDetailScreen(
+                    detail = currentDetail,
+                    onBack = {},
+                    onDeleteVideoConfirmed = {},
+                    onReReview = { reReviewId = it },
+                )
+            }
+        }
+        composeRule.onNodeWithTag("historyReReviewButton").performScrollTo().performClick()
+        composeRule.runOnIdle { assertEquals("re-ok", reReviewId) }
+
+        composeRule.runOnIdle {
+            currentDetail = HistoryDetailMapper.from(enabledRecord.copy(videoDeleted = true))
+        }
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("historyReReviewButton").performScrollTo().assertIsNotEnabled()
+        composeRule.onNodeWithTag("historyReReviewDisabledHint").performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
+    fun historyListCardsDoNotContainDeleteOrReReviewButtons() {
+        setHistoryScreen(
+            result = listResult(listOf(row("r1", 8.0), row("r2", 9.0))),
+        )
+        composeRule.onNodeWithTag("historyRow_r1").assertIsDisplayed()
+        composeRule.onNodeWithTag("historyDeleteRecordButton").assertDoesNotExist()
+        composeRule.onNodeWithTag("historyReReviewButton").assertDoesNotExist()
+        composeRule.onNodeWithTag("historyDeleteRecordButton_r1").assertDoesNotExist()
     }
 }

@@ -6,7 +6,9 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -91,6 +93,13 @@ fun SiteSetupScreen(
     staticPreviewFrame: Bitmap? = null,
     staticPreviewMeta: StaticPreviewMeta? = null,
     externalErrorMessage: String? = null,
+    primaryActionEnabled: Boolean = true,
+    staticDrawerHeader: (@Composable ColumnScope.() -> Unit)? = null,
+    staticPreviewExtraOverlay: (@Composable BoxScope.() -> Unit)? = null,
+    staticTopStatus: String? = null,
+    staticBottomContent: (@Composable BoxScope.() -> Unit)? = null,
+    onPrimaryActionBlocked: (() -> Unit)? = null,
+    onManualGateChange: () -> Unit = {},
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -138,7 +147,11 @@ fun SiteSetupScreen(
             CameraConfirmCircleButton(
                 onClick = {
                     scope.launch {
-                        val base = viewModel.buildTemplate() ?: return@launch
+                        val base = viewModel.buildTemplate()
+                        if (base == null) {
+                            onPrimaryActionBlocked?.invoke()
+                            return@launch
+                        }
                         if (isStaticPreview) {
                             val finalTemplate = base.copy(referenceImagePath = null)
                             onSaveTemplate(finalTemplate)
@@ -160,7 +173,8 @@ fun SiteSetupScreen(
                         onDone(finalTemplate)
                     }
                 },
-                enabled = state.gateValidation.isValid,
+                enabled = state.gateValidation.isValid && primaryActionEnabled,
+                onDisabledClick = onPrimaryActionBlocked,
                 contentDescription = if (isStaticPreview) "确认门线并开始分析" else "保存模板并继续",
                 tag = "setupPrimaryButton",
             )
@@ -186,9 +200,16 @@ fun SiteSetupScreen(
                                 direction = state.direction,
                                 modifier = Modifier.fillMaxSize(),
                                 editable = true,
-                                onMoveGate = viewModel::moveGate,
-                                onMoveEndpoint = viewModel::dragEndpoint,
+                                onMoveGate = { role, dx, dy ->
+                                    onManualGateChange()
+                                    viewModel.moveGate(role, dx, dy)
+                                },
+                                onMoveEndpoint = { role, endpointA, dx, dy ->
+                                    onManualGateChange()
+                                    viewModel.dragEndpoint(role, endpointA, dx, dy)
+                                },
                             )
+                            staticPreviewExtraOverlay?.invoke(this)
                         }
                     }
                 }
@@ -228,7 +249,7 @@ fun SiteSetupScreen(
                     .padding(horizontal = 12.dp, vertical = 7.dp),
             ) {
                 Text(
-                    text = if (isStaticPreview) "导入视频首帧 · 拖动门线对齐分段起终点 · $dirText" else "拖动门线对齐跑道 · $dirText",
+                    text = if (isStaticPreview) staticTopStatus ?: "导入视频首帧 · 拖动门线对齐分段起终点 · $dirText" else "拖动门线对齐跑道 · $dirText",
                     color = SprintColors.CameraInk,
                     style = SprintType.Badge,
                 )
@@ -238,7 +259,12 @@ fun SiteSetupScreen(
             Column(
                 modifier = Modifier
                     .align(Alignment.BottomStart)
-                    .padding(horizontal = 14.dp, vertical = 12.dp)
+                    .padding(
+                        start = 14.dp,
+                        end = 14.dp,
+                        top = 12.dp,
+                        bottom = if (isStaticPreview && staticBottomContent != null) 74.dp else 12.dp,
+                    )
                     .widthIn(max = 320.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
@@ -259,8 +285,10 @@ fun SiteSetupScreen(
                 }
             }
         },
+        bottomControlContent = if (isStaticPreview) staticBottomContent else null,
         drawerContent = {
             if (isStaticPreview) {
+                staticDrawerHeader?.invoke(this)
                 CameraDrawerSectionTitle("导入视频信息")
                 CameraDrawerCard {
                     Column(

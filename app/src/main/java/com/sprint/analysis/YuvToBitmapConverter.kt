@@ -1,6 +1,7 @@
 package com.sprint.analysis
 
 import java.nio.ByteBuffer
+import kotlin.math.floor
 
 internal data class YuvPlane(
     val buffer: ByteBuffer,
@@ -68,42 +69,122 @@ internal object YuvToBitmapConverter {
         require(pixelCount <= Int.MAX_VALUE) { "YUV crop is too large" }
         val target = output ?: IntArray(pixelCount.toInt())
         require(target.size >= pixelCount) { "Output array is smaller than the cropped image" }
+        validateStrides(y, u, v)
+        val reader = PixelReader(y, u, v, colorStandard, colorRange)
+        var outputIndex = 0
+        for (sourceY in activeCrop.top until activeCrop.bottom) {
+            for (sourceX in activeCrop.left until activeCrop.right) {
+                target[outputIndex++] = reader.readArgb(sourceX, sourceY)
+            }
+        }
+        return target
+    }
+
+    fun convertToArgbTarget(
+        y: YuvPlane,
+        u: YuvPlane,
+        v: YuvPlane,
+        width: Int,
+        height: Int,
+        crop: YuvCropRect,
+        outWidth: Int,
+        outHeight: Int,
+        rotationDegrees: Int,
+        colorStandard: YuvColorStandard = YuvColorStandard.BT601,
+        colorRange: YuvColorRange = YuvColorRange.LIMITED,
+        output: IntArray,
+    ): IntArray {
+        require(width > 0 && height > 0) { "Invalid YUV image dimensions ${width}x$height" }
+        require(outWidth > 0 && outHeight > 0) { "Invalid target dimensions ${outWidth}x$outHeight" }
+        require(crop.isValidWithin(width, height)) { "YUV crop exceeds the image" }
+        val pixelCount = outWidth.toLong() * outHeight.toLong()
+        require(output.size >= pixelCount) { "Output array is smaller than the target image" }
+        val rotation = ((rotationDegrees % 360) + 360) % 360
+        require(rotation % 90 == 0) { "Rotation must be a multiple of 90 degrees" }
+        validateStrides(y, u, v)
+        val reader = PixelReader(y, u, v, colorStandard, colorRange)
+        val rotatedWidth = if (rotation % 180 == 0) crop.width else crop.height
+        val rotatedHeight = if (rotation % 180 == 0) crop.height else crop.width
+
+        for (targetY in 0 until outHeight) {
+            val rotatedV = (targetY + 0.5) * (rotatedHeight.toDouble() / outHeight)
+            for (targetX in 0 until outWidth) {
+                val rotatedU = (targetX + 0.5) * (rotatedWidth.toDouble() / outWidth)
+                val sourceX: Double
+                val sourceY: Double
+                when (rotation) {
+                    0 -> {
+                        sourceX = rotatedU
+                        sourceY = rotatedV
+                    }
+                    90 -> {
+                        sourceX = rotatedV
+                        sourceY = crop.height - rotatedU
+                    }
+                    180 -> {
+                        sourceX = crop.width - rotatedU
+                        sourceY = crop.height - rotatedV
+                    }
+                    else -> {
+                        sourceX = crop.width - rotatedV
+                        sourceY = rotatedU
+                    }
+                }
+                val cropX = floor(sourceX).toInt().coerceIn(0, crop.width - 1)
+                val cropY = floor(sourceY).toInt().coerceIn(0, crop.height - 1)
+                output[targetY * outWidth + targetX] = reader.readArgb(
+                    crop.left + cropX,
+                    crop.top + cropY,
+                )
+            }
+        }
+        return output
+    }
+
+    private fun validateStrides(y: YuvPlane, u: YuvPlane, v: YuvPlane) {
         require(y.rowStride > 0 && u.rowStride > 0 && v.rowStride > 0) {
             "YUV row strides must be positive"
         }
         require(y.pixelStride > 0 && u.pixelStride > 0 && v.pixelStride > 0) {
             "YUV pixel strides must be positive"
         }
+    }
 
-        val coefficients = coefficients(colorStandard, colorRange)
-        val yBuffer = y.buffer.duplicate()
-        val uBuffer = u.buffer.duplicate()
-        val vBuffer = v.buffer.duplicate()
-        val yOrigin = yBuffer.position()
-        val uOrigin = uBuffer.position()
-        val vOrigin = vBuffer.position()
-        val yOffset = if (colorRange == YuvColorRange.LIMITED) 16 else 0
-        var outputIndex = 0
+    private class PixelReader(
+        y: YuvPlane,
+        u: YuvPlane,
+        v: YuvPlane,
+        colorStandard: YuvColorStandard,
+        colorRange: YuvColorRange,
+    ) {
+        private val yPlane = y
+        private val uPlane = u
+        private val vPlane = v
+        private val yBuffer = y.buffer.duplicate()
+        private val uBuffer = u.buffer.duplicate()
+        private val vBuffer = v.buffer.duplicate()
+        private val yOrigin = yBuffer.position()
+        private val uOrigin = uBuffer.position()
+        private val vOrigin = vBuffer.position()
+        private val yOffset = if (colorRange == YuvColorRange.LIMITED) 16 else 0
+        private val coefficients = coefficients(colorStandard, colorRange)
 
-        for (sourceY in activeCrop.top until activeCrop.bottom) {
-            val yRow = yOrigin + sourceY * y.rowStride
-            val uRow = uOrigin + (sourceY / 2) * u.rowStride
-            val vRow = vOrigin + (sourceY / 2) * v.rowStride
-            for (sourceX in activeCrop.left until activeCrop.right) {
-                val luma = (yBuffer.get(yRow + sourceX * y.pixelStride).toInt() and 0xFF) - yOffset
-                val chromaX = sourceX / 2
-                val cb = (uBuffer.get(uRow + chromaX * u.pixelStride).toInt() and 0xFF) - 128
-                val cr = (vBuffer.get(vRow + chromaX * v.pixelStride).toInt() and 0xFF) - 128
-                val scaledLuma = coefficients.luma * luma
-                val red = channel(scaledLuma + coefficients.redV * cr)
-                val green = channel(
-                    scaledLuma - coefficients.greenU * cb - coefficients.greenV * cr,
-                )
-                val blue = channel(scaledLuma + coefficients.blueU * cb)
-                target[outputIndex++] = (0xFF shl 24) or (red shl 16) or (green shl 8) or blue
-            }
+        fun readArgb(sourceX: Int, sourceY: Int): Int {
+            val yRow = yOrigin + sourceY * yPlane.rowStride
+            val uRow = uOrigin + (sourceY / 2) * uPlane.rowStride
+            val vRow = vOrigin + (sourceY / 2) * vPlane.rowStride
+            val luma = (yBuffer.get(yRow + sourceX * yPlane.pixelStride).toInt() and 0xFF) - yOffset
+            val chromaX = sourceX / 2
+            val cb = (uBuffer.get(uRow + chromaX * uPlane.pixelStride).toInt() and 0xFF) - 128
+            val cr = (vBuffer.get(vRow + chromaX * vPlane.pixelStride).toInt() and 0xFF) - 128
+            val scaledLuma = coefficients.luma * luma
+            val red = channel(scaledLuma + coefficients.redV * cr)
+            val green = channel(
+                scaledLuma - coefficients.greenU * cb - coefficients.greenV * cr,
+            )
+            val blue = channel(scaledLuma + coefficients.blueU * cb)
+            return (0xFF shl 24) or (red shl 16) or (green shl 8) or blue
         }
-        return target
     }
 
     private fun channel(value: Int): Int = ((value + ROUNDING) shr COEFFICIENT_BITS).coerceIn(0, 255)

@@ -1,0 +1,43 @@
+{
+  "file": "docs/validation/evidence-2026-12-30-foot-anchor-perf/instrument-full-final-clean.txt",
+  "passedCount": 79,
+  "skippedCount": 3,
+  "failedCount": 0,
+  "finishedMethods": 82,
+  "stillInProgress": [],
+  "skipped": [
+    {
+      "class": "com.sprint.analysis.CodecVideoFrameDecoderTest",
+      "test": "realSampleDecodesEveryExtractorFrameInPresentationOrder",
+      "reasonExcerpt": ""
+    },
+    {
+      "class": "com.sprint.analysis.MediaPipePoseEngineTest",
+      "test": "realSampleProducesVisibleHipAndResourcesCloseIdempotently",
+      "reasonExcerpt": ""
+    },
+    {
+      "class": "com.sprint.analysis.SprintAnalyzerTest",
+      "test": "realSampleReturnsTwoForwardCandidatesAndNoReverseCandidates",
+      "reasonExcerpt": ""
+    }
+  ],
+  "failures": {},
+  "tailSummary": [
+    "",
+    ".",
+    "",
+    ".",
+    "",
+    ".",
+    "",
+    ".",
+    "",
+    ".",
+    "",
+    ".",
+    "Time: 150.556",
+    "OK (82 tests)",
+    "INSTRUMENTATION_CODE: -1"
+  ]
+}

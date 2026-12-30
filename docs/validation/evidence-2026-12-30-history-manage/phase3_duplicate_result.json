@@ -1,0 +1,11 @@
+{
+  "baselineCount": 31,
+  "cancelKeptCount": 31,
+  "dupDialogMatchedRecordPrefix": "54b68f5a",
+  "reviewEntryOpenedReviewScreen": true,
+  "reviewEntryKeptDbUnchangedAndCleanedStaging": true,
+  "importAnywayCreatedDraftId": "d8306275-1e27-4660-9996-96f0364e2f6f",
+  "importAnywayDraftStatus": "INCOMPLETE",
+  "importAnywayPreservedVideoCreatedAtEpochMs": 1797743749000,
+  "newDraftVideoPath": "/data/data/com.sprint/files/videos/d8306275-1e27-4660-9996-96f0364e2f6f.mp4"
+}

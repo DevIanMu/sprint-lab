@@ -1,0 +1,1391 @@
+INSTRUMENTATION_STATUS: class=com.sprint.analysis.CodecVideoFrameDecoderTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+com.sprint.analysis.CodecVideoFrameDecoderTest:
+INSTRUMENTATION_STATUS: test=realSampleDecodesEveryExtractorFrameInPresentationOrder
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.analysis.CodecVideoFrameDecoderTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stack=org.junit.AssumptionViolatedException: No real video sample is bundled
+	at org.junit.Assume.assumeTrue(Assume.java:68)
+	at com.sprint.analysis.RealVideoSampleKt.copyRealVideoSampleOrSkip(RealVideoSample.kt:12)
+	at com.sprint.analysis.CodecVideoFrameDecoderTest.realSampleDecodesEveryExtractorFrameInPresentationOrder(CodecVideoFrameDecoderTest.kt:18)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2631)
+
+INSTRUMENTATION_STATUS: stream=
+com.sprint.analysis.CodecVideoFrameDecoderTest:
+INSTRUMENTATION_STATUS: test=realSampleDecodesEveryExtractorFrameInPresentationOrder
+INSTRUMENTATION_STATUS_CODE: -4
+INSTRUMENTATION_STATUS: class=com.sprint.analysis.MediaPipePoseEngineTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+com.sprint.analysis.MediaPipePoseEngineTest:
+INSTRUMENTATION_STATUS: test=realSampleProducesVisibleHipAndResourcesCloseIdempotently
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.analysis.MediaPipePoseEngineTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stack=org.junit.AssumptionViolatedException: No real video sample is bundled
+	at org.junit.Assume.assumeTrue(Assume.java:68)
+	at com.sprint.analysis.RealVideoSampleKt.copyRealVideoSampleOrSkip(RealVideoSample.kt:12)
+	at com.sprint.analysis.MediaPipePoseEngineTest.realSampleProducesVisibleHipAndResourcesCloseIdempotently(MediaPipePoseEngineTest.kt:14)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2631)
+
+INSTRUMENTATION_STATUS: stream=
+com.sprint.analysis.MediaPipePoseEngineTest:
+INSTRUMENTATION_STATUS: test=realSampleProducesVisibleHipAndResourcesCloseIdempotently
+INSTRUMENTATION_STATUS_CODE: -4
+INSTRUMENTATION_STATUS: class=com.sprint.analysis.SeekAndFootIntegrationTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+com.sprint.analysis.SeekAndFootIntegrationTest:
+INSTRUMENTATION_STATUS: test=seekSessionMatchesSequentialPtsAcrossJumpsAndReusesCache
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.analysis.SeekAndFootIntegrationTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=seekSessionMatchesSequentialPtsAcrossJumpsAndReusesCache
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.analysis.SeekAndFootIntegrationTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=imageModePoseEngineAllowsArbitraryOrderAndMapsFootLandmarksSafely
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.analysis.SeekAndFootIntegrationTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=imageModePoseEngineAllowsArbitraryOrderAndMapsFootLandmarksSafely
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.analysis.SeekAndFootIntegrationTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=pipelinedAnalyzerMatchesSequentialOnRealVideoAndMediaPipe
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.analysis.SeekAndFootIntegrationTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=pipelinedAnalyzerMatchesSequentialOnRealVideoAndMediaPipe
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.analysis.SprintAnalyzerTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+com.sprint.analysis.SprintAnalyzerTest:
+INSTRUMENTATION_STATUS: test=realSampleReturnsTwoForwardCandidatesAndNoReverseCandidates
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.analysis.SprintAnalyzerTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stack=org.junit.AssumptionViolatedException: No real video sample is bundled
+	at org.junit.Assume.assumeTrue(Assume.java:68)
+	at com.sprint.analysis.RealVideoSampleKt.copyRealVideoSampleOrSkip(RealVideoSample.kt:12)
+	at com.sprint.analysis.SprintAnalyzerTest.realSampleReturnsTwoForwardCandidatesAndNoReverseCandidates(SprintAnalyzerTest.kt:18)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2631)
+
+INSTRUMENTATION_STATUS: stream=
+com.sprint.analysis.SprintAnalyzerTest:
+INSTRUMENTATION_STATUS: test=realSampleReturnsTwoForwardCandidatesAndNoReverseCandidates
+INSTRUMENTATION_STATUS_CODE: -4
+INSTRUMENTATION_STATUS: class=com.sprint.camera.Camera2ProbeTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+com.sprint.camera.Camera2ProbeTest:
+INSTRUMENTATION_STATUS: test=backCameraCapabilitiesCanBeRead
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.camera.Camera2ProbeTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=backCameraCapabilitiesCanBeRead
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.camera.SprintCameraControllerTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+com.sprint.camera.SprintCameraControllerTest:
+INSTRUMENTATION_STATUS: test=startAndStopRecordingRequirePreparedAndRecordingStates
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.camera.SprintCameraControllerTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=startAndStopRecordingRequirePreparedAndRecordingStates
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.camera.SprintCameraControllerTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=highSpeedPrepareRejectsSizeOutsideEnumeratedModes
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.camera.SprintCameraControllerTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=highSpeedPrepareRejectsSizeOutsideEnumeratedModes
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.camera.SprintCameraControllerTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=recordsNonEmptyVideoWithNormalSession
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.camera.SprintCameraControllerTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=recordsNonEmptyVideoWithNormalSession
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.camera.SprintCameraControllerTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=closeIsIdempotentAndDoesNotRequireCamera
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.camera.SprintCameraControllerTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=closeIsIdempotentAndDoesNotRequireCamera
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.camera.SprintCameraControllerTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=prepareRejectsUnknownCameraBeforeTouchingHardware
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.camera.SprintCameraControllerTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=prepareRejectsUnknownCameraBeforeTouchingHardware
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.data.DraftMeasurementConfigUpdateDaoTest
+INSTRUMENTATION_STATUS: current=13
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+com.sprint.data.DraftMeasurementConfigUpdateDaoTest:
+INSTRUMENTATION_STATUS: test=updateDraftMeasurementConfigSyncsProtocolColumnsAndRespectsConfirmed
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.data.DraftMeasurementConfigUpdateDaoTest
+INSTRUMENTATION_STATUS: current=13
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=updateDraftMeasurementConfigSyncsProtocolColumnsAndRespectsConfirmed
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.data.SprintDatabaseMigrationTest
+INSTRUMENTATION_STATUS: current=14
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+com.sprint.data.SprintDatabaseMigrationTest:
+INSTRUMENTATION_STATUS: test=migrationFrom1To2PreservesRowsAndAddsVideoDeletedMetadata
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.data.SprintDatabaseMigrationTest
+INSTRUMENTATION_STATUS: current=14
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=migrationFrom1To2PreservesRowsAndAddsVideoDeletedMetadata
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.data.SprintRepositoryTest
+INSTRUMENTATION_STATUS: current=15
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+com.sprint.data.SprintRepositoryTest:
+INSTRUMENTATION_STATUS: test=confirmedRecordCannotBeConfirmedAgain
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.data.SprintRepositoryTest
+INSTRUMENTATION_STATUS: current=15
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=confirmedRecordCannotBeConfirmedAgain
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.data.SprintRepositoryTest
+INSTRUMENTATION_STATUS: current=16
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=incompleteRecordDoesNotAffectPb
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.data.SprintRepositoryTest
+INSTRUMENTATION_STATUS: current=16
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=incompleteRecordDoesNotAffectPb
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.data.SprintRepositoryTest
+INSTRUMENTATION_STATUS: current=17
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=draftDoesNotAffectPbUntilConfirmed
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.data.SprintRepositoryTest
+INSTRUMENTATION_STATUS: current=17
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=draftDoesNotAffectPbUntilConfirmed
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.data.SprintRepositoryTest
+INSTRUMENTATION_STATUS: current=18
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=draftSurvivesDatabaseAndRepositoryRebuild
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.data.SprintRepositoryTest
+INSTRUMENTATION_STATUS: current=18
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=draftSurvivesDatabaseAndRepositoryRebuild
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.data.SprintRepositoryTest
+INSTRUMENTATION_STATUS: current=19
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=confirmRejectsInvalidTimestampsAndNonFiniteSpeed
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.data.SprintRepositoryTest
+INSTRUMENTATION_STATUS: current=19
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=confirmRejectsInvalidTimestampsAndNonFiniteSpeed
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.data.SprintRepositoryTest
+INSTRUMENTATION_STATUS: current=20
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=reconfirmReviewedUpdatesOnlyConfirmedRowAndClearsVideoDeleted
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.data.SprintRepositoryTest
+INSTRUMENTATION_STATUS: current=20
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=reconfirmReviewedUpdatesOnlyConfirmedRowAndClearsVideoDeleted
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.data.SprintRepositoryTest
+INSTRUMENTATION_STATUS: current=21
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=deleteConfirmedRecordDeletesOnlyConfirmedRow
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.data.SprintRepositoryTest
+INSTRUMENTATION_STATUS: current=21
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=deleteConfirmedRecordDeletesOnlyConfirmedRow
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.data.SprintRepositoryTest
+INSTRUMENTATION_STATUS: current=22
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=pbIsIsolatedByTargetRunUpAndDistance
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.data.SprintRepositoryTest
+INSTRUMENTATION_STATUS: current=22
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=pbIsIsolatedByTargetRunUpAndDistance
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.data.SprintRepositoryTest
+INSTRUMENTATION_STATUS: current=23
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=pbTieBreaksByEarliestCreatedAtEpochMs
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.data.SprintRepositoryTest
+INSTRUMENTATION_STATUS: current=23
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=pbTieBreaksByEarliestCreatedAtEpochMs
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.ui.AnalysisScreenTest
+INSTRUMENTATION_STATUS: current=24
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+com.sprint.ui.AnalysisScreenTest:
+INSTRUMENTATION_STATUS: test=unverifiedFallbackGatesWarnAndBlockHighConfidenceCandidateConfirm
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.ui.AnalysisScreenTest
+INSTRUMENTATION_STATUS: current=24
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=unverifiedFallbackGatesWarnAndBlockHighConfidenceCandidateConfirm
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.ui.AnalysisScreenTest
+INSTRUMENTATION_STATUS: current=25
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=multiCandidateRequiresSelectionBeforeConfirmAndNeverTouchesPb
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.ui.AnalysisScreenTest
+INSTRUMENTATION_STATUS: current=25
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=multiCandidateRequiresSelectionBeforeConfirmAndNeverTouchesPb
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.ui.AnalysisScreenTest
+INSTRUMENTATION_STATUS: current=26
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=runningAnalysisShowsRealStageWithoutFakePercentageAndCancelRetainsVideo
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.ui.AnalysisScreenTest
+INSTRUMENTATION_STATUS: current=26
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=runningAnalysisShowsRealStageWithoutFakePercentageAndCancelRetainsVideo
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.ui.AnalysisScreenTest
+INSTRUMENTATION_STATUS: current=27
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=noneOfTheAboveGoesManualReviewAndLowConfidenceSingleIsSuggestedWithBadge
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.ui.AnalysisScreenTest
+INSTRUMENTATION_STATUS: current=27
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=noneOfTheAboveGoesManualReviewAndLowConfidenceSingleIsSuggestedWithBadge
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.ui.AnalysisScreenTest
+INSTRUMENTATION_STATUS: current=28
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=failedAnalysisShowsRetainedVideoRetryAndManualFrameEntry
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.ui.AnalysisScreenTest
+INSTRUMENTATION_STATUS: current=28
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=failedAnalysisShowsRetainedVideoRetryAndManualFrameEntry
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.ui.AnalysisScreenTest
+INSTRUMENTATION_STATUS: current=29
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=candidateCardShowsMetricsThumbnailSlotAndClipPlaybackAndOnlyReverseSummary
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.ui.AnalysisScreenTest
+INSTRUMENTATION_STATUS: current=29
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=candidateCardShowsMetricsThumbnailSlotAndClipPlaybackAndOnlyReverseSummary
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.ui.CaptureScreenTest
+INSTRUMENTATION_STATUS: current=30
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+com.sprint.ui.CaptureScreenTest:
+INSTRUMENTATION_STATUS: test=captureSingleScreenPrimaryButtonAndDrawerPositionsStayFixed
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.ui.CaptureScreenTest
+INSTRUMENTATION_STATUS: current=30
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=captureSingleScreenPrimaryButtonAndDrawerPositionsStayFixed
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.ui.CaptureScreenTest
+INSTRUMENTATION_STATUS: current=31
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=personCrossedInDrawerDoesNotStopRecording
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.ui.CaptureScreenTest
+INSTRUMENTATION_STATUS: current=31
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=personCrossedInDrawerDoesNotStopRecording
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.ui.CaptureScreenTest
+INSTRUMENTATION_STATUS: current=32
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=manualShutterTogglesTwoStatesAndStartsCountdownThenStops
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.ui.CaptureScreenTest
+INSTRUMENTATION_STATUS: current=32
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=manualShutterTogglesTwoStatesAndStartsCountdownThenStops
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.ui.CaptureScreenTest
+INSTRUMENTATION_STATUS: current=33
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=permissionDeniedAndFpsDegradationShowExplicitStates
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.ui.CaptureScreenTest
+INSTRUMENTATION_STATUS: current=33
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=permissionDeniedAndFpsDegradationShowExplicitStates
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.ui.GateCalibrationWorkspaceTest
+INSTRUMENTATION_STATUS: current=34
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+com.sprint.ui.GateCalibrationWorkspaceTest:
+INSTRUMENTATION_STATUS: test=saveEnabledWithDecodedFrameAndValidGatesAndPassesFrameLoadedFlag
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.ui.GateCalibrationWorkspaceTest
+INSTRUMENTATION_STATUS: current=34
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=saveEnabledWithDecodedFrameAndValidGatesAndPassesFrameLoadedFlag
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.ui.GateCalibrationWorkspaceTest
+INSTRUMENTATION_STATUS: current=35
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=overlappingOrWrongDirectionGatesKeepSaveDisabledEvenWithDecodedFrame
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.ui.GateCalibrationWorkspaceTest
+INSTRUMENTATION_STATUS: current=35
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=overlappingOrWrongDirectionGatesKeepSaveDisabledEvenWithDecodedFrame
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.ui.GateCalibrationWorkspaceTest
+INSTRUMENTATION_STATUS: current=36
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=saveDisabledBeforeRealFrameDecoded
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.ui.GateCalibrationWorkspaceTest
+INSTRUMENTATION_STATUS: current=36
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=saveDisabledBeforeRealFrameDecoded
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.ui.HistoryScreenTest
+INSTRUMENTATION_STATUS: current=37
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+com.sprint.ui.HistoryScreenTest:
+INSTRUMENTATION_STATUS: test=trendProtocolPillsDistinguishTargetsAndPassProtocolIdentity
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.ui.HistoryScreenTest
+INSTRUMENTATION_STATUS: current=37
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=trendProtocolPillsDistinguishTargetsAndPassProtocolIdentity
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.ui.HistoryScreenTest
+INSTRUMENTATION_STATUS: current=38
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=trendLoadingOnlyWhileTrendQueryInFlight
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.ui.HistoryScreenTest
+INSTRUMENTATION_STATUS: current=38
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=trendLoadingOnlyWhileTrendQueryInFlight
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.ui.HistoryScreenTest
+INSTRUMENTATION_STATUS: current=39
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=rowWarningsSeparateRecognitionIncompleteFromFactualAndVideoDeletedBadge
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.ui.HistoryScreenTest
+INSTRUMENTATION_STATUS: current=39
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=rowWarningsSeparateRecognitionIncompleteFromFactualAndVideoDeletedBadge
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.ui.HistoryScreenTest
+INSTRUMENTATION_STATUS: current=40
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=historyListCardsDoNotContainDeleteOrReReviewButtons
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.ui.HistoryScreenTest
+INSTRUMENTATION_STATUS: current=40
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=historyListCardsDoNotContainDeleteOrReReviewButtons
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.ui.HistoryScreenTest
+INSTRUMENTATION_STATUS: current=41
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=trendZeroAndOnePointsShowMatchingNotices
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.ui.HistoryScreenTest
+INSTRUMENTATION_STATUS: current=41
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=trendZeroAndOnePointsShowMatchingNotices
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.ui.HistoryScreenTest
+INSTRUMENTATION_STATUS: current=42
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=historyShowsSpeedCardsBeforeTrendAndCollapsibleFilters
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.ui.HistoryScreenTest
+INSTRUMENTATION_STATUS: current=42
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=historyShowsSpeedCardsBeforeTrendAndCollapsibleFilters
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.ui.HistoryScreenTest
+INSTRUMENTATION_STATUS: current=43
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=detailShowsRealSnapshotEvidenceAndConfirmsVideoDeletion
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.ui.HistoryScreenTest
+INSTRUMENTATION_STATUS: current=43
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=detailShowsRealSnapshotEvidenceAndConfirmsVideoDeletion
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.ui.HistoryScreenTest
+INSTRUMENTATION_STATUS: current=44
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=detailDeleteRecordConfirmsCancelAndConfirmWithoutTouchingVideo
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.ui.HistoryScreenTest
+INSTRUMENTATION_STATUS: current=44
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=detailDeleteRecordConfirmsCancelAndConfirmWithoutTouchingVideo
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.ui.HistoryScreenTest
+INSTRUMENTATION_STATUS: current=45
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=listFailureShowsTrendIncomparableAndRetryWorks
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.ui.HistoryScreenTest
+INSTRUMENTATION_STATUS: current=45
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=listFailureShowsTrendIncomparableAndRetryWorks
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.ui.HistoryScreenTest
+INSTRUMENTATION_STATUS: current=46
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=storageBatchSelectionIsExplicitAndDraftsAreProtected
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.ui.HistoryScreenTest
+INSTRUMENTATION_STATUS: current=46
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=storageBatchSelectionIsExplicitAndDraftsAreProtected
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.ui.HistoryScreenTest
+INSTRUMENTATION_STATUS: current=47
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=trendFilteredEmptyShowsNoProtocolInsteadOfLoading
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.ui.HistoryScreenTest
+INSTRUMENTATION_STATUS: current=47
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=trendFilteredEmptyShowsNoProtocolInsteadOfLoading
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.ui.HistoryScreenTest
+INSTRUMENTATION_STATUS: current=48
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=trendEmptyHistoryShowsNoProtocolInsteadOfLoading
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.ui.HistoryScreenTest
+INSTRUMENTATION_STATUS: current=48
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=trendEmptyHistoryShowsNoProtocolInsteadOfLoading
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.ui.HistoryScreenTest
+INSTRUMENTATION_STATUS: current=49
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=mismatchedTrendProtocolShowsLoadingNotStaleChart
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.ui.HistoryScreenTest
+INSTRUMENTATION_STATUS: current=49
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=mismatchedTrendProtocolShowsLoadingNotStaleChart
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.ui.HistoryScreenTest
+INSTRUMENTATION_STATUS: current=50
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=trendWithTwoPointsShowsNoticeInsteadOfChart
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.ui.HistoryScreenTest
+INSTRUMENTATION_STATUS: current=50
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=trendWithTwoPointsShowsNoticeInsteadOfChart
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.ui.HistoryScreenTest
+INSTRUMENTATION_STATUS: current=51
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=trendWithThreePointsShowsChartAndSummary
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.ui.HistoryScreenTest
+INSTRUMENTATION_STATUS: current=51
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=trendWithThreePointsShowsChartAndSummary
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.ui.HistoryScreenTest
+INSTRUMENTATION_STATUS: current=52
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=trendFailedWithFewerThanThreePointsShowsErrorNotNotice
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.ui.HistoryScreenTest
+INSTRUMENTATION_STATUS: current=52
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=trendFailedWithFewerThanThreePointsShowsErrorNotNotice
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.ui.HistoryScreenTest
+INSTRUMENTATION_STATUS: current=53
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=queryFailuresShowIncomparableNotEmptyHistory
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.ui.HistoryScreenTest
+INSTRUMENTATION_STATUS: current=53
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=queryFailuresShowIncomparableNotEmptyHistory
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.ui.HistoryScreenTest
+INSTRUMENTATION_STATUS: current=54
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=detailReReviewEnabledOnlyWithAvailableVerifiedGatesAndVideo
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.ui.HistoryScreenTest
+INSTRUMENTATION_STATUS: current=54
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=detailReReviewEnabledOnlyWithAvailableVerifiedGatesAndVideo
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.ui.HistoryScreenTest
+INSTRUMENTATION_STATUS: current=55
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=detailShowsUnreviewedCopyForUnreviewedRecord
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.ui.HistoryScreenTest
+INSTRUMENTATION_STATUS: current=55
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=detailShowsUnreviewedCopyForUnreviewedRecord
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.ui.HistoryScreenTest
+INSTRUMENTATION_STATUS: current=56
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=mismatchedTrendMetricShowsLoadingNotStaleChart
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.ui.HistoryScreenTest
+INSTRUMENTATION_STATUS: current=56
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=mismatchedTrendMetricShowsLoadingNotStaleChart
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.ui.HistoryScreenTest
+INSTRUMENTATION_STATUS: current=57
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=trendWithOnePointShowsNoticeWithTwoRemaining
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.ui.HistoryScreenTest
+INSTRUMENTATION_STATUS: current=57
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=trendWithOnePointShowsNoticeWithTwoRemaining
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.ui.HomeScreenTest
+INSTRUMENTATION_STATUS: current=58
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+com.sprint.ui.HomeScreenTest:
+INSTRUMENTATION_STATUS: test=emptySiteStateOffersCreateAndCalibrate
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.ui.HomeScreenTest
+INSTRUMENTATION_STATUS: current=58
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=emptySiteStateOffersCreateAndCalibrate
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.ui.HomeScreenTest
+INSTRUMENTATION_STATUS: current=59
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=validConfirmedPbShowsSpeedTimeReviewedAndFriendlyDate
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.ui.HomeScreenTest
+INSTRUMENTATION_STATUS: current=59
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=validConfirmedPbShowsSpeedTimeReviewedAndFriendlyDate
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.ui.HomeScreenTest
+INSTRUMENTATION_STATUS: current=60
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=unconfirmedDraftDoesNotProducePb
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.ui.HomeScreenTest
+INSTRUMENTATION_STATUS: current=60
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=unconfirmedDraftDoesNotProducePb
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.ui.HomeScreenTest
+INSTRUMENTATION_STATUS: current=61
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=confirmedUnreviewedPbOmitsReviewedLabel
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.ui.HomeScreenTest
+INSTRUMENTATION_STATUS: current=61
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=confirmedUnreviewedPbOmitsReviewedLabel
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.ui.HomeScreenTest
+INSTRUMENTATION_STATUS: current=62
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=switchingSitesReloadsPbInsteadOfKeepingPreviousSitePb
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.ui.HomeScreenTest
+INSTRUMENTATION_STATUS: current=62
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=switchingSitesReloadsPbInsteadOfKeepingPreviousSitePb
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.ui.HomeScreenTest
+INSTRUMENTATION_STATUS: current=63
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=failedPbQueryShowsFailureAndStartTestStillWorks
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.ui.HomeScreenTest
+INSTRUMENTATION_STATUS: current=63
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=failedPbQueryShowsFailureAndStartTestStillWorks
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.ui.HomeScreenTest
+INSTRUMENTATION_STATUS: current=64
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=importVideoButtonOffersSecondaryEntryInBothSiteStates
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.ui.HomeScreenTest
+INSTRUMENTATION_STATUS: current=64
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=importVideoButtonOffersSecondaryEntryInBothSiteStates
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.ui.HomeScreenTest
+INSTRUMENTATION_STATUS: current=65
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=loadingPbStateShowsLoadingSummary
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.ui.HomeScreenTest
+INSTRUMENTATION_STATUS: current=65
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=loadingPbStateShowsLoadingSummary
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.ui.HomeScreenTest
+INSTRUMENTATION_STATUS: current=66
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=existingSiteShowsSinglePrimaryFlowAndChangeSite
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.ui.HomeScreenTest
+INSTRUMENTATION_STATUS: current=66
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=existingSiteShowsSinglePrimaryFlowAndChangeSite
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.ui.ImportVideoSetupScreenTest
+INSTRUMENTATION_STATUS: current=67
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+com.sprint.ui.ImportVideoSetupScreenTest:
+INSTRUMENTATION_STATUS: test=disabledPrimaryTouchTapShowsReasonAndBottomBarNeedsNoDrawer
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.ui.ImportVideoSetupScreenTest
+INSTRUMENTATION_STATUS: current=67
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=disabledPrimaryTouchTapShowsReasonAndBottomBarNeedsNoDrawer
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.ui.ImportVideoSetupScreenTest
+INSTRUMENTATION_STATUS: current=68
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=staticSlotsOverlayAndPrimaryGateWork
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.ui.ImportVideoSetupScreenTest
+INSTRUMENTATION_STATUS: current=68
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=staticSlotsOverlayAndPrimaryGateWork
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.ui.ImportVideoSetupScreenTest
+INSTRUMENTATION_STATUS: current=69
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=staticFirstFrameProtocolEditAndExternalErrorAreVisible
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.ui.ImportVideoSetupScreenTest
+INSTRUMENTATION_STATUS: current=69
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=staticFirstFrameProtocolEditAndExternalErrorAreVisible
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.ui.ImportVideoSetupScreenTest
+INSTRUMENTATION_STATUS: current=70
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=staticFirstFrameDefaultsToFiveMetersAndReusesSetupControls
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.ui.ImportVideoSetupScreenTest
+INSTRUMENTATION_STATUS: current=70
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=staticFirstFrameDefaultsToFiveMetersAndReusesSetupControls
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.ui.ImportVideoSetupScreenTest
+INSTRUMENTATION_STATUS: current=71
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=enabledPrimaryTouchTapFiresExactlyOnce
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.ui.ImportVideoSetupScreenTest
+INSTRUMENTATION_STATUS: current=71
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=enabledPrimaryTouchTapFiresExactlyOnce
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.ui.ResultScreenTest
+INSTRUMENTATION_STATUS: current=72
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+com.sprint.ui.ResultScreenTest:
+INSTRUMENTATION_STATUS: test=lowConfidenceUnreviewedBlocksSaveAndShowsReviewWarning
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.ui.ResultScreenTest
+INSTRUMENTATION_STATUS: current=72
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=lowConfidenceUnreviewedBlocksSaveAndShowsReviewWarning
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.ui.ResultScreenTest
+INSTRUMENTATION_STATUS: current=73
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=unverifiedGatesBlockSaveEvenWhenHighConfidenceAndReviewedTrue
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.ui.ResultScreenTest
+INSTRUMENTATION_STATUS: current=73
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=unverifiedGatesBlockSaveEvenWhenHighConfidenceAndReviewedTrue
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.ui.ResultScreenTest
+INSTRUMENTATION_STATUS: current=74
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=pbAndRecentQueryFailureShowNotComparableInsteadOfNoHistoryOrPbClaim
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.ui.ResultScreenTest
+INSTRUMENTATION_STATUS: current=74
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=pbAndRecentQueryFailureShowNotComparableInsteadOfNoHistoryOrPbClaim
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.ui.ResultScreenTest
+INSTRUMENTATION_STATUS: current=75
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=showsRealSegmentTimeSpeedProtocolRecentDeltaAndEvidenceActions
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.ui.ResultScreenTest
+INSTRUMENTATION_STATUS: current=75
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=showsRealSegmentTimeSpeedProtocolRecentDeltaAndEvidenceActions
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.ui.ResultScreenTest
+INSTRUMENTATION_STATUS: current=76
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=saveFailureDisplaysExplicitErrorAndKeepsSaveRetryAvailable
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.ui.ResultScreenTest
+INSTRUMENTATION_STATUS: current=76
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=saveFailureDisplaysExplicitErrorAndKeepsSaveRetryAvailable
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.ui.ReviewFrameActionGatingTest
+INSTRUMENTATION_STATUS: current=77
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+com.sprint.ui.ReviewFrameActionGatingTest:
+INSTRUMENTATION_STATUS: test=startAndFinishActionsRequireFrameAlignedAndUseDisplayedTimestamp
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.ui.ReviewFrameActionGatingTest
+INSTRUMENTATION_STATUS: current=77
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=startAndFinishActionsRequireFrameAlignedAndUseDisplayedTimestamp
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.ui.ReviewScreenTest
+INSTRUMENTATION_STATUS: current=78
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+com.sprint.ui.ReviewScreenTest:
+INSTRUMENTATION_STATUS: test=timelineScrubberIsLiftedOffBottomGestureZoneAndDraggable
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.ui.ReviewScreenTest
+INSTRUMENTATION_STATUS: current=78
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=timelineScrubberIsLiftedOffBottomGestureZoneAndDraggable
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.ui.ReviewScreenTest
+INSTRUMENTATION_STATUS: current=79
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=fixedSingleScreenGridShowsVideoResultTimelineAndButtonsWithoutPageScroll
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.ui.ReviewScreenTest
+INSTRUMENTATION_STATUS: current=79
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=fixedSingleScreenGridShowsVideoResultTimelineAndButtonsWithoutPageScroll
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.ui.ReviewScreenTest
+INSTRUMENTATION_STATUS: current=80
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=guardsAgainstInvertedBoundsAndTogglesSlowMotion
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.ui.ReviewScreenTest
+INSTRUMENTATION_STATUS: current=80
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=guardsAgainstInvertedBoundsAndTogglesSlowMotion
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.ui.ReviewScreenTest
+INSTRUMENTATION_STATUS: current=81
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=frameStepAndSetStartFinishRecomputeImmediatelyAndConfirmMarksReviewed
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.ui.ReviewScreenTest
+INSTRUMENTATION_STATUS: current=81
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=frameStepAndSetStartFinishRecomputeImmediatelyAndConfirmMarksReviewed
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.ui.ReviewScreenTest
+INSTRUMENTATION_STATUS: current=82
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=setStartFinishDisabledWhenDisplayedFrameNotBoundAndUsesBoundFrameTimestamp
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.ui.ReviewScreenTest
+INSTRUMENTATION_STATUS: current=82
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=setStartFinishDisabledWhenDisplayedFrameNotBoundAndUsesBoundFrameTimestamp
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.ui.SiteLibraryScreenTest
+INSTRUMENTATION_STATUS: current=83
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+com.sprint.ui.SiteLibraryScreenTest:
+INSTRUMENTATION_STATUS: test=sitesShowLastUsedAndConfirmCopyAndDelete
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.ui.SiteLibraryScreenTest
+INSTRUMENTATION_STATUS: current=83
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=sitesShowLastUsedAndConfirmCopyAndDelete
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.ui.SiteLibraryScreenTest
+INSTRUMENTATION_STATUS: current=84
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=emptyStateShowsCreateEntryWithoutSiteCardsOrMenus
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.ui.SiteLibraryScreenTest
+INSTRUMENTATION_STATUS: current=84
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=emptyStateShowsCreateEntryWithoutSiteCardsOrMenus
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.ui.SiteLibraryScreenTest
+INSTRUMENTATION_STATUS: current=85
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=moreButtonsExposeDistinctNamesInContentDescription
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.ui.SiteLibraryScreenTest
+INSTRUMENTATION_STATUS: current=85
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=moreButtonsExposeDistinctNamesInContentDescription
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.ui.SiteLibraryScreenTest
+INSTRUMENTATION_STATUS: current=86
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=titlesDistinguishDistancesAndUseEditActionsWork
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.ui.SiteLibraryScreenTest
+INSTRUMENTATION_STATUS: current=86
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=titlesDistinguishDistancesAndUseEditActionsWork
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.ui.SiteSetupScreenTest
+INSTRUMENTATION_STATUS: current=87
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+com.sprint.ui.SiteSetupScreenTest:
+INSTRUMENTATION_STATUS: test=gateDirectionDragOrNumericNudgeAndTargetFieldsWork
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.ui.SiteSetupScreenTest
+INSTRUMENTATION_STATUS: current=87
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=gateDirectionDragOrNumericNudgeAndTargetFieldsWork
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.ui.SiteSetupScreenTest
+INSTRUMENTATION_STATUS: current=88
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=templateConfirmIsFullScreenAndPrimaryButtonPositionSurvivesDrawerToggle
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.ui.SiteSetupScreenTest
+INSTRUMENTATION_STATUS: current=88
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=templateConfirmIsFullScreenAndPrimaryButtonPositionSurvivesDrawerToggle
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.sprint.ui.SiteSetupScreenTest
+INSTRUMENTATION_STATUS: current=89
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=prepAndWindowAreEditableAtAllLevels
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.sprint.ui.SiteSetupScreenTest
+INSTRUMENTATION_STATUS: current=89
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=89
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=prepAndWindowAreEditableAtAllLevels
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 155.855
+
+OK (89 tests)
+
+
+INSTRUMENTATION_CODE: -1

@@ -1,0 +1,27 @@
+{
+  "poseInputMaxWidthDecision": "keep null (both 1280 and 960 exceed P95 <= 2px gate on all 3 runner clips; 1280 caused track split 1->4 and lost candidate on v3; 1280 candidate Δms 1.35/3.74ms on v1 where matched; 1920 identical to null on 1920-wide sources)",
+  "sequentialVsPipelined": {
+    "v1_12_20_38f": {
+      "seqMs": 11545.7,
+      "pipeMs": 8425.7,
+      "speedup": 1.37,
+      "exactEqual": true
+    },
+    "v2_12_25_53f": {
+      "seqMs": 14778.2,
+      "pipeMs": 11637.7,
+      "speedup": 1.27,
+      "exactEqual": true
+    },
+    "v3_11_28_71f": {
+      "seqMs": 19690.9,
+      "pipeMs": 16751.1,
+      "speedup": 1.175,
+      "exactEqual": true
+    },
+    "note": "indoor non-runner timing pairs: 159f seq 33.90s vs pipe 30.41s (1.11x), 266f seq 68.07s vs pipe 52.34s (1.30x); 437f pair interrupted when indoor sample selection was stopped"
+  },
+  "seek748f30fps": "loadTimeline 179.8ms; cacheHit median/P95/max 1/1/2ms; crossSeek (36 jumps cycling 6 targets, many cache hits) median 0ms P95 8381ms max 16360ms; localSteps median 1ms P95 6528ms max 10509ms; mismatchCount=0; burst 50 latest-wins OK 3.70s; nativeHeapAlloc 29.8MB -> 92.0MB during loop -> 29.4MB after close+GC (no native leak); java heap 9.5 -> 38.0MB (GC unchanged)",
+  "seek3495f120fps": "first run hit 300s host timeout unfrozen (freeze=0); retry at 590s still running unfrozen (cgroup.freeze=0, CPU utime+stime +1008 ticks / 5s = ~200% CPU, TIME+ 19min) and was manually stopped to proceed to clean regression; indicates 1080p120 cross-seek random decode cost exceeds ~10 min for the 266-lease sequence",
+  "recompute": "27 trackSamples, 30 iterations: median 0ms, P95 1ms, max 1ms (pure compute target <500ms met), consistentAcrossRuns=true"
+}

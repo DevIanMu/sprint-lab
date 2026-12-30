@@ -10,6 +10,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -43,6 +44,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
@@ -75,6 +77,7 @@ fun CameraSingleScreenShell(
     backTag: String = "cameraBack",
     topStatus: @Composable BoxScope.() -> Unit = {},
     overlayContent: @Composable BoxScope.() -> Unit = {},
+    bottomControlContent: (@Composable BoxScope.() -> Unit)? = null,
 ) {
     ImmersiveCameraEffect()
 
@@ -152,7 +155,11 @@ fun CameraSingleScreenShell(
             rightAction()
         }
 
-        overlayContent()
+        bottomControlContent?.let { content ->
+            Box(modifier = Modifier.fillMaxSize()) {
+                content()
+            }
+        }
 
         if (drawerOpen) {
             Box(
@@ -215,6 +222,8 @@ fun CameraSingleScreenShell(
                 )
             }
         }
+
+        overlayContent()
     }
 }
 
@@ -271,6 +280,7 @@ fun CameraConfirmCircleButton(
     tag: String,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
+    onDisabledClick: (() -> Unit)? = null,
 ) {
     Box(
         modifier = modifier
@@ -283,6 +293,11 @@ fun CameraConfirmCircleButton(
             .background(SprintColors.Primary.copy(alpha = if (enabled) 1f else 0.42f), CircleShape)
             .border(3.dp, Color.White.copy(alpha = if (enabled) 0.92f else 0.4f), CircleShape)
             .clickable(enabled = enabled, onClick = onClick)
+            .pointerInput(enabled, onDisabledClick) {
+                if (!enabled && onDisabledClick != null) {
+                    detectTapGestures { onDisabledClick() }
+                }
+            }
             .testTag(tag),
         contentAlignment = Alignment.Center,
     ) {

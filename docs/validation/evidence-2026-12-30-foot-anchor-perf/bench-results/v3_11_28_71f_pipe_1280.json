@@ -1,0 +1,18 @@
+{
+  "runId": "v3_11_28_71f_pipe_1280",
+  "video": "e94880f3-27d4-4b75-8866-0026ec2a4a8f.mp4",
+  "mode": "pipe",
+  "width": 1280,
+  "wallMs": 15555.907077,
+  "frames": 71,
+  "measuredFrameRate": 30.00428632661809,
+  "actualFrameRate": 30,
+  "sampleCount": 31,
+  "distinctTrackCount": 4,
+  "candidateCount": 0,
+  "candidates": [],
+  "discardedReverseCount": 0,
+  "warnings": [
+    "未找到完整候选"
+  ]
+}

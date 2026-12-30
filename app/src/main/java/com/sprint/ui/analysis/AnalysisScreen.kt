@@ -49,6 +49,7 @@ import com.sprint.analysis.CodecVideoFrameDecoder
 import com.sprint.analysis.MediaPipePoseEngine
 import com.sprint.analysis.SprintAnalyzer
 import com.sprint.analysis.decodeFramesNearTimestamps
+import com.sprint.analysis.recomputeCandidatesFromSamples
 import com.sprint.core.measurement.AttemptCandidate
 import com.sprint.data.ResolvedDraftMeasurement
 import com.sprint.data.applyGateCalibrationToMeasurement
@@ -146,6 +147,32 @@ class DraftAnalysisFlowViewModel(
                 loadThumbnails(videoPath, analysis.candidates, result.generation)
             }
         }
+    }
+
+    suspend fun recomputeFromCachedTracks(resolved: ResolvedDraftMeasurement): Boolean {
+        if (!resolved.gatesVerified) return false
+        val videoPath = controller.state.videoPath
+        val cached = DraftAnalysisSessionCache.get(videoPath) ?: return false
+        if (cached.trackSamples.isEmpty() && cached.frameTimeline.isEmpty()) return false
+
+        retryRunner.cancelAll()
+        controller.cancel()
+        val recomputed = try {
+            withContext(Dispatchers.Default) {
+                recomputeCandidatesFromSamples(cached, resolved.gates, resolved.distanceM)
+            }
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Throwable) {
+            return false
+        }
+        val updatedState = controller.applyRecomputedResult(recomputed)
+        if (updatedState.phase != AnalysisUiState.Phase.Success || updatedState.result !== recomputed) return false
+
+        DraftAnalysisSessionCache.put(videoPath, recomputed)
+        clearThumbnails()
+        loadThumbnails(videoPath, recomputed.candidates, updatedState.generation)
+        return true
     }
 
     private suspend fun loadThumbnails(videoPath: String, candidates: List<AttemptCandidate>, generation: Long) {
@@ -304,9 +331,11 @@ fun AnalysisDestination(
                             calibSaving = false
                         } else {
                             calibSaving = false
-                            calibrationRequested = false
                             activeResolved = updated
-                            vm.startOrRetry(context.applicationContext, updated)
+                            calibrationRequested = false
+                            if (!vm.recomputeFromCachedTracks(updated)) {
+                                vm.startOrRetry(context.applicationContext, updated)
+                            }
                         }
                     }
                 }
@@ -342,6 +371,7 @@ fun AnalysisDestination(
         },
         onPlayCandidate = { playingCandidate = it },
         onCalibrateGates = { calibrationRequested = true },
+        onAdjustGates = { calibrationRequested = true },
         thumbnails = vm.thumbnailLeases.mapValues { it.value.value },
         modifier = modifier,
     )
@@ -369,6 +399,7 @@ fun AnalysisScreen(
     onBack: () -> Unit,
     onPlayCandidate: (AttemptCandidate) -> Unit = { _ -> },
     onCalibrateGates: () -> Unit = {},
+    onAdjustGates: (() -> Unit)? = null,
     thumbnails: Map<Long, Bitmap> = emptyMap(),
     modifier: Modifier = Modifier,
 ) {
@@ -553,6 +584,14 @@ fun AnalysisScreen(
                             )
                             result?.warnings.orEmpty().forEach { warning ->
                                 Text(warning, color = SprintColors.AccentOrange, style = SprintType.Caption)
+                            }
+                            if (onAdjustGates != null) {
+                                SprintSecondaryButton(
+                                    text = "调整门线快速重算",
+                                    onClick = onAdjustGates,
+                                    modifier = Modifier.fillMaxWidth(),
+                                    tag = "analysisAdjustGatesButton",
+                                )
                             }
                         }
                     }

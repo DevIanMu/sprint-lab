@@ -135,4 +135,27 @@ class SprintNavHostTest {
             assertEquals(original, decodeDestination(encodeDestination(original)))
         }
     }
+
+    @Test
+    fun `review re-review fields roundtrip and legacy encoding decodes to nulls`() {
+        val original = SprintDestination.Review(
+            draftId = "rec-1",
+            videoPath = "/videos/rec-1.mp4",
+            startUs = 1_000_000L,
+            finishUs = 1_500_000L,
+            currentFrame = 5L,
+            currentFrameUs = 166_667L,
+            lowConfidence = false,
+            reReviewRecordId = "rec-1",
+            reReviewStagedVideoPath = "/staging/import_x.mp4",
+            entryId = "rev-entry",
+        )
+        assertEquals(original, decodeDestination(encodeDestination(original)))
+
+        val plain = original.copy(reReviewRecordId = null, reReviewStagedVideoPath = null)
+        val encodedPlain = encodeDestination(plain)
+        val legacy = encodedPlain.substringBeforeLast('|').substringBeforeLast('|')
+        assertEquals(plain, decodeDestination(legacy))
+        assertNull((decodeDestination(legacy) as? SprintDestination.Review)?.reReviewRecordId)
+    }
 }

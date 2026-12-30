@@ -1,0 +1,302 @@
+[
+  {
+    "method": "analysisRun",
+    "args": {
+      "video": "54b68f5a-862a-4705-b6bb-99f478ec4f33.mp4",
+      "mode": "seq",
+      "width": "0",
+      "runId": "v1_12_20_38f_seq_orig"
+    },
+    "elapsedSec": 16.02,
+    "returnCode": 0,
+    "timedOut": false,
+    "statusCodes": [
+      "1",
+      "0"
+    ],
+    "okSummary": "OK (1 test)",
+    "instrumentationCode": "-1",
+    "logFile": "build\\inst-logs\\bench_v1_12_20_38f_seq_orig.log",
+    "pulledJson": true
+  },
+  {
+    "method": "analysisRun",
+    "args": {
+      "video": "54b68f5a-862a-4705-b6bb-99f478ec4f33.mp4",
+      "mode": "pipe",
+      "width": "0",
+      "runId": "v1_12_20_38f_pipe_orig"
+    },
+    "elapsedSec": 12.01,
+    "returnCode": 0,
+    "timedOut": false,
+    "statusCodes": [
+      "1",
+      "0"
+    ],
+    "okSummary": "OK (1 test)",
+    "instrumentationCode": "-1",
+    "logFile": "build\\inst-logs\\bench_v1_12_20_38f_pipe_orig.log",
+    "pulledJson": true
+  },
+  {
+    "method": "analysisRun",
+    "args": {
+      "video": "54b68f5a-862a-4705-b6bb-99f478ec4f33.mp4",
+      "mode": "pipe",
+      "width": "1920",
+      "runId": "v1_12_20_38f_pipe_1920"
+    },
+    "elapsedSec": 12.02,
+    "returnCode": 0,
+    "timedOut": false,
+    "statusCodes": [
+      "1",
+      "0"
+    ],
+    "okSummary": "OK (1 test)",
+    "instrumentationCode": "-1",
+    "logFile": "build\\inst-logs\\bench_v1_12_20_38f_pipe_1920.log",
+    "pulledJson": true
+  },
+  {
+    "method": "analysisRun",
+    "args": {
+      "video": "54b68f5a-862a-4705-b6bb-99f478ec4f33.mp4",
+      "mode": "pipe",
+      "width": "1280",
+      "runId": "v1_12_20_38f_pipe_1280"
+    },
+    "elapsedSec": 12.02,
+    "returnCode": 0,
+    "timedOut": false,
+    "statusCodes": [
+      "1",
+      "0"
+    ],
+    "okSummary": "OK (1 test)",
+    "instrumentationCode": "-1",
+    "logFile": "build\\inst-logs\\bench_v1_12_20_38f_pipe_1280.log",
+    "pulledJson": true
+  },
+  {
+    "method": "analysisRun",
+    "args": {
+      "video": "54b68f5a-862a-4705-b6bb-99f478ec4f33.mp4",
+      "mode": "pipe",
+      "width": "960",
+      "runId": "v1_12_20_38f_pipe_960"
+    },
+    "elapsedSec": 12.02,
+    "returnCode": 0,
+    "timedOut": false,
+    "statusCodes": [
+      "1",
+      "0"
+    ],
+    "okSummary": "OK (1 test)",
+    "instrumentationCode": "-1",
+    "logFile": "build\\inst-logs\\bench_v1_12_20_38f_pipe_960.log",
+    "pulledJson": true
+  },
+  {
+    "method": "analysisRun",
+    "args": {
+      "video": "a5a462b2-2254-4eba-908e-2f56b65ebb89.mp4",
+      "mode": "seq",
+      "width": "0",
+      "runId": "v2_12_25_53f_seq_orig"
+    },
+    "elapsedSec": 18.02,
+    "returnCode": 0,
+    "timedOut": false,
+    "statusCodes": [
+      "1",
+      "0"
+    ],
+    "okSummary": "OK (1 test)",
+    "instrumentationCode": "-1",
+    "logFile": "build\\inst-logs\\bench_v2_12_25_53f_seq_orig.log",
+    "pulledJson": true
+  },
+  {
+    "method": "analysisRun",
+    "args": {
+      "video": "a5a462b2-2254-4eba-908e-2f56b65ebb89.mp4",
+      "mode": "pipe",
+      "width": "0",
+      "runId": "v2_12_25_53f_pipe_orig"
+    },
+    "elapsedSec": 16.02,
+    "returnCode": 0,
+    "timedOut": false,
+    "statusCodes": [
+      "1",
+      "0"
+    ],
+    "okSummary": "OK (1 test)",
+    "instrumentationCode": "-1",
+    "logFile": "build\\inst-logs\\bench_v2_12_25_53f_pipe_orig.log",
+    "pulledJson": true
+  },
+  {
+    "method": "analysisRun",
+    "args": {
+      "video": "a5a462b2-2254-4eba-908e-2f56b65ebb89.mp4",
+      "mode": "pipe",
+      "width": "1920",
+      "runId": "v2_12_25_53f_pipe_1920"
+    },
+    "elapsedSec": 16.02,
+    "returnCode": 0,
+    "timedOut": false,
+    "statusCodes": [
+      "1",
+      "0"
+    ],
+    "okSummary": "OK (1 test)",
+    "instrumentationCode": "-1",
+    "logFile": "build\\inst-logs\\bench_v2_12_25_53f_pipe_1920.log",
+    "pulledJson": true
+  },
+  {
+    "method": "analysisRun",
+    "args": {
+      "video": "a5a462b2-2254-4eba-908e-2f56b65ebb89.mp4",
+      "mode": "pipe",
+      "width": "1280",
+      "runId": "v2_12_25_53f_pipe_1280"
+    },
+    "elapsedSec": 16.02,
+    "returnCode": 0,
+    "timedOut": false,
+    "statusCodes": [
+      "1",
+      "0"
+    ],
+    "okSummary": "OK (1 test)",
+    "instrumentationCode": "-1",
+    "logFile": "build\\inst-logs\\bench_v2_12_25_53f_pipe_1280.log",
+    "pulledJson": true
+  },
+  {
+    "method": "analysisRun",
+    "args": {
+      "video": "a5a462b2-2254-4eba-908e-2f56b65ebb89.mp4",
+      "mode": "pipe",
+      "width": "960",
+      "runId": "v2_12_25_53f_pipe_960"
+    },
+    "elapsedSec": 16.02,
+    "returnCode": 0,
+    "timedOut": false,
+    "statusCodes": [
+      "1",
+      "0"
+    ],
+    "okSummary": "OK (1 test)",
+    "instrumentationCode": "-1",
+    "logFile": "build\\inst-logs\\bench_v2_12_25_53f_pipe_960.log",
+    "pulledJson": true
+  },
+  {
+    "method": "analysisRun",
+    "args": {
+      "video": "e94880f3-27d4-4b75-8866-0026ec2a4a8f.mp4",
+      "mode": "seq",
+      "width": "0",
+      "runId": "v3_11_28_71f_seq_orig"
+    },
+    "elapsedSec": 24.22,
+    "returnCode": 0,
+    "timedOut": false,
+    "statusCodes": [
+      "1",
+      "0"
+    ],
+    "okSummary": "OK (1 test)",
+    "instrumentationCode": "-1",
+    "logFile": "build\\inst-logs\\bench_v3_11_28_71f_seq_orig.log",
+    "pulledJson": true
+  },
+  {
+    "method": "analysisRun",
+    "args": {
+      "video": "e94880f3-27d4-4b75-8866-0026ec2a4a8f.mp4",
+      "mode": "pipe",
+      "width": "0",
+      "runId": "v3_11_28_71f_pipe_orig"
+    },
+    "elapsedSec": 20.02,
+    "returnCode": 0,
+    "timedOut": false,
+    "statusCodes": [
+      "1",
+      "0"
+    ],
+    "okSummary": "OK (1 test)",
+    "instrumentationCode": "-1",
+    "logFile": "build\\inst-logs\\bench_v3_11_28_71f_pipe_orig.log",
+    "pulledJson": true
+  },
+  {
+    "method": "analysisRun",
+    "args": {
+      "video": "e94880f3-27d4-4b75-8866-0026ec2a4a8f.mp4",
+      "mode": "pipe",
+      "width": "1920",
+      "runId": "v3_11_28_71f_pipe_1920"
+    },
+    "elapsedSec": 20.02,
+    "returnCode": 0,
+    "timedOut": false,
+    "statusCodes": [
+      "1",
+      "0"
+    ],
+    "okSummary": "OK (1 test)",
+    "instrumentationCode": "-1",
+    "logFile": "build\\inst-logs\\bench_v3_11_28_71f_pipe_1920.log",
+    "pulledJson": true
+  },
+  {
+    "method": "analysisRun",
+    "args": {
+      "video": "e94880f3-27d4-4b75-8866-0026ec2a4a8f.mp4",
+      "mode": "pipe",
+      "width": "1280",
+      "runId": "v3_11_28_71f_pipe_1280"
+    },
+    "elapsedSec": 20.02,
+    "returnCode": 0,
+    "timedOut": false,
+    "statusCodes": [
+      "1",
+      "0"
+    ],
+    "okSummary": "OK (1 test)",
+    "instrumentationCode": "-1",
+    "logFile": "build\\inst-logs\\bench_v3_11_28_71f_pipe_1280.log",
+    "pulledJson": true
+  },
+  {
+    "method": "analysisRun",
+    "args": {
+      "video": "e94880f3-27d4-4b75-8866-0026ec2a4a8f.mp4",
+      "mode": "pipe",
+      "width": "960",
+      "runId": "v3_11_28_71f_pipe_960"
+    },
+    "elapsedSec": 20.02,
+    "returnCode": 0,
+    "timedOut": false,
+    "statusCodes": [
+      "1",
+      "0"
+    ],
+    "okSummary": "OK (1 test)",
+    "instrumentationCode": "-1",
+    "logFile": "build\\inst-logs\\bench_v3_11_28_71f_pipe_960.log",
+    "pulledJson": true
+  }
+]

@@ -1,0 +1,48 @@
+{
+  "runId": "seek_long30fps_748f",
+  "video": "0f4460e8-c0d8-45ce-bae3-eb5edb97edd3.mp4",
+  "timelineCount": 748,
+  "loadTimelineMs": 179.823077,
+  "crossSeek": {
+    "n": 36,
+    "minMs": 0,
+    "medianMs": 0,
+    "p95Ms": 8381,
+    "maxMs": 16360,
+    "meanMs": 1027.138888888889
+  },
+  "localSteps": {
+    "n": 150,
+    "minMs": 0,
+    "medianMs": 1,
+    "p95Ms": 6528,
+    "maxMs": 10509,
+    "meanMs": 876.1066666666667
+  },
+  "cacheHitRepeat": {
+    "n": 64,
+    "minMs": 0,
+    "medianMs": 1,
+    "p95Ms": 1,
+    "maxMs": 2,
+    "meanMs": 0.71875
+  },
+  "mismatchCount": 0,
+  "mismatches": [],
+  "burstLatestWins": {
+    "ok": true,
+    "elapsedMs": 3697.483693
+  },
+  "memBefore": {
+    "javaUsedMb": 9.529869079589844,
+    "nativeAllocMb": 29.785125732421875
+  },
+  "memAfterLoop": {
+    "javaUsedMb": 37.98021697998047,
+    "nativeAllocMb": 92.04631042480469
+  },
+  "memAfterCloseGc": {
+    "javaUsedMb": 37.98021697998047,
+    "nativeAllocMb": 29.421783447265625
+  }
+}

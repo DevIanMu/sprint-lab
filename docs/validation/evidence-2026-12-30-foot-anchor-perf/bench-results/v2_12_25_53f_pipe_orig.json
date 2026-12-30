@@ -1,0 +1,18 @@
+{
+  "runId": "v2_12_25_53f_pipe_orig",
+  "video": "a5a462b2-2254-4eba-908e-2f56b65ebb89.mp4",
+  "mode": "pipe",
+  "width": null,
+  "wallMs": 11637.672001,
+  "frames": 53,
+  "measuredFrameRate": 30.005770340450088,
+  "actualFrameRate": 30,
+  "sampleCount": 19,
+  "distinctTrackCount": 2,
+  "candidateCount": 0,
+  "candidates": [],
+  "discardedReverseCount": 0,
+  "warnings": [
+    "未找到完整候选"
+  ]
+}

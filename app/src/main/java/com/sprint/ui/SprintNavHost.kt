@@ -3,7 +3,6 @@ package com.sprint.ui
 import android.Manifest
 import android.content.pm.ActivityInfo
 import android.content.pm.PackageManager
-import android.graphics.Bitmap
 import android.net.Uri
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -26,6 +25,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -63,17 +63,20 @@ import com.sprint.camera.assessStorage
 import com.sprint.camera.resolveCaptureConfig
 import com.sprint.core.measurement.FrameTime
 import com.sprint.core.measurement.ProtocolKey
+import com.sprint.core.measurement.SprintResult
 import com.sprint.core.measurement.TestTarget
 import com.sprint.core.measurement.TimingConfig
-import com.sprint.analysis.CodecVideoFrameDecoder
-import com.sprint.analysis.copyScaledBitmap
-import com.sprint.analysis.decodeVideoTimelineTimestamps
+import com.sprint.analysis.readVideoTimelineIndex
 import com.sprint.data.CaptureDraftStore
 import com.sprint.data.DraftConfigSnapshot
 import com.sprint.data.DraftConfigSnapshotCodec
 import com.sprint.data.DraftMeasurementConfigStore
+import com.sprint.data.ExistingVideoCandidate
 import com.sprint.data.FileDraftMeasurementConfigStore
 import com.sprint.data.ImportedVideoImporter
+import com.sprint.data.StagedVideoImport
+import com.sprint.data.VideoDuplicateMatcher
+import com.sprint.data.VideoSha256Cache
 import com.sprint.data.OrphanCapture
 import com.sprint.data.OrphanCaptureAdopter
 import com.sprint.data.OrphanCaptureRecovery
@@ -87,15 +90,12 @@ import com.sprint.data.SettingsRepository
 import com.sprint.data.StorageUsage
 import com.sprint.data.RecordStatus
 import com.sprint.data.RecordVideoManager
-import com.sprint.data.RunningDirection
 import com.sprint.data.buildConfirmedImportedSnapshot
-import com.sprint.data.defaultGatePair
 import com.sprint.data.formatVideoDeleteDetailNotice
 import com.sprint.data.formatVideoDeleteSummary
 import com.sprint.data.SiteTemplate
 import com.sprint.data.SiteTemplateCodec
 import com.sprint.data.SprintRepository
-import com.sprint.data.videoCreatedAtSourceLabel
 import com.sprint.ui.capture.CameraPermissionState
 import com.sprint.ui.capture.CaptureCompletion
 import com.sprint.ui.capture.CaptureScreen
@@ -124,12 +124,14 @@ import com.sprint.ui.history.TrendMetric
 import com.sprint.ui.review.ReviewDestination
 import com.sprint.ui.review.ReviewPolicy
 import com.sprint.ui.review.ReviewViewModel
+import com.sprint.ui.review.nearestFrameToTimestamp
+import com.sprint.ui.review.reReviewDestinationForRecord
 import com.sprint.ui.settings.CameraDiagnosticsScreen
 import com.sprint.ui.settings.StorageManagementScreen
+import com.sprint.ui.setup.ImportFootAnchorWorkspace
 import com.sprint.ui.setup.SiteLibraryScreen
 import com.sprint.ui.setup.SiteSetupScreen
 import com.sprint.ui.setup.SiteSetupViewModel
-import com.sprint.ui.setup.StaticPreviewMeta
 import com.sprint.ui.setup.TemplateConfirmScreen
 import com.sprint.ui.theme.SprintColors
 import com.sprint.ui.theme.SprintShapes
@@ -141,9 +143,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
-import java.text.SimpleDateFormat
 import java.util.Base64
-import java.util.Date
 import java.util.Locale
 import java.util.UUID
 
@@ -205,6 +205,8 @@ sealed interface SprintDestination {
         val trackId: Long? = null,
         override val entryId: String = UUID.randomUUID().toString(),
         val frozenConfigJson: String? = null,
+        val reReviewRecordId: String? = null,
+        val reReviewStagedVideoPath: String? = null,
     ) : SprintDestination
 }
 
@@ -469,57 +471,240 @@ fun SprintNavHost(
     val selectedTemplate = templates.firstOrNull { it.id == selectedSiteId } ?: templates.firstOrNull()
     var importInProgress by remember { mutableStateOf(false) }
     var importStatusMessage by remember { mutableStateOf<String?>(null) }
+    var pendingDuplicateImport by remember { mutableStateOf<PendingDuplicateImport?>(null) }
+    val videoSha256Cache = remember { VideoSha256Cache() }
 
     when (val dest = current) {
         is SprintDestination.Home -> {
             val homeEntryId = dest.entryId
-            val importLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
-                if (uri == null || importInProgress) return@rememberLauncherForActivityResult
+            val importer = remember(context, sprintRepo, videoStore, draftConfigStore) {
+                ImportedVideoImporter(context.applicationContext, sprintRepo, videoStore, draftConfigStore)
+            }
+            val latestPendingDuplicate by androidx.compose.runtime.rememberUpdatedState(pendingDuplicateImport)
+            DisposableEffect(homeEntryId) {
+                onDispose {
+                    latestPendingDuplicate?.let { pending ->
+                        runCatching { importer.discardStaged(pending.staged) }
+                    }
+                }
+            }
+
+            fun navigateToExistingRecordReReview(existing: RecordEntity, stagedToUse: StagedVideoImport?) {
                 coroutineScope.launch {
-                    importInProgress = true
-                    importStatusMessage = "正在复制并读取视频（原视频保持不动）…"
-                    try {
-                        val imported = withContext(Dispatchers.IO) {
-                            ImportedVideoImporter(
-                                context.applicationContext,
-                                sprintRepo,
-                                videoStore,
-                                draftConfigStore,
-                            ).importFromUri(uri, selectedTemplate).getOrThrow()
-                        }
-                        importStatusMessage = null
-                        if (backStack.lastOrNull()?.entryId == homeEntryId) {
-                            navigate(
-                                SprintDestination.ImportSetup(
-                                    draftId = imported.draftId,
-                                    videoPath = imported.videoPath,
-                                    siteId = imported.siteId,
-                                ),
+                    val targetDest = withContext(Dispatchers.IO) {
+                        val latest = sprintRepo.byId(existing.id)
+                        if (latest == null || latest.status != RecordStatus.CONFIRMED) {
+                            stagedToUse?.let { runCatching { importer.discardStaged(it) } }
+                            null
+                        } else if (stagedToUse != null) {
+                            val stagedFile = stagedToUse.stagingFile
+                            if (!stagedFile.isFile) {
+                                runCatching { importer.discardStaged(stagedToUse) }
+                                null
+                            } else {
+                                val (fi, ft) = findNearestVideoFrame(stagedFile.absolutePath, latest.startUs)
+                                reReviewDestinationForRecord(
+                                    latest,
+                                    videoPath = stagedFile.absolutePath,
+                                    stagedVideoPath = stagedFile.absolutePath,
+                                    currentFrame = fi,
+                                    currentFrameUs = ft,
+                                ) ?: run {
+                                    runCatching { importer.discardStaged(stagedToUse) }
+                                    null
+                                }
+                            }
+                        } else {
+                            val existingVideoOk = !latest.videoDeleted && File(latest.videoUri).isFile
+                            val (fi, ft) = if (existingVideoOk) {
+                                findNearestVideoFrame(latest.videoUri, latest.startUs)
+                            } else {
+                                0L to (latest.startUs ?: 0L)
+                            }
+                            reReviewDestinationForRecord(
+                                latest,
+                                videoPath = if (existingVideoOk) latest.videoUri else stagedToUse?.stagingFile?.absolutePath ?: latest.videoUri,
+                                currentFrame = fi,
+                                currentFrameUs = ft,
                             )
                         }
+                    }
+                    if (targetDest != null) {
+                        navigate(targetDest)
+                    } else {
+                        importStatusMessage = "该记录当前无法重新复核（需原视频可读且门线已确认），未进入复核"
+                    }
+                }
+            }
+
+            val importLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
+                if (uri == null || importInProgress || pendingDuplicateImport != null) return@rememberLauncherForActivityResult
+                coroutineScope.launch {
+                    importInProgress = true
+                    importStatusMessage = "正在复制并检查是否已有记录（原视频保持不动）…"
+                    var activeStaged: StagedVideoImport? = null
+                    try {
+                        val staged = withContext(Dispatchers.IO) { importer.stageFromUri(uri).getOrThrow() }
+                        activeStaged = staged
+                        val duplicate = withContext(Dispatchers.IO) {
+                            val confirmed = sprintRepo.history()
+                            val candidates = confirmed.map { rec ->
+                                val file = File(rec.videoUri)
+                                val fileAvailable = !rec.videoDeleted && file.isFile
+                                val hash = if (fileAvailable) videoSha256Cache.sha256ForFile(file) else null
+                                ExistingVideoCandidate(rec, hash, fileAvailable && hash != null)
+                            }
+                            VideoDuplicateMatcher.findMatchingConfirmedRecord(
+                                stagedSha256 = staged.sha256,
+                                stagedCreatedEpochMs = staged.resolvedTime.epochMs,
+                                stagedDisplayName = staged.displayName,
+                                candidates = candidates,
+                            )
+                        }
+                        if (duplicate != null) {
+                            importStatusMessage = null
+                            pendingDuplicateImport = PendingDuplicateImport(staged, duplicate)
+                            activeStaged = null
+                        } else {
+                            val imported = withContext(Dispatchers.IO) {
+                                importer.commitStaged(staged, selectedTemplate).getOrThrow()
+                            }
+                            importStatusMessage = null
+                            if (backStack.lastOrNull()?.entryId == homeEntryId) {
+                                navigate(
+                                    SprintDestination.ImportSetup(
+                                        draftId = imported.draftId,
+                                        videoPath = imported.videoPath,
+                                        siteId = imported.siteId,
+                                    ),
+                                )
+                            }
+                        }
                     } catch (cancelled: CancellationException) {
+                        activeStaged?.let { runCatching { importer.discardStaged(it) } }
                         throw cancelled
                     } catch (failure: Throwable) {
+                        activeStaged?.let { runCatching { importer.discardStaged(it) } }
                         importStatusMessage = "导入失败：${failure.message ?: "无法读取视频"}（相册原视频未改动）"
                     } finally {
                         importInProgress = false
                     }
                 }
             }
-            HomeScreen(
-                selectedTemplate = selectedTemplate,
-                sprintRepo = sprintRepo,
-                onStartTest = { site -> navigate(SprintDestination.Confirm(site)) },
-                onCreateSite = { navigate(SprintDestination.Setup()) },
-                onOpenSettings = { navigate(SprintDestination.Settings()) },
-                onTab = { tab -> switchTab(tab) },
-                modifier = modifier,
-                onImportVideo = {
-                    if (!importInProgress) importLauncher.launch(arrayOf("video/*"))
-                },
-                importStatusMessage = importStatusMessage,
-                importInProgress = importInProgress,
-            )
+            Box {
+                HomeScreen(
+                    selectedTemplate = selectedTemplate,
+                    sprintRepo = sprintRepo,
+                    onStartTest = { site -> navigate(SprintDestination.Confirm(site)) },
+                    onCreateSite = { navigate(SprintDestination.Setup()) },
+                    onOpenSettings = { navigate(SprintDestination.Settings()) },
+                    onTab = { tab -> switchTab(tab) },
+                    modifier = modifier,
+                    onImportVideo = {
+                        if (!importInProgress && pendingDuplicateImport == null) importLauncher.launch(arrayOf("video/*"))
+                    },
+                    importStatusMessage = importStatusMessage,
+                    importInProgress = importInProgress,
+                )
+                pendingDuplicateImport?.let { prompt ->
+                    val existing = prompt.existing
+                    val seconds = existing.startUs?.let { s ->
+                        existing.finishUs?.takeIf { f -> f > s }?.let { f -> (f - s) / 1_000_000.0 }
+                    }
+                    AlertDialog(
+                        modifier = Modifier.testTag("importDuplicateDialog"),
+                        onDismissRequest = {
+                            importer.discardStaged(prompt.staged)
+                            if (pendingDuplicateImport?.staged?.draftId == prompt.staged.draftId) {
+                                pendingDuplicateImport = null
+                            }
+                        },
+                        title = { Text("该视频已经有记录了", style = SprintType.HeadingSm) },
+                        text = {
+                            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Text("检测到这段视频已经解析并保存过正式记录：", color = SprintColors.Ink, style = SprintType.Body)
+                                Text(
+                                    buildString {
+                                        append("训练日期：${formatFriendlyDateTime(existing.createdAtEpochMs)}\n")
+                                        append("已保存成绩：${seconds?.let { String.format(Locale.US, "%.3f s", it) } ?: "—"} · ${existing.speedMps?.let { String.format(Locale.US, "%.2f m/s", it) } ?: "—"}\n")
+                                        append("记录编号：${existing.id.take(8)}")
+                                    },
+                                    color = SprintColors.InkMuted,
+                                    style = SprintType.DataNumber,
+                                )
+                                Text("是否需要重新复核已有记录？", color = SprintColors.Ink, style = SprintType.BodyMedium)
+                            }
+                        },
+                        confirmButton = {
+                            SprintPrimaryButton(
+                                text = "复核已有记录",
+                                onClick = {
+                                    if (pendingDuplicateImport?.staged?.draftId != prompt.staged.draftId) return@SprintPrimaryButton
+                                    pendingDuplicateImport = null
+                                    importStatusMessage = null
+                                    val originalVideoOk = !existing.videoDeleted && File(existing.videoUri).isFile
+                                    if (originalVideoOk) {
+                                        importer.discardStaged(prompt.staged)
+                                        navigateToExistingRecordReReview(existing, stagedToUse = null)
+                                    } else {
+                                        navigateToExistingRecordReReview(existing, stagedToUse = prompt.staged)
+                                    }
+                                },
+                                modifier = Modifier.testTag("importDuplicateReReviewButton"),
+                            )
+                        },
+                        dismissButton = {
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                SprintSecondaryButton(
+                                    text = "仍作为新记录导入",
+                                    onClick = {
+                                        if (pendingDuplicateImport?.staged?.draftId != prompt.staged.draftId) return@SprintSecondaryButton
+                                        pendingDuplicateImport = null
+                                        coroutineScope.launch {
+                                            importInProgress = true
+                                            importStatusMessage = "正在导入视频（原视频保持不动）…"
+                                            try {
+                                                val imported = withContext(Dispatchers.IO) {
+                                                    importer.commitStaged(prompt.staged, selectedTemplate).getOrThrow()
+                                                }
+                                                importStatusMessage = null
+                                                if (backStack.lastOrNull()?.entryId == homeEntryId) {
+                                                    navigate(
+                                                        SprintDestination.ImportSetup(
+                                                            draftId = imported.draftId,
+                                                            videoPath = imported.videoPath,
+                                                            siteId = imported.siteId,
+                                                        ),
+                                                    )
+                                                }
+                                            } catch (cancelled: CancellationException) {
+                                                withContext(Dispatchers.IO) { importer.discardStaged(prompt.staged) }
+                                                throw cancelled
+                                            } catch (failure: Throwable) {
+                                                withContext(Dispatchers.IO) { importer.discardStaged(prompt.staged) }
+                                                importStatusMessage = "导入失败：${failure.message ?: "无法读取视频"}（相册原视频未改动）"
+                                            } finally {
+                                                importInProgress = false
+                                            }
+                                        }
+                                    },
+                                    tag = "importDuplicateImportAnywayButton",
+                                )
+                                SprintSecondaryButton(
+                                    text = "取消",
+                                    onClick = {
+                                        importer.discardStaged(prompt.staged)
+                                        if (pendingDuplicateImport?.staged?.draftId == prompt.staged.draftId) {
+                                            pendingDuplicateImport = null
+                                        }
+                                    },
+                                    tag = "importDuplicateCancelButton",
+                                )
+                            }
+                        },
+                    )
+                }
+            }
         }
 
         is SprintDestination.Sites -> SiteLibraryScreen(
@@ -557,6 +742,7 @@ fun SprintNavHost(
             val scope = androidx.compose.runtime.rememberCoroutineScope()
             var revision by remember(dest.entryId) { androidx.compose.runtime.mutableIntStateOf(0) }
             var notice by remember(dest.entryId) { mutableStateOf<String?>(null) }
+            var recordActionInProgress by remember(dest.entryId) { mutableStateOf(false) }
             val loadState by produceState<HistoryDetailLoadState?>(null, dest.recordId, revision, sprintRepo) {
                 value = null
                 value = try {
@@ -583,6 +769,59 @@ fun SprintNavHost(
                         }
                         notice = formatVideoDeleteDetailNotice(summary)
                         revision++
+                    }
+                },
+                onDeleteRecord = { recordId ->
+                    if (!recordActionInProgress) {
+                        recordActionInProgress = true
+                        scope.launch {
+                            val deleted = try {
+                                withContext(Dispatchers.IO) { sprintRepo.deleteConfirmedRecord(recordId) }
+                            } catch (cancelled: CancellationException) {
+                                throw cancelled
+                            } catch (_: Throwable) {
+                                false
+                            }
+                            if (deleted) {
+                                if (backStack.size > 1) popBack() else goHome()
+                            } else {
+                                notice = "未删除该记录，原视频与数据已保留"
+                                revision++
+                                recordActionInProgress = false
+                            }
+                        }
+                    }
+                },
+                onReReview = { recordId ->
+                    if (!recordActionInProgress) {
+                        recordActionInProgress = true
+                        scope.launch {
+                            try {
+                                val targetDest = withContext(Dispatchers.IO) {
+                                    val row = sprintRepo.byId(recordId)
+                                    if (row == null) {
+                                        null
+                                    } else {
+                                        val videoOk = !row.videoDeleted && File(row.videoUri).isFile
+                                        val (fi, ft) = if (videoOk) findNearestVideoFrame(row.videoUri, row.startUs) else (0L to (row.startUs ?: 0L))
+                                        reReviewDestinationForRecord(row, currentFrame = fi, currentFrameUs = ft)
+                                    }
+                                }
+                                if (targetDest != null) {
+                                    navigate(targetDest)
+                                } else {
+                                    notice = "该记录当前无法重新复核（需为已确认记录、原视频可读且门线已确认）"
+                                    revision++
+                                }
+                            } catch (cancelled: CancellationException) {
+                                throw cancelled
+                            } catch (failure: Throwable) {
+                                notice = "打开重新复核失败：${failure.message ?: failure.javaClass.simpleName}"
+                                revision++
+                            } finally {
+                                recordActionInProgress = false
+                            }
+                        }
                     }
                 },
                 modifier = modifier,
@@ -709,28 +948,8 @@ fun SprintNavHost(
                     }
                 }
             }
-            var firstFrame by remember(dest.entryId) { mutableStateOf<Bitmap?>(null) }
-            var frameLoadFailed by remember(dest.entryId) { mutableStateOf(false) }
-            LaunchedEffect(dest.entryId, dest.videoPath) {
-                firstFrame = null
-                frameLoadFailed = false
-                val decoded = withContext(Dispatchers.IO) {
-                    try {
-                        CodecVideoFrameDecoder(File(dest.videoPath)).use { decoder ->
-                            decoder.next()?.use { frame -> copyScaledBitmap(frame.bitmap, 960) }
-                        }
-                    } catch (cancelled: CancellationException) {
-                        throw cancelled
-                    } catch (_: Throwable) {
-                        null
-                    }
-                }
-                if (decoded == null) frameLoadFailed = true else firstFrame = decoded
-            }
-
             val loaded = loadedState
             val snapshot = loaded?.first
-            val frame = firstFrame
             when {
                 loaded == null -> ImportSetupStatusScreen(
                     message = "正在读取视频配置…",
@@ -750,64 +969,21 @@ fun SprintNavHost(
                     modifier = modifier,
                     backTag = "importSetupLoadErrorBack",
                 )
-                frame == null -> ImportSetupStatusScreen(
-                    message = if (frameLoadFailed) "视频首帧解码失败，无法标定；视频与草稿已保留。" else "正在解码视频首帧…",
-                    onBack = { popBack() },
-                    modifier = modifier,
-                    backTag = "importSetupFrameBackButton",
-                )
                 else -> {
                     val baseSite = templates.firstOrNull { it.id == dest.siteId }
                         ?: templates.firstOrNull { it.id == snapshot.siteId }
                         ?: selectedTemplate
-                    val seedTemplate = importedVideoSeedTemplate(snapshot, baseSite, dest.siteId)
-                    val vm = viewModel<SiteSetupViewModel>(key = "import-setup-${dest.entryId}") {
-                        SiteSetupViewModel(
-                            initialTemplate = seedTemplate.copy(
-                                distanceMeters = snapshot.distanceMeters ?: 5.0,
-                                referenceImagePath = null,
-                            ),
-                            initialGates = snapshot.gates ?: seedTemplate.gates,
-                            initialDirection = snapshot.direction ?: seedTemplate.direction,
-                            initialRequestedFps = snapshot.fps ?: 30,
-                        )
-                    }
-                    val createdAtText = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault()).format(
-                        Date(snapshot.videoCreatedAtEpochMs ?: System.currentTimeMillis()),
-                    ) + "（${videoCreatedAtSourceLabel(snapshot.videoCreatedAtSource)}）"
-                    val fpsText = (snapshot.actualFps ?: snapshot.nominalFps)?.let {
-                        String.format(Locale.US, "%.1ffps", it)
-                    } ?: "未知"
-                    val fpsSourceText = when {
-                        snapshot.actualFps != null -> "PTS 实测"
-                        snapshot.nominalFps != null -> "标称帧率"
-                        else -> "计时按真实 PTS"
-                    }
-                    val resolutionAndDurationText = buildString {
-                        append("${snapshot.videoWidth ?: frame.width}×${snapshot.videoHeight ?: frame.height}")
-                        snapshot.videoDurationUs?.let { durationUs ->
-                            append(" · 时长 ${String.format(Locale.US, "%.1f", durationUs / 1_000_000.0)}s")
-                        }
-                        append(" · 整段分析")
-                    }
                     var confirmSaving by remember(dest.entryId) { mutableStateOf(false) }
                     var confirmError by remember(dest.entryId) { mutableStateOf<String?>(null) }
 
-                    SiteSetupScreen(
-                        viewModel = vm,
-                        useSurfacePreview = false,
-                        staticPreviewFrame = frame,
-                        staticPreviewMeta = StaticPreviewMeta(
-                            displayName = snapshot.sourceVideoName ?: "导入视频",
-                            createdAtText = createdAtText,
-                            fpsText = fpsText,
-                            resolutionAndDurationText = resolutionAndDurationText,
-                            fpsSourceText = fpsSourceText,
-                        ),
+                    ImportFootAnchorWorkspace(
+                        draftId = dest.draftId,
+                        videoPath = dest.videoPath,
+                        initialSnapshot = snapshot,
+                        baseSite = baseSite,
                         externalErrorMessage = confirmError,
                         onCancel = { popBack() },
-                        onSaveTemplate = {},
-                        onDone = { _ ->
+                        onConfirmState = { setupState, anchorMethod, anchorTimestampsUs ->
                             if (!confirmSaving) {
                                 coroutineScope.launch {
                                     confirmSaving = true
@@ -822,7 +998,6 @@ fun SprintNavHost(
                                             draftConfigStore.read(dest.draftId)
                                         }
                                         val previousSnapshot = DraftConfigSnapshotCodec.decode(previousRawJson) ?: snapshot
-                                        val setupState = vm.uiState.value
                                         val confirmedSnapshot = buildConfirmedImportedSnapshot(
                                             previousSnapshot = previousSnapshot,
                                             state = setupState,
@@ -830,6 +1005,9 @@ fun SprintNavHost(
                                                 System.currentTimeMillis(),
                                                 previousSnapshot.updatedAtEpochMs + 1L,
                                             ),
+                                        )?.copy(
+                                            gateAnchorMethod = anchorMethod,
+                                            gateAnchorFrameTimestampsUs = anchorTimestampsUs,
                                         )
                                         if (confirmedSnapshot == null) {
                                             confirmError = validateGateCalibrationForSave(
@@ -1235,7 +1413,7 @@ fun SprintNavHost(
                                     suggestedStartUs = dest.suggestedStartUs,
                                     suggestedFinishUs = dest.suggestedFinishUs,
                                     timeline = timeline,
-                                    initiallyReviewed = false,
+                                    initiallyReviewed = dest.reReviewRecordId != null,
                                     savedStateHandle = extras.createSavedStateHandle(),
                                 ) as T
                             }
@@ -1245,46 +1423,150 @@ fun SprintNavHost(
                         {
                             when {
                                 timeline.isNotEmpty() -> timeline
-                                else -> decodeVideoTimelineTimestamps(videoPath)
+                                else -> readVideoTimelineIndex(File(videoPath))
                             }
                         }
                     }
 
-                    ReviewDestination(
-                        viewModel = vm,
-                        gates = resolved.gates,
-                        videoPath = videoPath,
-                        hipSamples = hipSamples,
-                        lowConfidence = dest.lowConfidence,
-                        gatesVerified = resolved.gatesVerified,
-                        distanceMeters = resolved.distanceM,
-                        onLoadTimeline = loadTimeline,
-                        onConfirm = { confirmedStart, confirmedFinish ->
-                            val confirmedResult = SprintDestination.Result(
-                                draftId = dest.draftId,
-                                videoPath = videoPath,
-                                startUs = confirmedStart,
-                                finishUs = confirmedFinish,
-                                reviewed = true,
-                                lowConfidence = dest.lowConfidence,
-                                candidateCount = dest.candidateCount,
-                                suggestedStartUs = dest.suggestedStartUs,
-                                suggestedFinishUs = dest.suggestedFinishUs,
-                                trackId = dest.trackId,
-                                siteId = resolved.site?.id,
-                                frozenConfigJson = resolved.configSnapshotJson,
-                            )
-                            val previous = backStack.getOrNull(backStack.lastIndex - 1)
-                            if (previous is SprintDestination.Result) {
-                                backStack[backStack.lastIndex - 1] = confirmedResult
-                                backStack.removeAt(backStack.lastIndex)
-                            } else {
-                                replaceCurrent(confirmedResult)
+                    val reviewScope = androidx.compose.runtime.rememberCoroutineScope()
+                    var reReviewSaving by remember(dest.entryId) { mutableStateOf(false) }
+                    var reReviewError by remember(dest.entryId) { mutableStateOf<String?>(null) }
+                    var reReviewCommitted by remember(dest.entryId) { mutableStateOf(false) }
+                    DisposableEffect(dest.entryId) {
+                        onDispose {
+                            val stagedPath = dest.reReviewStagedVideoPath
+                            if (stagedPath != null && !reReviewCommitted) {
+                                runCatching {
+                                    val stagingDir = File(context.filesDir, "import_staging").canonicalFile
+                                    val f = File(stagedPath).canonicalFile
+                                    if (f.parentFile == stagingDir) f.delete()
+                                }
                             }
-                        },
-                        onBack = { if (backStack.size > 1) popBack() else goHome() },
-                        modifier = modifier,
-                    )
+                        }
+                    }
+
+                    Box(modifier = modifier.fillMaxSize()) {
+                        ReviewDestination(
+                            viewModel = vm,
+                            gates = resolved.gates,
+                            videoPath = videoPath,
+                            hipSamples = hipSamples,
+                            lowConfidence = if (dest.reReviewRecordId != null) false else dest.lowConfidence,
+                            gatesVerified = resolved.gatesVerified,
+                            distanceMeters = resolved.distanceM,
+                            onLoadTimeline = loadTimeline,
+                            onConfirm = { confirmedStart, confirmedFinish ->
+                                val reReviewId = dest.reReviewRecordId
+                                if (reReviewId == null) {
+                                    val confirmedResult = SprintDestination.Result(
+                                        draftId = dest.draftId,
+                                        videoPath = videoPath,
+                                        startUs = confirmedStart,
+                                        finishUs = confirmedFinish,
+                                        reviewed = true,
+                                        lowConfidence = dest.lowConfidence,
+                                        candidateCount = dest.candidateCount,
+                                        suggestedStartUs = dest.suggestedStartUs,
+                                        suggestedFinishUs = dest.suggestedFinishUs,
+                                        trackId = dest.trackId,
+                                        siteId = resolved.site?.id,
+                                        frozenConfigJson = resolved.configSnapshotJson,
+                                    )
+                                    val previous = backStack.getOrNull(backStack.lastIndex - 1)
+                                    if (previous is SprintDestination.Result) {
+                                        backStack[backStack.lastIndex - 1] = confirmedResult
+                                        backStack.removeAt(backStack.lastIndex)
+                                    } else {
+                                        replaceCurrent(confirmedResult)
+                                    }
+                                } else if (!reReviewSaving) {
+                                    reReviewSaving = true
+                                    reReviewError = null
+                                    reviewScope.launch {
+                                        val errorMessage: String? = withContext(NonCancellable + Dispatchers.IO) {
+                                            var newlyFinalizedPath: String? = null
+                                            try {
+                                                val current = sprintRepo.byId(reReviewId)
+                                                if (current == null || current.status != RecordStatus.CONFIRMED) {
+                                                    "该记录不存在或已不再是正式成绩，未保存"
+                                                } else {
+                                                    val finalVideoUri: String = if (dest.reReviewStagedVideoPath != null) {
+                                                        val stagedFile = File(dest.reReviewStagedVideoPath)
+                                                        if (!stagedFile.isFile) {
+                                                            throw IllegalStateException("复核用的暂存视频已不存在，请重新导入后再试")
+                                                        }
+                                                        val finalized = videoStore.finalizeVideo(UUID.randomUUID().toString(), stagedFile)
+                                                        newlyFinalizedPath = finalized.absolutePath
+                                                        finalized.absolutePath
+                                                    } else {
+                                                        if (!File(videoPath).isFile) throw IllegalStateException("原视频文件当前不可读，未保存")
+                                                        videoPath
+                                                    }
+                                                    val speed = SprintResult.fromDistance(resolved.distanceM, confirmedStart, confirmedFinish).speedMps
+                                                    val newUpdatedAt = maxOf(System.currentTimeMillis(), current.updatedAtEpochMs + 1L)
+                                                    val baseSnap = DraftConfigSnapshotCodec.decode(current.configSnapshotJson)
+                                                    val updatedJson = if (baseSnap != null) {
+                                                        DraftConfigSnapshotCodec.encode(baseSnap.copy(updatedAtEpochMs = newUpdatedAt))
+                                                    } else {
+                                                        current.configSnapshotJson
+                                                    }
+                                                    sprintRepo.reconfirmReviewed(
+                                                        id = reReviewId,
+                                                        startUs = confirmedStart,
+                                                        finishUs = confirmedFinish,
+                                                        speedMps = speed,
+                                                        videoUri = finalVideoUri,
+                                                        configSnapshotJson = updatedJson,
+                                                        reviewed = true,
+                                                        updatedAtEpochMs = newUpdatedAt,
+                                                    )
+                                                    runCatching { draftConfigStore.write(reReviewId, updatedJson) }
+                                                    null
+                                                }
+                                            } catch (cancelled: CancellationException) {
+                                                newlyFinalizedPath?.let { p -> runCatching { videoStore.deleteOwnedFile(p) } }
+                                                throw cancelled
+                                            } catch (failure: Throwable) {
+                                                newlyFinalizedPath?.let { p -> runCatching { videoStore.deleteOwnedFile(p) } }
+                                                "保存复核修改失败：${failure.message ?: failure.javaClass.simpleName}。原成绩未改动，可重试"
+                                            }
+                                        }
+                                        reReviewSaving = false
+                                        if (errorMessage == null) {
+                                            reReviewCommitted = true
+                                            val prev = backStack.getOrNull(backStack.lastIndex - 1)
+                                            if (prev is SprintDestination.HistoryDetail && prev.recordId == reReviewId) {
+                                                popBack()
+                                            } else {
+                                                replaceCurrent(SprintDestination.HistoryDetail(reReviewId))
+                                            }
+                                        } else {
+                                            reReviewError = errorMessage
+                                        }
+                                    }
+                                }
+                            },
+                            onBack = { if (backStack.size > 1) popBack() else goHome() },
+                            modifier = Modifier.fillMaxSize(),
+                        )
+                        val bannerText = when {
+                            reReviewSaving -> "正在保存复核修改…"
+                            else -> reReviewError
+                        }
+                        if (bannerText != null) {
+                            Text(
+                                text = bannerText,
+                                color = if (reReviewError != null && !reReviewSaving) SprintColors.AccentOrange else SprintColors.CameraInk,
+                                style = SprintType.BodyMedium,
+                                modifier = Modifier
+                                    .align(Alignment.TopCenter)
+                                    .padding(top = 52.dp, start = 16.dp, end = 16.dp)
+                                    .background(SprintColors.CameraSurface, SprintShapes.Sm)
+                                    .padding(horizontal = 12.dp, vertical = 8.dp)
+                                    .testTag(if (reReviewSaving) "reReviewSaving" else "reReviewSaveError"),
+                            )
+                        }
+                    }
                 }
             }
         }
@@ -1316,49 +1598,6 @@ private fun ImportSetupStatusScreen(
             )
         }
     }
-}
-
-private fun importedVideoSeedTemplate(
-    snapshot: DraftConfigSnapshot,
-    baseSite: SiteTemplate?,
-    destinationSiteId: String?,
-): SiteTemplate {
-    val fallbackId = snapshot.siteId.ifBlank { destinationSiteId ?: "imported_video" }
-    if (baseSite == null) {
-        return SiteTemplate(
-            id = fallbackId,
-            name = snapshot.siteName ?: "导入视频",
-            target = snapshot.target ?: TestTarget.MaxSpeed,
-            runUpMeters = snapshot.runUpMeters ?: 30.0,
-            distanceMeters = snapshot.distanceMeters ?: 5.0,
-            decelMeters = snapshot.decelMeters ?: 20.0,
-            prepSeconds = snapshot.prepSeconds,
-            windowSeconds = snapshot.windowSeconds,
-            cameraId = "",
-            videoWidth = snapshot.videoWidth ?: 1920,
-            videoHeight = snapshot.videoHeight ?: 1080,
-            fps = snapshot.fps ?: 30,
-            direction = snapshot.direction ?: RunningDirection.LeftToRight,
-            gates = snapshot.gates ?: defaultGatePair(),
-            referenceImagePath = null,
-        )
-    }
-    return baseSite.copy(
-        id = snapshot.siteId.ifBlank { baseSite.id },
-        name = snapshot.siteName ?: baseSite.name,
-        target = snapshot.target ?: baseSite.target,
-        runUpMeters = snapshot.runUpMeters ?: baseSite.runUpMeters,
-        distanceMeters = snapshot.distanceMeters ?: 5.0,
-        decelMeters = snapshot.decelMeters ?: baseSite.decelMeters,
-        prepSeconds = snapshot.prepSeconds,
-        windowSeconds = snapshot.windowSeconds,
-        videoWidth = snapshot.videoWidth ?: baseSite.videoWidth,
-        videoHeight = snapshot.videoHeight ?: baseSite.videoHeight,
-        fps = snapshot.fps ?: baseSite.fps,
-        direction = snapshot.direction ?: baseSite.direction,
-        gates = snapshot.gates ?: baseSite.gates,
-        referenceImagePath = null,
-    )
 }
 
 private fun sprintBackStackSaver(
@@ -1429,6 +1668,8 @@ internal fun encodeDestination(destination: SprintDestination): String {
                 destination.candidateCount.toString(),
                 nullableLong(destination.trackId),
                 nullable(destination.frozenConfigJson),
+                nullable(destination.reReviewRecordId),
+                nullable(destination.reReviewStagedVideoPath),
             ).joinToString("|")
     }
 }
@@ -1501,6 +1742,8 @@ internal fun decodeDestination(encoded: String): SprintDestination? = runCatchin
             trackId = nullableLong(parts.getOrNull(12)),
             entryId = parts[1],
             frozenConfigJson = parts.getOrNull(13)?.let(nullable),
+            reReviewRecordId = parts.getOrNull(14)?.let(nullable),
+            reReviewStagedVideoPath = parts.getOrNull(15)?.let(nullable),
         )
         else -> null
     }
@@ -1781,6 +2024,18 @@ private data class HistoryDetailLoadState(
     val error: String? = null,
     val notFound: Boolean = false,
 )
+
+private data class PendingDuplicateImport(
+    val staged: StagedVideoImport,
+    val existing: RecordEntity,
+)
+
+private suspend fun findNearestVideoFrame(videoPath: String?, targetUs: Long?): Pair<Long, Long> {
+    if (videoPath.isNullOrBlank()) return 0L to (targetUs ?: 0L)
+    return runCatching {
+        nearestFrameToTimestamp(readVideoTimelineIndex(File(videoPath)), targetUs)
+    }.getOrDefault(0L to (targetUs ?: 0L))
+}
 
 @Composable
 private fun HistoryDestinationContent(

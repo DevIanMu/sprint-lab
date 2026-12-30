@@ -414,10 +414,13 @@ fun HistoryDetailScreen(
     onRetry: () -> Unit = {},
     noticeMessage: String? = null,
     notFound: Boolean = false,
+    onDeleteRecord: (String) -> Unit = {},
+    onReReview: (String) -> Unit = {},
 ) {
     var playWindow by remember { mutableStateOf<Pair<Long, Long>?>(null) }
     var playTitle by remember { mutableStateOf("回放") }
     var showDeleteConfirm by remember { mutableStateOf(false) }
+    var showDeleteRecordConfirm by remember { mutableStateOf(false) }
     val record = detail?.record
     val frameMap = remember(record?.id, record?.updatedAtEpochMs) { mutableStateOf<Map<Long, Bitmap>>(emptyMap()) }
 
@@ -612,6 +615,38 @@ fun HistoryDetailScreen(
                         modifier = Modifier.testTag("historyDetailWarnings"),
                     )
                 }
+                SprintCardSurface(modifier = Modifier.testTag("historyRecordManageCard")) {
+                    Text("记录管理", color = SprintColors.Ink, style = SprintType.HeadingSm)
+                    val canReReview = record.status == com.sprint.data.RecordStatus.CONFIRMED &&
+                        detail.videoAvailable &&
+                        snapshot?.gates != null &&
+                        snapshot.gatesVerified
+                    SprintSecondaryButton(
+                        text = "重新复核（校准起终点）",
+                        enabled = canReReview,
+                        onClick = { onReReview(record.id) },
+                        tag = "historyReReviewButton",
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                    if (!canReReview) {
+                        Text(
+                            text = if (!detail.videoAvailable) {
+                                "原视频已删除或不可读，不能直接复核画面。可从首页重新导入同一视频，在重复提示中选择复核该记录。"
+                            } else {
+                                "门线快照未确认或记录状态不可复核。"
+                            },
+                            color = SprintColors.InkMuted,
+                            style = SprintType.Caption,
+                            modifier = Modifier.testTag("historyReReviewDisabledHint"),
+                        )
+                    }
+                    SprintSecondaryButton(
+                        text = "删除这条记录（保留原视频）",
+                        onClick = { showDeleteRecordConfirm = true },
+                        tag = "historyDeleteRecordButton",
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
                 if (noticeMessage != null) {
                     Text(noticeMessage, color = SprintColors.Ink, style = SprintType.Body, modifier = Modifier.testTag("historyDetailNotice"))
                 }
@@ -648,6 +683,33 @@ fun HistoryDetailScreen(
             },
             dismissButton = {
                 SprintSecondaryButton(text = "保留视频", onClick = { showDeleteConfirm = false }, tag = "historyCancelDeleteVideoButton")
+            },
+        )
+    }
+
+    if (showDeleteRecordConfirm && record != null) {
+        AlertDialog(
+            modifier = Modifier.testTag("historyDeleteRecordDialog"),
+            onDismissRequest = { showDeleteRecordConfirm = false },
+            title = { Text("删除这条记录？", style = SprintType.HeadingSm) },
+            text = {
+                Text(
+                    "只会删除这条成绩记录，记录将从历史、趋势和同协议 PB 统计中移除；原视频文件保留在设备中，不会被删除。此操作不可撤销。",
+                    style = SprintType.Body,
+                )
+            },
+            confirmButton = {
+                SprintSecondaryButton(
+                    text = "确认删除记录",
+                    onClick = {
+                        showDeleteRecordConfirm = false
+                        onDeleteRecord(record.id)
+                    },
+                    modifier = Modifier.testTag("historyConfirmDeleteRecordButton"),
+                )
+            },
+            dismissButton = {
+                SprintSecondaryButton(text = "取消", onClick = { showDeleteRecordConfirm = false }, tag = "historyCancelDeleteRecordButton")
             },
         )
     }

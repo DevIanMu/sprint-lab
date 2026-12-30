@@ -1,0 +1,11 @@
+{
+  "draftId": "5c25aa82-2c4f-45ab-bf4a-002a202bb9ef",
+  "drawerNeverOpened": true,
+  "navigatedToAnalysis": true,
+  "gatesVerified": true,
+  "gateAnchorMethod": "FootCrossingPositions",
+  "gateAnchorFrameTimestampsUs": [
+    200000,
+    833000
+  ]
+}

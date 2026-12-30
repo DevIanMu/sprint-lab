@@ -1,0 +1,23 @@
+{
+  "id": "e8bd8fb6-3379-4c96-a6b5-0ca70caf22f9",
+  "status": "CONFIRMED",
+  "startUs": 233000,
+  "finishUs": 1133000,
+  "segSeconds": 0.9,
+  "speedMps": 5.555555555555555,
+  "createdAtEpochMs": 1795842520000,
+  "expectedMvhdEpochMs": 1795842520000,
+  "createdAtMatchesMvhd": true,
+  "videoUri": "/data/data/com.sprint/files/videos/e8bd8fb6-3379-4c96-a6b5-0ca70caf22f9.mp4",
+  "reviewed": 1,
+  "gatesVerified": true,
+  "gateAnchorMethod": "FootCrossingPositions",
+  "gateAnchorFrameTimestampsUs": [
+    300000,
+    1033000
+  ],
+  "actualFps": 30.00428632661809,
+  "managedVideoBytes": 4078264,
+  "managedVideoMvhdEpochMs": 1795842520000,
+  "managedVideoMvhdMatches": true
+}

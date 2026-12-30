@@ -1,0 +1,14 @@
+{
+  "runId": "recompute_v3_71f",
+  "video": "e94880f3-27d4-4b75-8866-0026ec2a4a8f.mp4",
+  "sampleCount": 27,
+  "recompute": {
+    "n": 30,
+    "minMs": 0,
+    "medianMs": 0,
+    "p95Ms": 1,
+    "maxMs": 1,
+    "meanMs": 0.06666666666666667
+  },
+  "consistentAcrossRuns": true
+}

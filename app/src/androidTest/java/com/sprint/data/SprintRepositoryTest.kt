@@ -217,6 +217,65 @@ class SprintRepositoryTest {
         assertEquals(earlierDraft.id, repository.best(protocol)?.id)
     }
 
+    @Test
+    fun reconfirmReviewedUpdatesOnlyConfirmedRowAndClearsVideoDeleted() = runBlocking {
+        val db = newDatabase()
+        val repository = SprintRepository(db)
+        val protocol = ProtocolKey(TestTarget.MaxSpeed, 3000, 5000)
+        val rowA = repository.createDraft(protocol, videoUri = "/videos/a.mp4", createdAtEpochMs = 1000L)
+        repository.confirm(
+            id = rowA.id,
+            startUs = 1_000_000L,
+            finishUs = 1_500_000L,
+            speedMps = 10.0,
+            autoStartUs = 990_000L,
+            autoFinishUs = 1_490_000L,
+            updatedAtEpochMs = 10L,
+        )
+        repository.markVideoDeleted(rowA.id, updatedAtEpochMs = 20L)
+        val draftB = repository.createDraft(protocol, videoUri = "/videos/b.mp4", id = "draft-b")
+
+        val updated = repository.reconfirmReviewed(
+            id = rowA.id,
+            startUs = 1_100_000L,
+            finishUs = 1_650_000L,
+            speedMps = 5000.0 / 550_000L,
+            videoUri = "/videos/a.mp4",
+            configSnapshotJson = "{\"rev\":2}",
+            updatedAtEpochMs = 25L,
+        )
+        assertEquals(rowA.id, updated.id)
+        assertEquals(1000L, updated.createdAtEpochMs)
+        assertEquals(1_100_000L, updated.startUs)
+        assertEquals(1_650_000L, updated.finishUs)
+        assertEquals(990_000L, updated.autoStartUs)
+        assertTrue(updated.reviewed)
+        assertTrue(!updated.videoDeleted)
+        assertEquals(25L, updated.updatedAtEpochMs)
+        assertEquals(RecordStatus.DRAFT, repository.byId(draftB.id)?.status)
+
+        val failedDraft = runCatching {
+            repository.reconfirmReviewed(draftB.id, 1L, 2L, 5.0, "/videos/b.mp4", "{}")
+        }.isFailure
+        assertTrue(failedDraft)
+    }
+
+    @Test
+    fun deleteConfirmedRecordDeletesOnlyConfirmedRow() = runBlocking {
+        val db = newDatabase()
+        val repository = SprintRepository(db)
+        val protocol = ProtocolKey(TestTarget.MaxSpeed, 3000, 5000)
+        val confirmed = repository.createDraft(protocol, videoUri = "/videos/keep.mp4", id = "conf-1")
+        repository.confirm(confirmed.id, 1_000_000L, 2_000_000L, speedMps = 5.0)
+        val draft = repository.createDraft(protocol, videoUri = "/videos/keep2.mp4", id = "draft-2")
+
+        assertTrue(!repository.deleteConfirmedRecord(draft.id))
+        assertTrue(repository.byId(draft.id) != null)
+        assertTrue(repository.deleteConfirmedRecord(confirmed.id))
+        assertNull(repository.byId(confirmed.id))
+        assertNull(repository.best(protocol))
+    }
+
     private suspend fun newDraft(
         repository: SprintRepository,
         protocol: ProtocolKey,

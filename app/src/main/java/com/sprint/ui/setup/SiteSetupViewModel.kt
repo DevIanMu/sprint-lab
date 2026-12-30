@@ -264,6 +264,14 @@ class SiteSetupViewModel(
         }
     }
 
+    fun applyDerivedGatePair(gates: GatePair, direction: RunningDirection) {
+        _uiState.value = _uiState.value.copy(
+            gates = gates,
+            direction = direction,
+            gateValidation = validateGates(gates, direction),
+        )
+    }
+
     fun moveGate(role: GateRole, dxNorm: Float, dyNorm: Float) = updateUi { state ->
         val updated = if (role == GateRole.START) {
             state.gates.copy(start = translatedGate(state.gates.start, dxNorm, dyNorm))

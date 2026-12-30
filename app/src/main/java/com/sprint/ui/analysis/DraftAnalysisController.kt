@@ -169,6 +169,21 @@ class DraftAnalysisController(
         }
     }
 
+    fun applyRecomputedResult(analysis: AnalysisResult): AnalysisUiState = synchronized(generationLock) {
+        if (state.phase == AnalysisUiState.Phase.Running || !state.gatesVerified) return@synchronized state
+        currentGeneration += 1
+        val generation = currentGeneration
+        state = state.copy(
+            phase = AnalysisUiState.Phase.Success,
+            result = analysis,
+            selectedTrackId = analysis.candidates.singleOrNull()?.trackId
+                ?: state.selectedTrackId?.takeIf { id -> analysis.candidates.any { it.trackId == id } },
+            errorMessage = null,
+            generation = generation,
+        )
+        state
+    }
+
     fun selectCandidate(trackId: Long) {
         if (state.phase != AnalysisUiState.Phase.Success) return
         if (state.candidates.none { it.trackId == trackId }) return

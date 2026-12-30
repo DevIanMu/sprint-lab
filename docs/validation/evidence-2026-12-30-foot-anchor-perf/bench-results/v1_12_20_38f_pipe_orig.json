@@ -1,0 +1,23 @@
+{
+  "runId": "v1_12_20_38f_pipe_orig",
+  "video": "54b68f5a-862a-4705-b6bb-99f478ec4f33.mp4",
+  "mode": "pipe",
+  "width": null,
+  "wallMs": 8425.684077,
+  "frames": 38,
+  "measuredFrameRate": 30.008110300081103,
+  "actualFrameRate": 30,
+  "sampleCount": 35,
+  "distinctTrackCount": 2,
+  "candidateCount": 1,
+  "candidates": [
+    {
+      "trackId": 0,
+      "startUs": 261511,
+      "finishUs": 1116401,
+      "segSec": 0.85489
+    }
+  ],
+  "discardedReverseCount": 0,
+  "warnings": []
+}

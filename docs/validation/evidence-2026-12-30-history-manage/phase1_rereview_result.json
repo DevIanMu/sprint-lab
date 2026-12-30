@@ -1,0 +1,26 @@
+{
+  "targetRecordId": "e8bd8fb6-3379-4c96-a6b5-0ca70caf22f9",
+  "before": {
+    "startUs": 233000,
+    "finishUs": 1133000,
+    "speedMps": 5.555555555555555,
+    "reviewed": 1,
+    "updatedAtEpochMs": 1798614332764,
+    "autoStartUs": 233000,
+    "autoFinishUs": 1133000,
+    "createdAtEpochMs": 1795842520000
+  },
+  "after": {
+    "startUs": 266000,
+    "finishUs": 1133000,
+    "speedMps": 5.767012687427912,
+    "reviewed": 1,
+    "updatedAtEpochMs": 1798619374110,
+    "autoStartUs": 233000,
+    "autoFinishUs": 1133000,
+    "createdAtEpochMs": 1795842520000
+  },
+  "recordCountBefore": 32,
+  "recordCountAfter": 32,
+  "videoSha256After": "2beb74b69a8c7395911cef3b420956664a007ae634718dd8c2a37f0b8a2578b2  files/videos/e8bd8fb6-3379-4c96-a6b5-0ca70caf22f9.mp4"
+}

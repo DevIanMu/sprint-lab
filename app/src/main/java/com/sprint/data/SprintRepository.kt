@@ -176,6 +176,51 @@ class SprintRepository(
         return dao.deleteUnconfirmed(id) > 0
     }
 
+    suspend fun deleteConfirmedRecord(id: String): Boolean {
+        val existing = dao.byId(id) ?: return false
+        if (existing.status != RecordStatus.CONFIRMED) return false
+        return dao.deleteConfirmedById(id) > 0
+    }
+
+    suspend fun reconfirmReviewed(
+        id: String,
+        startUs: Long,
+        finishUs: Long,
+        speedMps: Double,
+        videoUri: String,
+        configSnapshotJson: String,
+        reviewed: Boolean = true,
+        updatedAtEpochMs: Long = System.currentTimeMillis(),
+    ): RecordEntity {
+        require(startUs >= 0L) { "startUs must be >= 0" }
+        require(finishUs > startUs) { "finishUs must be greater than startUs" }
+        require(speedMps.isFinite() && speedMps > 0.0) { "speedMps must be finite and > 0" }
+        require(videoUri.isNotBlank()) { "videoUri must not be blank" }
+        val existing = requireNotNull(dao.byId(id)) { "Record not found: $id" }
+        check(existing.status == RecordStatus.CONFIRMED) { "Record $id is not CONFIRMED; reconfirmReviewed only updates confirmed records" }
+        val effectiveUpdatedAt = maxOf(updatedAtEpochMs, existing.updatedAtEpochMs + 1L)
+        val updated = dao.reconfirmReviewed(
+            id = id,
+            startUs = startUs,
+            finishUs = finishUs,
+            speedMps = speedMps,
+            reviewed = reviewed,
+            videoUri = videoUri,
+            configSnapshotJson = configSnapshotJson,
+            updatedAtEpochMs = effectiveUpdatedAt,
+        )
+        check(updated == 1) { "Record $id could not be updated by reconfirmReviewed" }
+        val current = requireNotNull(dao.byId(id)) { "Record not found after reconfirmReviewed: $id" }
+        check(
+            current.status == RecordStatus.CONFIRMED &&
+                current.startUs == startUs &&
+                current.finishUs == finishUs &&
+                current.speedMps?.let { it.toBits() == speedMps.toBits() } == true &&
+                current.videoUri == videoUri,
+        ) { "Record $id reconfirmReviewed verification failed" }
+        return current
+    }
+
     suspend fun best(protocol: ProtocolKey): RecordEntity? = dao.bestConfirmed(
         target = protocol.target.name,
         runUpCm = protocol.runUpCm,
