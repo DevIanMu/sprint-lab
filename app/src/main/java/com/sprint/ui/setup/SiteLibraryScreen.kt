@@ -2,6 +2,7 @@ package com.sprint.ui.setup
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.AlertDialog
@@ -58,6 +59,7 @@ fun SiteLibraryScreen(
         }
         ordered.forEach { template ->
             var menuExpanded by remember(template.id) { mutableStateOf(false) }
+            var detailsExpanded by remember(template.id) { mutableStateOf(false) }
             SprintCardSurface(modifier = Modifier.testTag("siteRow_${template.id}")) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -65,35 +67,49 @@ fun SiteLibraryScreen(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        "${template.name} · ${formatTimingNumber(template.distanceMeters)}m",
+                        siteCardTitle(template),
                         color = SprintColors.Ink,
                         style = SprintType.HeadingSm,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f, fill = false),
+                        modifier = Modifier.weight(1f),
                     )
-                    if (template.id == selectedSiteId) SprintBadge("默认场地", SprintColors.TagSage, SprintColors.TagSageInk)
+                    SprintSecondaryButton(
+                        text = if (detailsExpanded) "收起" else "详情",
+                        onClick = { detailsExpanded = !detailsExpanded },
+                        tag = "siteDetailsToggle_${template.id}",
+                    )
                 }
-                Text(
-                    "${if (template.target.name == "MaxSpeed") "最高速度分段" else "普通行进间"} · 助跑${formatTimingNumber(template.runUpMeters)}m · 分段${formatTimingNumber(template.distanceMeters)}m · 减速${formatTimingNumber(template.decelMeters)}m",
-                    color = SprintColors.Ink,
-                    style = SprintType.DataNumber,
-                )
-                Text(
-                    "${template.fps}fps · 准备${template.prepSeconds}s · 窗口${template.windowSeconds}s · ${if (template.direction == RunningDirection.LeftToRight) "左→右" else "右→左"}",
-                    color = SprintColors.InkMuted,
-                    style = SprintType.Caption,
-                )
-                Text(
-                    if (template.lastUsedAtEpochMs > 0L) {
-                        "最近使用：${formatFriendlyDateTime(template.lastUsedAtEpochMs)}"
-                    } else {
-                        "最近使用：尚未使用（已保存模板）"
-                    },
-                    color = SprintColors.InkMuted,
-                    style = SprintType.Caption,
-                    modifier = Modifier.testTag("siteLastUsed_${template.id}"),
-                )
+                if (detailsExpanded) {
+                    Column(
+                        verticalArrangement = Arrangement.spacedBy(6.dp),
+                        modifier = Modifier.testTag("siteDetails_${template.id}"),
+                    ) {
+                        Text(
+                            siteDetailLines(template)[0],
+                            color = SprintColors.Ink,
+                            style = SprintType.DataNumber,
+                        )
+                        Text(
+                            siteDetailLines(template)[1],
+                            color = SprintColors.InkMuted,
+                            style = SprintType.Caption,
+                        )
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                            if (template.id == selectedSiteId) SprintBadge("默认场地", SprintColors.TagSage, SprintColors.TagSageInk)
+                        }
+                        Text(
+                            if (template.lastUsedAtEpochMs > 0L) {
+                                "最近使用：${formatFriendlyDateTime(template.lastUsedAtEpochMs)}"
+                            } else {
+                                "最近使用：尚未使用（已保存模板）"
+                            },
+                            color = SprintColors.InkMuted,
+                            style = SprintType.Caption,
+                            modifier = Modifier.testTag("siteLastUsed_${template.id}"),
+                        )
+                    }
+                }
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),

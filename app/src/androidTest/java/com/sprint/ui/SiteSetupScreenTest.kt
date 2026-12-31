@@ -1,6 +1,7 @@
 package com.sprint.ui
 
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -139,5 +140,54 @@ class SiteSetupScreenTest {
         composeRule.onNodeWithTag("drawerToggle").performClick()
         composeRule.onNodeWithTag("drawerScrim").performClick()
         assertTrue(composeRule.onAllNodesWithTag("sideDrawer").fetchSemanticsNodes().isEmpty())
+    }
+
+    @Test
+    fun setupFpsSelectorShowsSingleCheckmarkAndHalHintFor60() {
+        val vm = SiteSetupViewModel()
+        composeRule.setContent {
+            SprintTheme {
+                SiteSetupScreen(
+                    viewModel = vm,
+                    onDone = {},
+                    onCancel = {},
+                    useSurfacePreview = false,
+                )
+            }
+        }
+
+        composeRule.onNodeWithTag("drawerToggle").performClick()
+        composeRule.onNodeWithTag("setupFps120").performScrollTo().assertTextEquals("✓", "120")
+        composeRule.onNodeWithTag("fpsSixtyHalHint").assertDoesNotExist()
+
+        composeRule.onNodeWithTag("setupFps60").performScrollTo().performClick()
+        composeRule.onNodeWithTag("setupFps60").assertTextEquals("✓", "60")
+        composeRule.onNodeWithTag("fpsSixtyHalHint").performScrollTo().assertIsDisplayed()
+
+        composeRule.onNodeWithTag("setupFps30").performScrollTo().performClick()
+        composeRule.onNodeWithTag("setupFps30").assertTextEquals("✓", "30")
+        composeRule.onNodeWithTag("fpsSixtyHalHint").assertDoesNotExist()
+    }
+
+    @Test
+    fun confirmFpsSelectorShowsSingleCheckmark() {
+        val vm = SiteSetupViewModel()
+        composeRule.setContent {
+            SprintTheme {
+                TemplateConfirmScreen(
+                    viewModel = vm,
+                    onConfirm = {},
+                    onBack = {},
+                    useSurfacePreview = false,
+                )
+            }
+        }
+
+        composeRule.onNodeWithTag("drawerToggle").performClick()
+        composeRule.onNodeWithTag("confirmFps60").performScrollTo().performClick()
+        composeRule.onNodeWithTag("confirmFps60").assertTextEquals("✓", "60")
+        composeRule.onNodeWithTag("confirmFps120").performScrollTo().performClick()
+        composeRule.onNodeWithTag("confirmFps120").assertTextEquals("✓", "120")
+        composeRule.onNodeWithTag("confirmFps60").assertTextEquals("60")
     }
 }

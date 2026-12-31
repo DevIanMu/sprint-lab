@@ -11,6 +11,8 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -89,6 +91,15 @@ class HistoryScreenTest {
         )
     }
 
+    private fun SemanticsNodeInteraction.clickViaSemantics() {
+        val node = fetchSemanticsNode()
+        composeRule.runOnIdle {
+            if (SemanticsActions.OnClick in node.config) {
+                node.config[SemanticsActions.OnClick].action?.invoke()
+            }
+        }
+    }
+
     private fun listResult(
         records: List<RecordEntity>,
         protocols: List<ProtocolKey> = listOf(protocol),
@@ -113,6 +124,9 @@ class HistoryScreenTest {
         onTrendProtocolChange: (ProtocolKey) -> Unit = {},
         onOpenDetail: (String) -> Unit = {},
         onRetry: () -> Unit = {},
+        periodDays: Int? = null,
+        onPeriodChange: (Int?) -> Unit = {},
+        nowEpochMs: Long = System.currentTimeMillis(),
     ) {
         composeRule.setContent {
             SprintTheme {
@@ -127,13 +141,16 @@ class HistoryScreenTest {
                     onOpenDetail = onOpenDetail,
                     onRetry = onRetry,
                     onTab = {},
+                    periodDays = periodDays,
+                    onPeriodChange = onPeriodChange,
+                    nowEpochMs = nowEpochMs,
                 )
             }
         }
     }
 
     @Test
-    fun historyShowsSpeedCardsBeforeTrendAndCollapsibleFilters() {
+    fun historyShowsMinimalCardsWithTrendAboveDetailsAndCollapsibleFilters() {
         val older = row("r-old", 8.0)
         val newer = row("r-new", 9.0, reviewed = true)
         var openedId: String? = null
@@ -175,23 +192,26 @@ class HistoryScreenTest {
         composeRule.onNodeWithTag("historyFilterClear").assertDoesNotExist()
         composeRule.onNodeWithTag("historyFilterRunUp_3000").assertDoesNotExist()
         composeRule.onNodeWithTag("historyFilterSummary").assertTextContains("助跑 30m", substring = true)
-        composeRule.onNodeWithTag("historyFilterSummary").assertTextContains("2", substring = true)
 
+        composeRule.onNodeWithTag("historyRow_r-new").assertExists()
+        composeRule.onNodeWithTag("historyTrendProtocolLabel").assertExists()
+        composeRule.onNodeWithTag("historyTrendChart").assertExists()
+
+        composeRule.onNodeWithTag("historyRow_r-new").performScrollTo()
         composeRule.onNodeWithTag("historySpeed_r-new", true).assertIsDisplayed().assertTextContains("9.00", substring = true)
-        composeRule.onNodeWithTag("historyRow_r-new").assertTextContains("1.11s", substring = true)
-        composeRule.onNodeWithTag("historyRow_r-new").assertTextContains("朝阳操场", substring = true)
-        composeRule.onNodeWithTag("historyProtocol_r-new", true).assertTextContains("助跑 30m", substring = true)
-        composeRule.onNodeWithTag("historyProtocol_r-new", true).assertTextContains("分段 10m", substring = true)
-        composeRule.onNodeWithTag("historyPb_r-new").assertTextContains("PB", substring = true)
-        composeRule.onNodeWithTag("historyReviewed_r-new").assertTextContains("人工已确认", substring = true)
-        composeRule.onNodeWithTag("historyWarning_r-new", true)
-            .assertTextContains("质量提示：光线偏暗", substring = true)
-        composeRule.onNodeWithTag("historyWarning_r-old", true).assertTextContains("光线偏暗", substring = true)
-        composeRule.onNodeWithTag("historyThumb_r-old", true).assertIsDisplayed()
+        composeRule.onNodeWithTag("historyRow_r-new")
+            .assertTextContains("分段 1.11 s", substring = true)
+            .assert(hasText("朝阳操场", substring = true).not())
+            .assert(hasText("人工已确认", substring = true).not())
+            .assert(hasText("光线偏暗", substring = true).not())
+        composeRule.onNodeWithTag("historyDuration_r-new", true).assertTextContains("1.11", substring = true)
+        composeRule.onNodeWithTag("historyProtocol_r-new", true).assertDoesNotExist()
+        composeRule.onNodeWithTag("historyPb_r-new", true).assertDoesNotExist()
+        composeRule.onNodeWithTag("historyReviewed_r-new", true).assertDoesNotExist()
+        composeRule.onNodeWithTag("historyWarning_r-new", true).assertDoesNotExist()
+        composeRule.onNodeWithTag("historyThumb_r-old", true).assertDoesNotExist()
+        composeRule.onNodeWithTag("historyInsightCard").assertExists()
 
-        val rowTop = composeRule.onNodeWithTag("historyRow_r-new", true).fetchSemanticsNode().boundsInRoot.top
-        val trendTop = composeRule.onNodeWithTag("historyTrendProtocolLabel", true).fetchSemanticsNode().boundsInRoot.top
-        assertTrue(rowTop < trendTop)
         composeRule.onNodeWithTag("historyTrendProtocolLabel").assertTextContains("助跑 30m", substring = true)
         composeRule.onNodeWithTag("historyTrendProtocolLabel").assertTextContains("分段 10m", substring = true)
         composeRule.onNodeWithTag("historyTrendTime").assertDoesNotExist()
@@ -249,7 +269,7 @@ class HistoryScreenTest {
     }
 
     @Test
-    fun rowWarningsSeparateRecognitionIncompleteFromFactualAndVideoDeletedBadge() {
+    fun listCardsOmitReviewedWarningsConfidenceAndVideoBadges() {
         val dimReviewed = row("r-dim", 8.2, reviewed = true, qualityWarnings = listOf("光线偏暗"))
         val mixedReviewed = row(
             "r-mix",
@@ -269,30 +289,25 @@ class HistoryScreenTest {
             trendProtocol = protocol,
         )
 
-        composeRule.onNodeWithTag("historyWarning_r-dim", true).performScrollTo()
-            .assertTextContains("质量提示：光线偏暗", substring = true)
-            .assert(hasText("自动识别不完整", substring = true).not())
-
-        composeRule.onNodeWithTag("historyWarning_r-mix", true).performScrollTo()
-            .assertTextContains("自动识别不完整，结果经人工确认", substring = true)
-            .assertTextContains("末端有短时遮挡", substring = true)
-
-        composeRule.onNodeWithTag("historyWarning_r-low", true).performScrollTo()
-            .assertTextContains("自动识别不完整，结果经人工确认", substring = true)
-
-        composeRule.onNodeWithTag("historyVideoDeleted_r-del", true).performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithTag("historyWarning_r-del", true).assertDoesNotExist()
-        composeRule.onNodeWithTag("historyRow_r-del")
-            .assert(hasText("自动识别不完整", substring = true).not())
-            .assert(hasText("质量警告：", substring = true).not())
-            .assert(hasText("质量提示：", substring = true).not())
-
-        composeRule.onNodeWithTag("historyNoWarning_r-clean", true).performScrollTo().assertIsDisplayed()
-            .assert(hasText("候选", substring = true).not())
+        for (r in records) {
+            composeRule.onNodeWithTag("historyRow_${r.id}").performScrollTo()
+                .assert(hasText("人工已确认", substring = true).not())
+                .assert(hasText("质量警告", substring = true).not())
+                .assert(hasText("质量提示", substring = true).not())
+                .assert(hasText("光线偏暗", substring = true).not())
+                .assert(hasText("置信度", substring = true).not())
+            composeRule.onNodeWithTag("historySpeed_${r.id}", true).assertIsDisplayed()
+            composeRule.onNodeWithTag("historyDuration_${r.id}", true).assertIsDisplayed()
+            composeRule.onNodeWithTag("historyMeta_${r.id}", true).assertIsDisplayed()
+            composeRule.onNodeWithTag("historyWarning_${r.id}", true).assertDoesNotExist()
+            composeRule.onNodeWithTag("historyReviewed_${r.id}", true).assertDoesNotExist()
+            composeRule.onNodeWithTag("historyVideoDeleted_${r.id}", true).assertDoesNotExist()
+            composeRule.onNodeWithTag("historyNoWarning_${r.id}", true).assertDoesNotExist()
+        }
     }
 
     @Test
-    fun trendProtocolPillsDistinguishTargetsAndPassProtocolIdentity() {
+    fun protocolTabsDistinguishTargetsAndPassProtocolIdentity() {
         val maxProtocol = ProtocolKey(TestTarget.MaxSpeed, 3000, 10000)
         val generalProtocol = ProtocolKey(TestTarget.GeneralFlying, 3000, 10000)
         val generalRecord = row("g1", 9.2).copy(target = TestTarget.GeneralFlying.name)
@@ -307,11 +322,11 @@ class HistoryScreenTest {
 
         composeRule.onNodeWithTag("historyTrendSummary").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithTag("historyTrendProtocolLabel").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithTag("historyTrendProtocol_${maxProtocol.target.name}_3000_10000")
+        composeRule.onNodeWithTag("historyProtocolTab_${maxProtocol.target.name}_3000_10000")
             .performScrollTo()
             .assertIsDisplayed()
             .assertTextContains("最高速度分段", substring = true)
-        composeRule.onNodeWithTag("historyTrendProtocol_GeneralFlying_3000_10000")
+        composeRule.onNodeWithTag("historyProtocolTab_GeneralFlying_3000_10000")
             .performScrollTo()
             .assertIsDisplayed()
             .assertTextContains("普通行进间", substring = true)
@@ -421,7 +436,7 @@ class HistoryScreenTest {
                 )
             }
         }
-        composeRule.onNodeWithTag("historyPb_r1").assertTextContains("不可比较", substring = true)
+        composeRule.onNodeWithTag("historyPbUnavailable").assertTextContains("不可比较", substring = true)
         composeRule.onNodeWithTag("historyTrendError")
             .performScrollTo()
             .assertTextContains("不可比较", substring = true)
@@ -691,5 +706,88 @@ class HistoryScreenTest {
         composeRule.onNodeWithTag("historyDeleteRecordButton").assertDoesNotExist()
         composeRule.onNodeWithTag("historyReReviewButton").assertDoesNotExist()
         composeRule.onNodeWithTag("historyDeleteRecordButton_r1").assertDoesNotExist()
+    }
+
+    @Test
+    fun protocolTabPeriodFilterAndDailyAverageSwitchWorkTogether() {
+        val now = 1_800_000_000_000L
+        val p10 = protocol
+        val p5 = ProtocolKey(TestTarget.MaxSpeed, 3000, 5000)
+        val r10 = row("p10-r", 9.0).copy(distanceMm = 10000, createdAtEpochMs = now - 2 * 86_400_000L)
+        val r10SameDay = row("p10-same", 8.6).copy(distanceMm = 10000, createdAtEpochMs = now - 2 * 86_400_000L + 3_600_000L)
+        val r5 = row("p5-r", 8.5, runUpCm = 3000).copy(distanceMm = 5000, createdAtEpochMs = now - 1 * 86_400_000L)
+        val r10Old = row("p10-old", 8.0).copy(distanceMm = 10000, createdAtEpochMs = now - 20 * 86_400_000L)
+
+        var filterState by mutableStateOf(HistoryFilter(protocol = p10))
+        var trendProto by mutableStateOf<ProtocolKey?>(p10)
+        var periodState by mutableStateOf<Int?>(30)
+
+        composeRule.setContent {
+            SprintTheme {
+                val activeFilter = filterState
+                val activePeriod = periodState
+                HistoryScreen(
+                    result = HistoryListResult(
+                        records = listOf(r5, r10SameDay, r10, r10Old),
+                        availableTargets = listOf(TestTarget.MaxSpeed),
+                        availableRunUpsCm = listOf(3000),
+                        availableDistancesMm = listOf(5000, 10000),
+                        protocols = listOf(p10, p5),
+                        pbByProtocol = emptyMap(),
+                    ),
+                    filter = activeFilter,
+                    trend = HistoryTrendResult(
+                        protocol = trendProto ?: p10,
+                        metric = TrendMetric.SPEED,
+                        points = listOf(
+                            TrendPoint(r10Old.id, r10Old.createdAtEpochMs, 8.0),
+                            TrendPoint(r10.id, r10.createdAtEpochMs, 9.0),
+                            TrendPoint(r5.id, r5.createdAtEpochMs, 8.5),
+                        ),
+                    ),
+                    trendProtocol = trendProto,
+                    trendMetric = TrendMetric.SPEED,
+                    onFilterChange = { next -> filterState = next; next.protocol?.let { trendProto = it } },
+                    onTrendProtocolChange = { next -> trendProto = next; filterState = HistoryFilter(protocol = next) },
+                    onOpenDetail = {},
+                    onRetry = {},
+                    onTab = {},
+                    periodDays = activePeriod,
+                    onPeriodChange = { periodState = it },
+                    nowEpochMs = now,
+                )
+            }
+        }
+
+        composeRule.onNodeWithTag("historyRow_p5-r", true).assertDoesNotExist()
+        composeRule.onNodeWithTag("historyRow_p10-r").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("historyRow_p10-old").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("historyRow_p5-r").assertDoesNotExist()
+
+        composeRule.onNodeWithTag("historyProtocolTab_MaxSpeed_3000_5000").clickViaSemantics()
+        composeRule.onNodeWithTag("historyRow_p5-r").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("historyRow_p10-old").assertDoesNotExist()
+
+        composeRule.onNodeWithTag("historyProtocolTab_MaxSpeed_3000_10000").clickViaSemantics()
+        composeRule.onNodeWithTag("historyRow_p10-r").performScrollTo().assertIsDisplayed()
+
+        composeRule.onNodeWithTag("historyPeriod_7").clickViaSemantics()
+        composeRule.runOnIdle { assertEquals(7, periodState) }
+        composeRule.onNodeWithTag("historyRow_p10-old").assertDoesNotExist()
+        composeRule.onNodeWithTag("historyRow_p10-r").performScrollTo().assertIsDisplayed()
+
+        composeRule.onNodeWithTag("historyPeriod_all").clickViaSemantics()
+        composeRule.onNodeWithTag("historyViewByDay").clickViaSemantics()
+        val dayRows = listOf(r10, r10SameDay, r10Old)
+        val expectedDayKey = com.sprint.ui.history.dailyAverages(dayRows, protocol = p10)[0].dayKey
+        composeRule.onNodeWithTag("historyDailyRow_$expectedDayKey")
+            .performScrollTo()
+            .assertIsDisplayed()
+            .assertTextContains("基于 2 次测试的平均值", substring = true)
+        composeRule.onNodeWithTag("historyDailyRow_$expectedDayKey").performClick()
+        composeRule.onNodeWithTag("historyRow_p10-r").performScrollTo().assertIsDisplayed()
+
+        composeRule.onNodeWithTag("historyInsightCard").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("historyPeriod_all").performScrollTo().assertTextContains("全部", substring = true)
     }
 }

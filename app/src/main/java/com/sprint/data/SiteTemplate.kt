@@ -9,6 +9,8 @@ import java.nio.charset.StandardCharsets
 import java.util.Base64
 import kotlin.math.roundToInt
 
+const val DEFAULT_CAPTURE_FPS: Int = 120
+
 enum class RunningDirection {
     LeftToRight,
     RightToLeft,
@@ -32,7 +34,7 @@ data class SiteTemplate(
     val lensLabel: String = "",
     val videoWidth: Int = 1920,
     val videoHeight: Int = 1080,
-    val fps: Int = 60,
+    val fps: Int = DEFAULT_CAPTURE_FPS,
     val direction: RunningDirection = RunningDirection.LeftToRight,
     val gates: GatePair = defaultGatePair(),
     val referenceImagePath: String? = null,

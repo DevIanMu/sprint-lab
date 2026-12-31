@@ -872,14 +872,24 @@ private fun FpsSelector(
     onSelect: (Int) -> Unit,
     tagPrefix: String,
 ) {
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        listOf(30, 60, 120).forEach { fps ->
-            SprintChoiceTile(
-                text = if (requestedFps == fps) "✓ $fps" else "$fps",
-                selected = requestedFps == fps,
-                onClick = { onSelect(fps) },
-                dark = true,
-                modifier = Modifier.weight(1f).testTag("$tagPrefix$fps"),
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            listOf(30, 60, 120).forEach { fps ->
+                SprintChoiceTile(
+                    text = "$fps",
+                    selected = requestedFps == fps,
+                    onClick = { onSelect(fps) },
+                    dark = true,
+                    modifier = Modifier.weight(1f).testTag("$tagPrefix$fps"),
+                )
+            }
+        }
+        if (requestedFps == 60) {
+            Text(
+                text = "实测本机 60fps 普通档录像实际为 30fps（HAL 限制），建议选 120 高速档",
+                color = SprintColors.AccentOrange,
+                style = SprintType.Caption,
+                modifier = Modifier.testTag("fpsSixtyHalHint"),
             )
         }
     }

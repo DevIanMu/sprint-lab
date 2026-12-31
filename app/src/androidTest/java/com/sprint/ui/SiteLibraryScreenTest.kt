@@ -46,7 +46,18 @@ class SiteLibraryScreenTest {
                 )
             }
         }
-        composeRule.onNodeWithTag("siteLastUsed_site-a").assertTextContains("最近使用", substring = true)
+        composeRule.onNodeWithTag("siteLastUsed_site-a").assertDoesNotExist()
+        composeRule.onNodeWithTag("siteDetails_site-a").assertDoesNotExist()
+        composeRule.onAllNodesWithText("助跑", substring = true).assertCountEquals(0)
+        composeRule.onNodeWithText("田径场A · 10m").assertExists()
+
+        composeRule.onNodeWithTag("siteDetailsToggle_site-a").performScrollTo().performClick()
+        composeRule.onNodeWithTag("siteLastUsed_site-a").performScrollTo().assertTextContains("最近使用", substring = true)
+        composeRule.onNodeWithTag("siteDetails_site-a").assertIsDisplayed()
+        composeRule.onAllNodesWithText("助跑", substring = true).assertCountEquals(1)
+
+        composeRule.onNodeWithTag("siteDetailsToggle_site-a").performScrollTo().performClick()
+        composeRule.onNodeWithTag("siteLastUsed_site-a").assertDoesNotExist()
 
         composeRule.onNodeWithTag("siteMore_site-a").performScrollTo().performClick()
         composeRule.onNodeWithTag("siteCopy_site-a").performClick()

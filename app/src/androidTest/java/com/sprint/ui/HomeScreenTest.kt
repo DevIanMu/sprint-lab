@@ -84,10 +84,10 @@ class HomeScreenTest {
 
         composeRule.onNodeWithTag("homeTitle").assertIsDisplayed().assertTextContains("测速")
         composeRule.onNodeWithText("朝阳操场 · 10m 分段").assertIsDisplayed()
-        composeRule.onNodeWithText("助跑 30m · 减速 20m").assertIsDisplayed()
-        composeRule.onNodeWithText("120fps", substring = true).assertIsDisplayed()
+        composeRule.onNodeWithText("助跑 30m · 减速 20m").assertDoesNotExist()
+        composeRule.onNodeWithText("120fps", substring = true).assertDoesNotExist()
         composeRule.onNodeWithText("1920×1080").assertDoesNotExist()
-        composeRule.onNodeWithText("右→左", substring = true).assertIsDisplayed()
+        composeRule.onNodeWithText("右→左", substring = true).assertDoesNotExist()
         composeRule.onNodeWithTag("homeDiagnosticsButton").assertDoesNotExist()
         composeRule.onNodeWithTag("homeEditSiteButton").assertDoesNotExist()
         composeRule.onNodeWithTag("homeNewSiteButton").assertDoesNotExist()
@@ -151,14 +151,18 @@ class HomeScreenTest {
         composeRule.onNodeWithTag("homePbSummary").assertTextContains("同条件最佳", substring = true)
         composeRule.onNodeWithTag("homePbSummary").assertTextContains("8.00", substring = true)
         composeRule.onNodeWithTag("homePbDetails", true).assertTextContains("1.25s", substring = true)
-        composeRule.onNodeWithTag("homePbDetails", true).assertTextContains("人工已确认", substring = true)
+        composeRule.onNodeWithTag("homePbDetails", true).assert(hasText("人工已确认", substring = true).not())
         composeRule.onNodeWithTag("homePbDetails", true)
             .assertTextContains(formatFriendlyDateTime(confirmed.createdAtEpochMs), substring = true)
+        composeRule.onNodeWithTag("homeLatestSummary").assertTextContains("上次测试", substring = true)
 
-        val ctaTop = composeRule.onNodeWithTag("homePrimaryCta").fetchSemanticsNode().boundsInRoot.top
-        val pbTop = composeRule.onNodeWithTag("homePbSummary").fetchSemanticsNode().boundsInRoot.top
-        val changeSiteTop = composeRule.onNodeWithTag("homeChangeSiteButton").fetchSemanticsNode().boundsInRoot.top
-        assertTrue(ctaTop < pbTop && pbTop < changeSiteTop)
+        val ctaBounds = composeRule.onNodeWithTag("homePrimaryCta").fetchSemanticsNode().boundsInRoot
+        val pbBottom = composeRule.onNodeWithTag("homePbSummary").fetchSemanticsNode().boundsInRoot.bottom
+        val tabTop = composeRule.onNodeWithTag("navTab_home").fetchSemanticsNode().boundsInRoot.top
+        assertTrue(pbBottom < ctaBounds.top)
+        assertTrue(ctaBounds.bottom <= tabTop + 1f)
+        composeRule.onNodeWithTag("homePrimaryCta").assertIsDisplayed().performClick()
+        Unit
     }
 
     @Test
@@ -175,6 +179,7 @@ class HomeScreenTest {
         setHomeContent(site)
         waitForPbText("10.00")
         composeRule.onNodeWithTag("homePbDetails", true).assert(hasText("人工已确认", substring = true).not())
+        composeRule.onNodeWithTag("homeLatestSummary").assertIsDisplayed()
         Unit
     }
 
@@ -283,7 +288,6 @@ class HomeScreenTest {
         }
 
         composeRule.onNodeWithTag("homeImportVideoButton")
-            .performScrollTo()
             .assertIsDisplayed()
             .assertTextContains("导入视频")
             .performClick()
@@ -293,7 +297,6 @@ class HomeScreenTest {
 
         composeRule.runOnIdle { currentSite = null }
         composeRule.onNodeWithTag("homeImportVideoButton")
-            .performScrollTo()
             .assertIsDisplayed()
             .performClick()
         composeRule.runOnIdle { assertEquals(2, importClicks) }

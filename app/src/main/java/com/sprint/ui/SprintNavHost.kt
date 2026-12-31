@@ -121,6 +121,8 @@ import com.sprint.ui.history.HistoryQueryService
 import com.sprint.ui.history.HistoryScreen
 import com.sprint.ui.history.HistoryTrendResult
 import com.sprint.ui.history.TrendMetric
+import com.sprint.ui.history.formatLatestHomeSummary
+import com.sprint.ui.history.resolveEffectivePeriodDays
 import com.sprint.ui.review.ReviewDestination
 import com.sprint.ui.review.ReviewPolicy
 import com.sprint.ui.review.ReviewViewModel
@@ -1859,7 +1861,38 @@ internal fun HomeScreen(
     importStatusMessage: String? = null,
     importInProgress: Boolean = false,
 ) {
-    InfoPageShell(selectedTab = "home", onTab = onTab, modifier = modifier) {
+    InfoPageShell(
+        selectedTab = "home",
+        onTab = onTab,
+        modifier = modifier,
+        bottomBar = {
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                SprintPrimaryButton(
+                    text = if (selectedTemplate == null) "创建场地并标定" else "开始测试",
+                    onClick = {
+                        val target = selectedTemplate
+                        if (target == null) onCreateSite() else onStartTest(target)
+                    },
+                    modifier = Modifier.weight(1f).testTag("homePrimaryCta"),
+                )
+                SprintSecondaryButton(
+                    text = if (importInProgress) "正在导入…" else "导入视频",
+                    onClick = onImportVideo,
+                    enabled = !importInProgress,
+                    modifier = Modifier.weight(1f),
+                    tag = "homeImportVideoButton",
+                )
+            }
+            importStatusMessage?.let { message ->
+                Text(
+                    text = message,
+                    color = SprintColors.Ink,
+                    style = SprintType.Caption,
+                    modifier = Modifier.testTag("homeImportStatus"),
+                )
+            }
+        },
+    ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -1877,26 +1910,6 @@ internal fun HomeScreen(
                     color = SprintColors.InkMuted,
                     style = SprintType.Body,
                 )
-                SprintPrimaryButton(
-                    text = "创建场地并标定",
-                    onClick = onCreateSite,
-                    modifier = Modifier.fillMaxWidth().testTag("homePrimaryCta"),
-                )
-                SprintSecondaryButton(
-                    text = if (importInProgress) "正在导入…" else "导入视频",
-                    onClick = onImportVideo,
-                    enabled = !importInProgress,
-                    modifier = Modifier.fillMaxWidth(),
-                    tag = "homeImportVideoButton",
-                )
-                importStatusMessage?.let { message ->
-                    Text(
-                        text = message,
-                        color = SprintColors.Ink,
-                        style = SprintType.Caption,
-                        modifier = Modifier.testTag("homeImportStatus"),
-                    )
-                }
             }
         } else {
             val protocol = selectedTemplate.protocolKey
@@ -1904,7 +1917,9 @@ internal fun HomeScreen(
                 value = null
                 value = withContext(Dispatchers.IO) {
                     try {
-                        HomePbQueryState(protocol = protocol, record = sprintRepo.best(protocol), failed = false)
+                        val pbRecord = sprintRepo.best(protocol)
+                        val latestRecord = sprintRepo.history(protocol).maxByOrNull { it.createdAtEpochMs }
+                        HomePbQueryState(protocol = protocol, record = pbRecord, failed = false, latestRecord = latestRecord)
                     } catch (cancelled: kotlinx.coroutines.CancellationException) {
                         throw cancelled
                     } catch (failure: Throwable) {
@@ -1913,54 +1928,48 @@ internal fun HomeScreen(
                 }
             }
             SprintCardSurface {
-                Text("当前场地", color = SprintColors.InkMuted, style = SprintType.Caption)
-                Text(
-                    "${selectedTemplate.name} · ${formatTimingNumber(selectedTemplate.distanceMeters)}m 分段",
-                    color = SprintColors.Ink,
-                    style = SprintType.HeadingSm,
-                )
-                Text(
-                    "助跑 ${formatTimingNumber(selectedTemplate.runUpMeters)}m · 减速 ${formatTimingNumber(selectedTemplate.decelMeters)}m",
-                    color = SprintColors.Ink,
-                    style = SprintType.DataNumber,
-                )
-                Text(
-                    "${selectedTemplate.fps}fps · 方向 ${if (selectedTemplate.direction == com.sprint.data.RunningDirection.LeftToRight) "左→右" else "右→左"}",
-                    color = SprintColors.InkMuted,
-                    style = SprintType.Caption,
-                )
-                SprintPrimaryButton(
-                    text = "开始测试",
-                    onClick = { onStartTest(selectedTemplate) },
-                    modifier = Modifier.fillMaxWidth().testTag("homePrimaryCta"),
-                )
-                SprintSecondaryButton(
-                    text = if (importInProgress) "正在导入…" else "导入视频",
-                    onClick = onImportVideo,
-                    enabled = !importInProgress,
+                Row(
                     modifier = Modifier.fillMaxWidth(),
-                    tag = "homeImportVideoButton",
-                )
-                importStatusMessage?.let { message ->
-                    Text(
-                        text = message,
-                        color = SprintColors.Ink,
-                        style = SprintType.Caption,
-                        modifier = Modifier.testTag("homeImportStatus"),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text("当前场地", color = SprintColors.InkMuted, style = SprintType.Caption)
+                        Text(
+                            "${selectedTemplate.name} · ${formatTimingNumber(selectedTemplate.distanceMeters)}m 分段",
+                            color = SprintColors.Ink,
+                            style = SprintType.HeadingSm,
+                        )
+                    }
+                    SprintSecondaryButton(
+                        text = "更换",
+                        onClick = { onTab(SprintDestination.Sites()) },
+                        tag = "homeChangeSiteButton",
                     )
                 }
+            }
 
+            SprintCardSurface {
+                val scopedState = bestState?.takeIf { it.protocol == protocol }
                 HomePbSection(
-                    state = bestState?.takeIf { it.protocol == protocol },
+                    state = scopedState,
                     distanceMeters = selectedTemplate.distanceMeters,
                 )
-
-                SprintSecondaryButton(
-                    text = "更换场地",
-                    onClick = { onTab(SprintDestination.Sites()) },
-                    modifier = Modifier.fillMaxWidth(),
-                    tag = "homeChangeSiteButton",
-                )
+                when {
+                    scopedState == null -> Unit
+                    scopedState.failed -> Text(
+                        "上次测试与差值暂不可比较（查询异常）",
+                        color = SprintColors.AccentOrange,
+                        style = SprintType.Caption,
+                        modifier = Modifier.testTag("homeLatestSummary"),
+                    )
+                    scopedState.latestRecord != null -> Text(
+                        formatLatestHomeSummary(scopedState.latestRecord, scopedState.record),
+                        color = SprintColors.Ink,
+                        style = SprintType.BodyMedium,
+                        modifier = Modifier.testTag("homeLatestSummary"),
+                    )
+                }
             }
         }
     }
@@ -1982,11 +1991,7 @@ internal fun HomePbSection(
         } else {
             distanceMeters / pb.speedMps
         }
-        val details = buildString {
-            append("耗时 ${String.format(Locale.US, "%.2f", timeSec)}s")
-            if (pb.reviewed) append(" · 人工已确认")
-            append(" · ${formatFriendlyDateTime(pb.createdAtEpochMs)}")
-        }
+        val details = "耗时 ${String.format(Locale.US, "%.2f", timeSec)}s · ${formatFriendlyDateTime(pb.createdAtEpochMs)}"
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -2046,7 +2051,10 @@ private fun HistoryDestinationContent(
 ) {
     var filter by remember { mutableStateOf(HistoryFilter()) }
     var trendProtocol by remember { mutableStateOf<ProtocolKey?>(null) }
+    var periodDays by remember { mutableStateOf<Int?>(30) }
+    var userTouchedPeriod by remember { mutableStateOf(false) }
     var revision by remember { androidx.compose.runtime.mutableIntStateOf(0) }
+    val nowEpochMs = remember { System.currentTimeMillis() }
 
     val listResult by produceState<HistoryListResult?>(null, filter, revision, service) {
         value = null
@@ -2054,7 +2062,11 @@ private fun HistoryDestinationContent(
     }
     val availableProtocols = listResult?.protocols
     LaunchedEffect(availableProtocols, trendProtocol) {
-        trendProtocol = resolveTrendProtocol(trendProtocol, availableProtocols)
+        val resolved = resolveTrendProtocol(trendProtocol, availableProtocols)
+        trendProtocol = resolved
+        if (resolved != null && filter.protocol == null && filter.target == null && filter.runUpCm == null && filter.distanceMm == null) {
+            filter = HistoryFilter(protocol = resolved)
+        }
     }
     val trend by produceState<HistoryTrendResult?>(null, trendProtocol, revision, service) {
         value = null
@@ -2068,12 +2080,21 @@ private fun HistoryDestinationContent(
         trend = trend,
         trendProtocol = trendProtocol,
         trendMetric = TrendMetric.SPEED,
-        onFilterChange = { filter = it },
+        onFilterChange = { next ->
+            filter = next
+            next.protocol?.let { trendProtocol = it }
+        },
         onTrendProtocolChange = { trendProtocol = it },
         onOpenDetail = onOpenDetail,
         onRetry = { revision++ },
         onTab = onTab,
         modifier = modifier,
+        periodDays = resolveEffectivePeriodDays(periodDays, userTouchedPeriod, listResult?.records.orEmpty(), nowEpochMs),
+        onPeriodChange = { days ->
+            userTouchedPeriod = true
+            periodDays = days
+        },
+        nowEpochMs = nowEpochMs,
     )
 }
 
@@ -2319,6 +2340,7 @@ internal fun InfoPageShell(
     selectedTab: String,
     onTab: (SprintDestination) -> Unit,
     modifier: Modifier = Modifier,
+    bottomBar: (@Composable ColumnScope.() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Column(modifier = modifier.fillMaxSize().background(SprintColors.Canvas)) {
@@ -2331,6 +2353,19 @@ internal fun InfoPageShell(
             verticalArrangement = Arrangement.spacedBy(14.dp),
             content = content,
         )
+        if (bottomBar != null) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(SprintColors.Surface)
+                    .drawBehind {
+                        drawLine(SprintColors.HairlineSoft, Offset(0f, 0f), Offset(size.width, 0f), 1.dp.toPx())
+                    }
+                    .padding(horizontal = 20.dp, vertical = 10.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+                content = bottomBar,
+            )
+        }
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -2381,4 +2416,5 @@ internal data class HomePbQueryState(
     val protocol: ProtocolKey,
     val record: RecordEntity?,
     val failed: Boolean,
+    val latestRecord: RecordEntity? = null,
 )

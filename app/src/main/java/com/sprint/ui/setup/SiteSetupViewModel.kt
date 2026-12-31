@@ -60,7 +60,7 @@ class SiteSetupViewModel(
     initialCapabilities: List<CameraCapability> = emptyList(),
     initialGates: GatePair = initialTemplate?.gates ?: defaultGatePair(),
     initialDirection: RunningDirection = initialTemplate?.direction ?: RunningDirection.LeftToRight,
-    initialRequestedFps: Int = initialTemplate?.fps ?: 60,
+    initialRequestedFps: Int = initialTemplate?.fps ?: com.sprint.data.DEFAULT_CAPTURE_FPS,
 ) : ViewModel() {
     private var availableCapabilities: List<CameraCapability> = initialCapabilities
     private val preferredCameraId: String = initialTemplate?.cameraId.orEmpty()

@@ -148,7 +148,7 @@ class HistoryQueryService(private val repository: SprintRepository) {
             return HistoryListResult(emptyList(), emptyList(), emptyList(), emptyList(), emptyList(), emptyMap(), failed = true)
         }
         val filtered = HistoryLogic.filter(allConfirmed, filter)
-        val protocols = HistoryLogic.protocols(allConfirmed, filter)
+        val protocols = HistoryLogic.protocols(allConfirmed, HistoryFilter())
         val pbMap = linkedMapOf<ProtocolKey, PbLookup>()
         for (protocol in protocols) {
             try {

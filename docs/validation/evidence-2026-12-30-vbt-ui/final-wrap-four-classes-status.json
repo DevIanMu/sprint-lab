@@ -1,0 +1,254 @@
+{
+  "label": "final-wrap-four-classes",
+  "timeout": 115,
+  "timed_out": false,
+  "seconds": 69.7,
+  "exit_code": 0,
+  "end_code": -1,
+  "summary": {
+    "pass": 40
+  },
+  "methods": [
+    {
+      "code": 0,
+      "class": "com.sprint.ui.HomeScreenTest",
+      "test": "emptySiteStateOffersCreateAndCalibrate",
+      "err": ""
+    },
+    {
+      "code": 0,
+      "class": "com.sprint.ui.HomeScreenTest",
+      "test": "validConfirmedPbShowsSpeedTimeReviewedAndFriendlyDate",
+      "err": ""
+    },
+    {
+      "code": 0,
+      "class": "com.sprint.ui.HomeScreenTest",
+      "test": "unconfirmedDraftDoesNotProducePb",
+      "err": ""
+    },
+    {
+      "code": 0,
+      "class": "com.sprint.ui.HomeScreenTest",
+      "test": "confirmedUnreviewedPbOmitsReviewedLabel",
+      "err": ""
+    },
+    {
+      "code": 0,
+      "class": "com.sprint.ui.HomeScreenTest",
+      "test": "switchingSitesReloadsPbInsteadOfKeepingPreviousSitePb",
+      "err": ""
+    },
+    {
+      "code": 0,
+      "class": "com.sprint.ui.HomeScreenTest",
+      "test": "failedPbQueryShowsFailureAndStartTestStillWorks",
+      "err": ""
+    },
+    {
+      "code": 0,
+      "class": "com.sprint.ui.HomeScreenTest",
+      "test": "importVideoButtonOffersSecondaryEntryInBothSiteStates",
+      "err": ""
+    },
+    {
+      "code": 0,
+      "class": "com.sprint.ui.HomeScreenTest",
+      "test": "loadingPbStateShowsLoadingSummary",
+      "err": ""
+    },
+    {
+      "code": 0,
+      "class": "com.sprint.ui.HomeScreenTest",
+      "test": "existingSiteShowsSinglePrimaryFlowAndChangeSite",
+      "err": ""
+    },
+    {
+      "code": 0,
+      "class": "com.sprint.ui.HistoryScreenTest",
+      "test": "trendLoadingOnlyWhileTrendQueryInFlight",
+      "err": ""
+    },
+    {
+      "code": 0,
+      "class": "com.sprint.ui.HistoryScreenTest",
+      "test": "historyListCardsDoNotContainDeleteOrReReviewButtons",
+      "err": ""
+    },
+    {
+      "code": 0,
+      "class": "com.sprint.ui.HistoryScreenTest",
+      "test": "trendZeroAndOnePointsShowMatchingNotices",
+      "err": ""
+    },
+    {
+      "code": 0,
+      "class": "com.sprint.ui.HistoryScreenTest",
+      "test": "detailShowsRealSnapshotEvidenceAndConfirmsVideoDeletion",
+      "err": ""
+    },
+    {
+      "code": 0,
+      "class": "com.sprint.ui.HistoryScreenTest",
+      "test": "detailDeleteRecordConfirmsCancelAndConfirmWithoutTouchingVideo",
+      "err": ""
+    },
+    {
+      "code": 0,
+      "class": "com.sprint.ui.HistoryScreenTest",
+      "test": "listFailureShowsTrendIncomparableAndRetryWorks",
+      "err": ""
+    },
+    {
+      "code": 0,
+      "class": "com.sprint.ui.HistoryScreenTest",
+      "test": "storageBatchSelectionIsExplicitAndDraftsAreProtected",
+      "err": ""
+    },
+    {
+      "code": 0,
+      "class": "com.sprint.ui.HistoryScreenTest",
+      "test": "trendFilteredEmptyShowsNoProtocolInsteadOfLoading",
+      "err": ""
+    },
+    {
+      "code": 0,
+      "class": "com.sprint.ui.HistoryScreenTest",
+      "test": "trendEmptyHistoryShowsNoProtocolInsteadOfLoading",
+      "err": ""
+    },
+    {
+      "code": 0,
+      "class": "com.sprint.ui.HistoryScreenTest",
+      "test": "mismatchedTrendProtocolShowsLoadingNotStaleChart",
+      "err": ""
+    },
+    {
+      "code": 0,
+      "class": "com.sprint.ui.HistoryScreenTest",
+      "test": "protocolTabPeriodFilterAndDailyAverageSwitchWorkTogether",
+      "err": ""
+    },
+    {
+      "code": 0,
+      "class": "com.sprint.ui.HistoryScreenTest",
+      "test": "trendWithTwoPointsShowsNoticeInsteadOfChart",
+      "err": ""
+    },
+    {
+      "code": 0,
+      "class": "com.sprint.ui.HistoryScreenTest",
+      "test": "trendWithThreePointsShowsChartAndSummary",
+      "err": ""
+    },
+    {
+      "code": 0,
+      "class": "com.sprint.ui.HistoryScreenTest",
+      "test": "trendFailedWithFewerThanThreePointsShowsErrorNotNotice",
+      "err": ""
+    },
+    {
+      "code": 0,
+      "class": "com.sprint.ui.HistoryScreenTest",
+      "test": "listCardsOmitReviewedWarningsConfidenceAndVideoBadges",
+      "err": ""
+    },
+    {
+      "code": 0,
+      "class": "com.sprint.ui.HistoryScreenTest",
+      "test": "queryFailuresShowIncomparableNotEmptyHistory",
+      "err": ""
+    },
+    {
+      "code": 0,
+      "class": "com.sprint.ui.HistoryScreenTest",
+      "test": "detailReReviewEnabledOnlyWithAvailableVerifiedGatesAndVideo",
+      "err": ""
+    },
+    {
+      "code": 0,
+      "class": "com.sprint.ui.HistoryScreenTest",
+      "test": "detailShowsUnreviewedCopyForUnreviewedRecord",
+      "err": ""
+    },
+    {
+      "code": 0,
+      "class": "com.sprint.ui.HistoryScreenTest",
+      "test": "historyShowsMinimalCardsWithTrendAboveDetailsAndCollapsibleFilters",
+      "err": ""
+    },
+    {
+      "code": 0,
+      "class": "com.sprint.ui.HistoryScreenTest",
+      "test": "mismatchedTrendMetricShowsLoadingNotStaleChart",
+      "err": ""
+    },
+    {
+      "code": 0,
+      "class": "com.sprint.ui.HistoryScreenTest",
+      "test": "trendWithOnePointShowsNoticeWithTwoRemaining",
+      "err": ""
+    },
+    {
+      "code": 0,
+      "class": "com.sprint.ui.HistoryScreenTest",
+      "test": "protocolTabsDistinguishTargetsAndPassProtocolIdentity",
+      "err": ""
+    },
+    {
+      "code": 0,
+      "class": "com.sprint.ui.SiteLibraryScreenTest",
+      "test": "sitesShowLastUsedAndConfirmCopyAndDelete",
+      "err": ""
+    },
+    {
+      "code": 0,
+      "class": "com.sprint.ui.SiteLibraryScreenTest",
+      "test": "emptyStateShowsCreateEntryWithoutSiteCardsOrMenus",
+      "err": ""
+    },
+    {
+      "code": 0,
+      "class": "com.sprint.ui.SiteLibraryScreenTest",
+      "test": "moreButtonsExposeDistinctNamesInContentDescription",
+      "err": ""
+    },
+    {
+      "code": 0,
+      "class": "com.sprint.ui.SiteLibraryScreenTest",
+      "test": "titlesDistinguishDistancesAndUseEditActionsWork",
+      "err": ""
+    },
+    {
+      "code": 0,
+      "class": "com.sprint.ui.SiteSetupScreenTest",
+      "test": "setupFpsSelectorShowsSingleCheckmarkAndHalHintFor60",
+      "err": ""
+    },
+    {
+      "code": 0,
+      "class": "com.sprint.ui.SiteSetupScreenTest",
+      "test": "gateDirectionDragOrNumericNudgeAndTargetFieldsWork",
+      "err": ""
+    },
+    {
+      "code": 0,
+      "class": "com.sprint.ui.SiteSetupScreenTest",
+      "test": "confirmFpsSelectorShowsSingleCheckmark",
+      "err": ""
+    },
+    {
+      "code": 0,
+      "class": "com.sprint.ui.SiteSetupScreenTest",
+      "test": "templateConfirmIsFullScreenAndPrimaryButtonPositionSurvivesDrawerToggle",
+      "err": ""
+    },
+    {
+      "code": 0,
+      "class": "com.sprint.ui.SiteSetupScreenTest",
+      "test": "prepAndWindowAreEditableAtAllLevels",
+      "err": ""
+    }
+  ],
+  "total_unique": 40
+}

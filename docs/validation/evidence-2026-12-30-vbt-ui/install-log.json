@@ -1,0 +1,16 @@
+{
+  "main": {
+    "rc": 0,
+    "seconds": 16.1,
+    "local_sha256": "246a78571a273754144c20bb74d1c6917b1f5d4810eda803c12a3447989413b0",
+    "stdout": "Performing Streamed Install\r\nSuccess\r\n",
+    "stderr": ""
+  },
+  "test": {
+    "rc": 0,
+    "seconds": 10.8,
+    "local_sha256": "97161bc3d61715737bc611c479a3782c6eb3cffdab6c33ab3a86f88e403c1477",
+    "stdout": "Performing Streamed Install\r\nSuccess\r\n",
+    "stderr": ""
+  }
+}
